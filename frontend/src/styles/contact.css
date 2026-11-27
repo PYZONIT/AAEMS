@@ -1,0 +1,85 @@
+/* ==========================================================================
+   AAEMS — Contact
+   Details beside the message form · map · other ways to connect.
+   ========================================================================== */
+
+/* ---- Details + form -------------------------------------------------------- */
+.contact-touch__grid { align-items: start; row-gap: 3rem; }
+.contact-touch__info { grid-column: 1 / span 6; display: grid; gap: 1.5rem; justify-items: start; }
+.contact-touch__info h2 { font-size: clamp(2.4rem, 5vw, 4.6rem); }
+.contact-touch__form { grid-column: 8 / -1; scroll-margin-top: calc(var(--header-h-compact) + 1.5rem); }
+
+.contact-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  margin-top: clamp(0.75rem, 2vw, 1.5rem);
+  border-top: 1px solid var(--line-strong);
+}
+.contact-tile {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  justify-items: start;
+  padding: clamp(1.4rem, 2.4vw, 2rem) clamp(1rem, 2vw, 1.75rem) clamp(1.4rem, 2.4vw, 2rem) 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+.contact-tile:nth-child(even) { padding-left: clamp(1rem, 2vw, 1.75rem); padding-right: 0; border-left: 1px solid var(--line-strong); }
+.contact-tile > .i { width: 1.4rem; height: 1.4rem; margin-bottom: 0.35rem; color: var(--gold-700); }
+.contact-tile h3 { font-family: var(--font-sans); font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.18em; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
+.contact-tile p { font-size: 0.95rem; line-height: 1.6; color: var(--ink-2); }
+.contact-tile .contact-tile__big {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.contact-tile a { display: inline-block; transition: color 0.3s; }
+@media (hover: hover) { .contact-tile a:hover { color: var(--gold-700); } }
+@media (pointer: coarse) { .contact-tile__big a { padding-block: 0.45rem; } }
+
+/* The form panel sits on a light section here, so its shadow is quieter than on the home page */
+.contact-form,
+.careers-form { box-shadow: 0 2rem 4rem -2.5rem rgba(11, 42, 31, 0.45); border: 1px solid var(--line); }
+.contact-form .enquiry__grid { gap: 0.5rem 1.5rem; }
+
+@media (max-width: 1099px) {
+  .contact-touch__info { grid-column: 1 / -1; }
+  .contact-touch__form { grid-column: 1 / -1; max-width: 44rem; }
+}
+@media (max-width: 519px) {
+  .contact-tiles { grid-template-columns: 1fr; }
+  .contact-tile, .contact-tile:nth-child(even) { padding-inline: 0; border-left: 0; }
+}
+
+/* ---- Map --------------------------------------------------------------------- */
+.contact-map__grid { align-items: center; row-gap: 2.5rem; }
+.contact-map__text { grid-column: 1 / span 4; display: grid; gap: 1.5rem; justify-items: start; }
+.contact-map__text h2 { font-size: clamp(2.3rem, 4.6vw, 4.2rem); }
+.contact-map__address { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; width: 100%; padding-block: 1.4rem; border-block: 1px solid var(--line-strong); }
+.contact-map__address .i { width: 1.4rem; height: 1.4rem; margin-top: 0.2rem; color: var(--gold-700); }
+.contact-map__address h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.2; }
+.contact-map__address p { margin-top: 0.35rem; font-size: 0.95rem; color: var(--ink-2); }
+.contact-map__frame {
+  grid-column: 6 / -1;
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  /* One generous corner: Google's own controls sit in the other three */
+  border-radius: 1.25rem clamp(5rem, 14vw, 13rem) 1.25rem 1.25rem;
+  background: var(--sage-200);
+}
+.contact-map__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 959px) {
+  .contact-map__text { grid-column: 1 / -1; }
+  .contact-map__frame { grid-column: 1 / -1; aspect-ratio: 4 / 3; border-radius: 1.25rem; }
+}
+@media (max-width: 559px) {
+  .contact-map__frame { aspect-ratio: 4 / 5; }
+}
+
+/* ---- Other ways to connect ---------------------------------------------------- */
+.contact-row-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+.surface-forest-deep .contact-row-links .link-arrow { color: var(--gold-300); }

@@ -1,0 +1,234 @@
+/* ==========================================================================
+   AAEMS — Careers
+   A long read: argument · commitments · the honest version · the offer ·
+   five tests · vacancies · how to apply · closing statement.
+   ========================================================================== */
+
+/* ---- Why this matters -------------------------------------------------------- */
+.careers-why__open::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 4.2em;
+  line-height: 0.74;
+  color: var(--gold-500);
+}
+
+/* ---- The honest version ------------------------------------------------------- */
+.careers-honest__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: 2.5rem; align-items: start; }
+.careers-honest__head { grid-column: 1 / span 5; display: grid; gap: 1.4rem; justify-items: start; }
+.careers-honest__head h2 { font-size: clamp(2.3rem, 4.8vw, 4.4rem); }
+.careers-honest__pull {
+  max-width: 24rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--gold-500);
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: clamp(1.6rem, 2.7vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--forest-800);
+}
+.careers-honest__frame { width: 100%; margin-top: clamp(0.5rem, 2vw, 1.5rem); aspect-ratio: 16 / 10; border-radius: 50vw 50vw 0 0; }
+.careers-honest__frame img { height: 122%; }
+.careers-honest__body { grid-column: 7 / -1; display: grid; gap: 1.4rem; }
+.careers-honest__body > p { max-width: 40rem; color: var(--text-muted); }
+.careers-honest__body > p.lead { font-size: clamp(1.2rem, 1.8vw, 1.55rem); line-height: 1.45; color: var(--text); }
+.careers-honest__body > .callout { color: var(--text); }
+@media (max-width: 959px) {
+  .careers-honest__head, .careers-honest__body { grid-column: 1 / -1; }
+  .careers-honest__frame { aspect-ratio: 16 / 9; }
+}
+
+/* ---- What you get -------------------------------------------------------------- */
+.careers-offer__list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--line-strong);
+}
+.careers-offer__list li {
+  grid-column: span 2;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 2.6vw, 2.5rem);
+  border-bottom: 1px solid var(--line-strong);
+}
+.careers-offer__list li + li { border-left: 1px solid var(--line-strong); }
+.careers-offer__list li:first-child,
+.careers-offer__list li:nth-child(4) { padding-left: 0; }
+/* Three across, then two wide ones beneath */
+.careers-offer__list li:nth-child(n + 4) { grid-column: span 3; }
+.careers-offer__list li:nth-child(4) { border-left: 0; }
+.careers-offer__list .numeral { font-size: clamp(1.8rem, 2.8vw, 2.5rem); line-height: 1; color: var(--gold-700); }
+.careers-offer__list p { color: var(--text-muted); }
+.careers-offer__list strong {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text);
+  text-wrap: balance;
+}
+.careers-offer__earned {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+  max-width: 46rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--forest-800);
+}
+.careers-offer__earned svg { width: 2.75rem; height: 2.75rem; color: var(--gold-700); }
+@media (max-width: 899px) {
+  .careers-offer__list { grid-template-columns: 1fr; }
+  .careers-offer__list li,
+  .careers-offer__list li:nth-child(n + 4) { grid-column: auto; grid-template-columns: 2.75rem minmax(0, 1fr); padding-inline: 0; border-left: 0; }
+}
+
+/* ---- Who does well here ---------------------------------------------------------- */
+.careers-fit { overflow: clip; }
+.careers-fit__mark { position: absolute; right: -10rem; top: -8rem; width: 34rem; height: auto; color: var(--gold-300); opacity: 0.1; pointer-events: none; }
+.careers-fit__grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: 2.5rem; align-items: start; }
+.careers-fit__head { grid-column: 1 / span 4; display: grid; gap: 1.4rem; justify-items: start; position: sticky; top: calc(var(--header-h-compact) + 2.5rem); }
+.careers-fit__head h2 { font-size: clamp(2.3rem, 4.6vw, 4.2rem); }
+.careers-fit__tests { grid-column: 6 / -1; border-top: 1px solid var(--line-light); }
+.careers-fit__tests li {
+  display: grid;
+  grid-template-columns: clamp(2.75rem, 6vw, 5.5rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  padding-block: clamp(1.4rem, 3vw, 2.4rem);
+  border-bottom: 1px solid var(--line-light);
+}
+.careers-fit__tests .numeral { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 0.9; color: var(--gold-300); }
+.careers-fit__tests p {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+@media (max-width: 959px) {
+  .careers-fit__head { grid-column: 1 / -1; position: static; }
+  .careers-fit__tests { grid-column: 1 / -1; }
+}
+
+/* ---- Open roles --------------------------------------------------------------------- */
+.careers-roles { scroll-margin-top: var(--header-h-compact); }
+.careers-roles__table .data-table tbody:first-of-type .group th { padding-top: 1.6rem; }
+.careers-roles__table .data-table .group th { border-bottom: 1px solid var(--line-strong); }
+.careers-roles__table .data-table th[scope="row"] { font-weight: 500; }
+.careers-roles__table .data-table td.num { font-family: var(--font-display); font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 560; color: var(--text); }
+.careers-roles__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.75rem; }
+.careers-roles__foot .note { font-size: 0.95rem; color: var(--ink-2); }
+.careers-roles__empty { display: grid; gap: 1.1rem; justify-items: start; max-width: 40rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 2rem; border-top: 1px solid var(--line-strong); }
+.careers-roles__empty svg:first-child { width: 3rem; height: 3rem; color: var(--gold-500); }
+.careers-roles__empty p { color: var(--text-muted); }
+@media (max-width: 699px) {
+  /* The group headings already say which section a role belongs to */
+  .careers-roles__table .data-table { min-width: 0; }
+  .careers-roles__table .data-table th:nth-child(2),
+  .careers-roles__table .data-table td:nth-child(2) { display: none; }
+  .careers-roles__table .data-table th[scope="row"] { font-size: 1.05rem; line-height: 1.25; letter-spacing: -0.02em; }
+}
+
+/* ---- How to apply ----------------------------------------------------------------------- */
+.careers-apply { scroll-margin-top: var(--header-h-compact); }
+.careers-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+  column-gap: var(--grid-gap);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.careers-steps li {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line-strong);
+}
+/* A star on the rule marks each step */
+.careers-steps li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -0.45rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--gold-500);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.careers-steps__num { font-size: clamp(3rem, 5vw, 4.5rem); line-height: 0.85; color: var(--gold-500); }
+.careers-steps h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); }
+.careers-steps p { color: var(--text-muted); }
+.careers-steps strong { font-weight: 600; color: var(--text); }
+@media (max-width: 899px) {
+  .careers-steps { grid-template-columns: 1fr; row-gap: 2.5rem; }
+}
+
+.careers-apply__grid { align-items: start; row-gap: 2.5rem; margin-top: clamp(3.5rem, 7vw, 6rem); }
+.careers-apply__aside { grid-column: 1 / span 4; display: grid; gap: 2rem; position: sticky; top: calc(var(--header-h-compact) + 2rem); }
+.careers-apply__frame { aspect-ratio: 4 / 5; border-radius: 50vw 50vw 0 0; }
+.careers-apply__frame img { height: 116%; }
+.careers-apply__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.careers-apply__form { grid-column: 6 / -1; scroll-margin-top: calc(var(--header-h-compact) + 1.5rem); }
+@media (max-width: 1099px) {
+  .careers-apply__aside { grid-column: 1 / -1; position: static; }
+  .careers-apply__frame { display: none; }
+  .careers-apply__form { grid-column: 1 / -1; max-width: 46rem; }
+}
+
+/* The application form: a file control that matches the other fields */
+.careers-form .enquiry__grid { gap: 0.5rem 1.5rem; }
+.careers-form textarea { min-height: 9rem; }
+.careers-form__file input[type="file"] { padding-block: 0.6rem; font-size: 0.95rem; color: var(--ink-2); cursor: pointer; }
+.careers-form__file input[type="file"]::file-selector-button {
+  min-height: 2.75rem;
+  margin-right: 1rem;
+  padding: 0 1.2rem;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.4s var(--ease-out), color 0.4s, border-color 0.4s;
+}
+@media (hover: hover) {
+  .careers-form__file input[type="file"]:hover::file-selector-button { background: var(--forest-800); border-color: var(--forest-800); color: var(--ivory-50); }
+}
+
+/* ---- One last thing ------------------------------------------------------------------------ */
+.careers-last { text-align: center; overflow: clip; }
+.careers-last__mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(46rem, 92vw);
+  height: auto;
+  translate: -50% -50%;
+  color: var(--gold-300);
+  opacity: 0.09;
+  pointer-events: none;
+}
+.careers-last__inner { position: relative; display: grid; gap: 1.75rem; justify-items: center; }
+.careers-last h2 { max-width: 16ch; font-size: clamp(2.6rem, 7vw, 6.6rem); line-height: 0.94; }
+.careers-last .lead { max-width: 38rem; }
+.careers-last__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.5rem; }
+/* The mark is drawn very large here: keep its lines hairline-thin */
+.careers-last__mark * { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
+.careers-last__mark { opacity: 0.22; }

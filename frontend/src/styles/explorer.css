@@ -1,0 +1,495 @@
+/* ==========================================================================
+   AAEMS — Campus explorer (components/CampusExplorer.tsx)
+   A full-height stage: the aerial photograph, an index of spaces, and an
+   arch-shaped window that opens onto the chosen space.
+   ========================================================================== */
+
+.explorer { position: relative; isolation: isolate; scroll-margin-top: 0; }
+.explorer__stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 42rem;
+  overflow: hidden;
+  background: var(--forest-950);
+}
+
+/* The scene always covers the stage and keeps the photograph's proportions,
+   so hotspots (placed in percent) stay on the buildings they mark. */
+.explorer__scene {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, calc(max(100svh, 42rem) * (var(--ratio))));
+  aspect-ratio: var(--ratio);
+  translate: -50% -50%;
+  will-change: transform;
+}
+.explorer__scene { perspective: 1400px; }
+.explorer__plate { position: absolute; inset: -3%; will-change: transform; }
+.explorer__plate > img { width: 100%; height: 100%; object-fit: cover; animation: explorer-breathe 26s ease-in-out infinite alternate; }
+@keyframes explorer-breathe { from { transform: scale(1); } to { transform: scale(1.05); } }
+
+.explorer__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 29, 21, 0.9) 0%, rgba(7, 29, 21, 0.62) 38%, rgba(7, 29, 21, 0.12) 72%),
+    linear-gradient(0deg, rgba(7, 29, 21, 0.55) 0%, rgba(7, 29, 21, 0) 40%);
+  transition: background-color 1s var(--ease-out), -webkit-backdrop-filter 1s, backdrop-filter 1s;
+  pointer-events: none;
+}
+.explorer[data-state="detail"] .explorer__shade {
+  background-color: rgba(7, 29, 21, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ---- Hotspots ---------------------------------------------------------- */
+.explorer__pin {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  translate: -1.375rem -50%;
+  color: var(--ivory-50);
+  transition: opacity 0.5s var(--ease-out);
+}
+.explorer__pin-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(251, 249, 243, 0.7);
+  border-radius: 50%;
+  background: rgba(7, 29, 21, 0.35);
+  transition: background-color 0.4s, border-color 0.4s, scale 0.5s var(--ease-out);
+}
+.explorer__pin-dot::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--gold-300);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  transition: background-color 0.4s, rotate 0.8s var(--ease-out);
+}
+.explorer__pin-dot::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--gold-300);
+  border-radius: 50%;
+  animation: explorer-pulse 2.6s var(--ease-out) infinite;
+}
+@keyframes explorer-pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.1); opacity: 0; } }
+.explorer__pin-label {
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 29, 21, 0.78);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: background-color 0.4s, color 0.4s;
+}
+.explorer__pin.is-hot .explorer__pin-dot { background: var(--gold-300); border-color: var(--gold-300); scale: 1.12; }
+.explorer__pin.is-hot .explorer__pin-dot::before { background: var(--forest-900); rotate: 90deg; }
+.explorer__pin.is-hot .explorer__pin-label { background: var(--gold-300); color: var(--forest-900); }
+.explorer[data-state="detail"] .explorer__pin { opacity: 0; pointer-events: none; }
+
+/* ---- Overview ----------------------------------------------------------- */
+.explorer__overview {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: center;
+  column-gap: var(--grid-gap);
+  row-gap: clamp(1.25rem, 3vh, 2.5rem);
+  padding-block: calc(var(--header-h-compact) + 1.5rem) 2rem;
+  pointer-events: none;
+}
+.explorer__overview > * { pointer-events: auto; }
+.explorer__intro { display: grid; gap: 1rem; justify-items: start; align-self: end; }
+.explorer__intro h2 { font-size: clamp(2.3rem, 4.6vw, 4.4rem); }
+.explorer__intro > p:last-child { max-width: 26rem; color: var(--on-dark-muted); }
+
+.explorer__rail { grid-column: 1; align-self: start; min-height: 0; }
+.explorer__rail > ol { display: grid; border-top: 1px solid var(--line-light); list-style: none; padding: 0; }
+.explorer__zone {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  align-items: start;
+  padding-block: clamp(0.45rem, 1.1vh, 0.85rem);
+  border-bottom: 1px solid var(--line-light);
+}
+.explorer__zone-head { display: flex; gap: 0.75rem; align-items: baseline; padding-top: 0.5rem; }
+.explorer__zone-head .numeral { font-size: 1.15rem; color: var(--gold-300); }
+.explorer__zone-head strong { display: block; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+.explorer__zone-head small { display: block; margin-top: 0.1rem; font-size: 0.74rem; line-height: 1.35; color: var(--on-dark-muted); }
+.explorer__zone ul { display: grid; list-style: none; padding: 0; }
+.explorer__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 2.75rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ivory-50);
+  transition: color 0.35s, padding-left 0.5s var(--ease-out);
+}
+.explorer__item .i { opacity: 0; translate: -0.6rem 0; color: var(--gold-300); transition: opacity 0.35s, translate 0.5s var(--ease-out); }
+.explorer__item.is-hot { color: var(--gold-300); padding-left: 0.6rem; }
+.explorer__item.is-hot .i { opacity: 1; translate: 0 0; }
+
+/* A small arch that previews the space under the pointer */
+.explorer__peek {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  justify-self: end;
+  align-self: end;
+  position: relative;
+  width: clamp(11rem, 17vw, 16rem);
+  aspect-ratio: 4 / 5;
+  border-radius: 50vw 50vw 0 0;
+  overflow: hidden;
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition: opacity 0.5s var(--ease-out), translate 0.7s var(--ease-out);
+  pointer-events: none !important;
+}
+.explorer[data-hover] .explorer__peek { opacity: 1; translate: 0 0; }
+.explorer__peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.15; transition: opacity 0.5s var(--ease-out), scale 1.2s var(--ease-out); }
+.explorer__peek img.is-on { opacity: 1; scale: 1; }
+
+/* ---- Detail --------------------------------------------------------------- */
+.explorer__detail {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-block: calc(var(--header-h-compact) + 1.25rem) 1.5rem;
+}
+.explorer__space {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: center;
+  min-height: 0;
+}
+.explorer__window {
+  position: relative;
+  justify-self: center;
+  height: min(100%, 68svh);
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 50vw 50vw 0 0;
+  background: var(--forest-900);
+  overflow: hidden;
+}
+.explorer__window img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-out);
+}
+.explorer__window img.is-on { opacity: 1; }
+
+.explorer__panel { display: grid; gap: clamp(0.7rem, 1.6vh, 1.15rem); justify-items: start; align-content: center; max-width: 36rem; }
+.explorer__count { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--on-dark-muted); font-variant-numeric: tabular-nums; }
+.explorer__count .numeral { font-size: 1.6rem; letter-spacing: 0; color: var(--gold-300); }
+.explorer__zone-tag { margin-left: 0.75rem; padding: 0.25rem 0.75rem; border: 1px solid var(--line-light); border-radius: var(--radius-pill); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ivory-50); }
+.explorer__tagline { font-family: var(--font-accent); font-style: italic; font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.15; color: var(--gold-300); }
+.explorer__panel h3 { font-size: clamp(2.3rem, 5vw, 4.8rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.035em; outline: none; }
+.explorer__text { color: var(--on-dark-muted); }
+.explorer__panel .ticks li { font-size: 0.95rem; }
+
+.explorer__thumbs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+.explorer__thumbs button {
+  position: relative;
+  width: 4.25rem;
+  height: 3.25rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  opacity: 0.55;
+  outline: 1px solid transparent;
+  outline-offset: 3px;
+  transition: opacity 0.35s, outline-color 0.35s;
+}
+.explorer__thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+.explorer__thumbs button.is-on { opacity: 1; outline-color: var(--gold-300); }
+@media (hover: hover) { .explorer__thumbs button:hover { opacity: 1; } }
+.explorer__thumbs button:focus-visible { outline: 2px solid var(--gold-500); opacity: 1; }
+
+.explorer__controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line-light); }
+.explorer__steps { display: flex; gap: 0.6rem; }
+.explorer__prev .i { transform: rotate(180deg); }
+.explorer__back > .i { color: var(--forest-900); }
+
+/* ---- Small screens: the stage grows with its content ---------------------- */
+@media (max-width: 899px) {
+  .explorer__stage { height: auto; min-height: 0; overflow: clip; }
+  .explorer__scene { position: relative; top: 0; left: 0; translate: none; width: 150%; margin-left: -38%; }
+  .explorer[data-state="detail"] .explorer__scene { position: absolute; width: 300%; margin-left: -100%; }
+  .explorer__shade {
+    background: linear-gradient(180deg, rgba(7, 29, 21, 0.25) 0%, rgba(7, 29, 21, 0) 22%, rgba(7, 29, 21, 0) 60%, var(--forest-950) 100%);
+    bottom: auto;
+    height: calc(100vw * 1.5 * 765 / 1500);
+  }
+  .explorer[data-state="detail"] .explorer__shade { height: auto; bottom: 0; background-color: rgba(7, 29, 21, 0.9); }
+  .explorer__pin-label { display: none; }
+  .explorer__pin { translate: -50% -50%; }
+
+  .explorer__overview { height: auto; grid-template-columns: 1fr; padding-block: 1.75rem 3rem; }
+  .explorer__peek { display: none; }
+  .explorer__zone { grid-template-columns: 1fr; padding-block: 0.9rem; }
+  .explorer__zone-head { padding-top: 0; }
+  .explorer__item { min-height: 3.1rem; font-size: 1.5rem; }
+  .explorer__item .i { opacity: 1; translate: 0 0; }
+
+  .explorer__detail { height: auto; padding-block: calc(var(--header-h-compact) + 1.25rem) 1.5rem; gap: 1.5rem; }
+  .explorer__space { grid-template-columns: 1fr; gap: 1.5rem; }
+  .explorer__window { width: min(100%, 24rem); height: auto; aspect-ratio: 4 / 5; }
+  .explorer__controls { position: sticky; bottom: 0; z-index: 3; margin-inline: calc(var(--gutter) * -1); padding: 0.9rem var(--gutter); background: var(--forest-950); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explorer__plate > img, .explorer__areas, .explorer__pin-dot::after { animation: none; }
+}
+
+/* ---- "Our living campus" (campus page) ----------------------------------- */
+.living__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.living__text { display: grid; gap: 1.5rem; justify-items: start; }
+.living__text h2 { font-size: clamp(2.1rem, 4.4vw, 4rem); }
+.living__media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1.25rem); align-items: end; }
+.living__arch { aspect-ratio: 3 / 5; border-radius: 50vw 50vw 0 0; }
+.living__arch:nth-child(2) { aspect-ratio: 3 / 6; }
+.living__arch img { height: 118%; }
+@media (max-width: 899px) { .living__grid { grid-template-columns: 1fr; } }
+
+
+/* ---- 3D mode (lib/campus3d.ts) --------------------------------------------- */
+.explorer[data-3d] .explorer__scene { inset: 0; top: 0; left: 0; width: 100%; height: 100%; aspect-ratio: auto; translate: none; margin: 0; cursor: grab; touch-action: pan-y; }
+.explorer[data-3d] .explorer__scene.is-dragging { cursor: grabbing; }
+.explorer[data-3d] .explorer__plate { inset: 0; }
+.explorer[data-3d] .explorer__plate > img, .explorer[data-3d] .explorer__areas { display: none; }
+.explorer__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: explorer-fade 1.2s var(--ease-out) both; }
+@keyframes explorer-fade { from { opacity: 0; } }
+.explorer[data-3d] .explorer__shade {
+  background: linear-gradient(90deg, rgba(7, 29, 21, 0.86) 0%, rgba(7, 29, 21, 0.5) 30%, rgba(7, 29, 21, 0) 58%), linear-gradient(0deg, rgba(7, 29, 21, 0.5) 0%, rgba(7, 29, 21, 0) 30%);
+}
+.explorer[data-3d][data-state="detail"] .explorer__shade {
+  background: linear-gradient(270deg, rgba(7, 29, 21, 0.94) 0%, rgba(7, 29, 21, 0.86) 40%, rgba(7, 29, 21, 0) 70%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The overview and the detail sit over the model without blocking the drag */
+.explorer[data-3d] .explorer__overview, .explorer[data-3d] .explorer__detail { pointer-events: none; }
+.explorer[data-3d] .explorer__overview > *, .explorer[data-3d] .explorer__window, .explorer[data-3d] .explorer__panel, .explorer[data-3d] .explorer__controls > * { pointer-events: auto; }
+
+@media (min-width: 900px) {
+  /* The model keeps the left of the stage; photograph and text share the right */
+  .explorer[data-3d] .explorer__space { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); grid-template-rows: auto auto; gap: clamp(0.9rem, 2vh, 1.5rem) 0; align-items: start; align-content: center; }
+  .explorer[data-3d] .explorer__window { grid-column: 2; justify-self: start; height: min(30svh, 17rem); aspect-ratio: 16 / 11; border-radius: 9rem 9rem 0 0; }
+  .explorer[data-3d] .explorer__panel { grid-column: 2; align-content: start; }
+  .explorer[data-3d] .explorer__panel h3 { font-size: clamp(2rem, 3.6vw, 3.4rem); }
+}
+@media (max-width: 899px) {
+  .explorer[data-3d] .explorer__scene { position: relative; height: 62svh; }
+  .explorer[data-3d][data-state="detail"] .explorer__scene { position: relative; width: 100%; margin-left: 0; height: 42svh; }
+  .explorer[data-3d] .explorer__shade { height: 62svh; background: linear-gradient(180deg, rgba(7, 29, 21, 0) 70%, var(--forest-950) 100%); }
+  .explorer[data-3d][data-state="detail"] .explorer__shade { height: 42svh; bottom: auto; background: linear-gradient(180deg, rgba(7, 29, 21, 0) 70%, var(--forest-950) 100%); }
+  .explorer[data-3d] .explorer__pin-label { display: block; }
+  .explorer[data-3d] .explorer__detail { padding-top: 0.5rem; }
+}
+
+/* ---- Outlines over the aerial photograph ------------------------------------- */
+/* The outlines breathe with the photograph beneath them, so they stay on the buildings */
+.explorer__areas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; animation: explorer-breathe 26s ease-in-out infinite alternate; }
+.explorer__areas polygon {
+  fill: rgba(216, 195, 148, 0);
+  stroke: rgba(216, 195, 148, 0);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  transition: fill 0.6s var(--ease-out), stroke 0.6s var(--ease-out);
+}
+.explorer__areas[data-lit="building"] [data-area="building"] polygon,
+.explorer__areas[data-lit="grounds"] [data-area="grounds"] polygon {
+  fill: rgba(216, 195, 148, 0.38);
+  stroke: rgba(241, 231, 207, 0.95);
+  animation: explorer-lit 2.4s ease-in-out infinite alternate;
+}
+@keyframes explorer-lit { to { fill: rgba(216, 195, 148, 0.16); } }
+/* When one part is lit, the rest of the photograph steps back */
+.explorer__plate > img { transition: filter 0.8s var(--ease-out); }
+.explorer[data-hover] .explorer__plate > img { filter: brightness(0.72) saturate(0.85); }
+
+/* ---- View switch: aerial photograph / 3D model ---------------------------------- */
+.explorer__views { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.35rem; }
+.explorer__views button {
+  min-height: 2.4rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.explorer__views button.is-on { background: var(--gold-300); border-color: var(--gold-300); color: var(--forest-900); }
+.explorer__views span { margin-left: 0.6rem; font-size: 0.72rem; color: var(--on-dark-muted); }
+
+/* ---- Layers over the stage --------------------------------------------------- */
+.explorer__layers { position: relative; z-index: 2; height: 100%; }
+.explorer[data-3d] .explorer__layers { pointer-events: none; }
+.explorer[data-3d] .explorer__layers :is(button, a, nav, .explorer__window, .explorer__panel, .explorer__thumbs) { pointer-events: auto; }
+.explorer[data-3d] .explorer__scene.is-pointing { cursor: pointer; }
+.explorer[data-3d] .explorer__scene > .explorer__pin { translate: -1.375rem -50%; }
+.explorer[data-3d]:not([data-state="overview"]) .explorer__scene > .explorer__pin { opacity: 0; pointer-events: none; }
+
+/* Film grain and a vignette over the model: the picture reads as footage, not a render */
+.explorer__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 45%, rgba(4, 21, 15, 0) 55%, rgba(4, 21, 15, 0.55) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+}
+
+/* ---- Level list (overview, 3D) -------------------------------------------------- */
+.explorer__levels { grid-column: 1; align-self: start; display: grid; gap: 0.35rem; max-width: 26rem; }
+.explorer__levels-head { margin-top: 0.6rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-300); }
+.explorer__levels ol, .explorer__levels ul { display: grid; list-style: none; padding: 0; border-top: 1px solid var(--line-light); }
+.explorer__levels li { border-bottom: 1px solid var(--line-light); }
+.explorer__level {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 3.1rem;
+  padding-block: 0.3rem;
+  text-align: left;
+  color: var(--ivory-50);
+  transition: padding-left 0.5s var(--ease-out), color 0.35s;
+}
+.explorer__level .numeral { font-size: 1.5rem; line-height: 1; color: var(--gold-300); }
+.explorer__level strong { display: block; font-family: var(--font-display); font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 560; letter-spacing: -0.03em; line-height: 1.1; }
+.explorer__level small { display: block; font-size: 0.76rem; color: var(--on-dark-muted); }
+.explorer__level .i { opacity: 0; translate: -0.6rem 0; color: var(--gold-300); transition: opacity 0.35s, translate 0.5s var(--ease-out); }
+.explorer__level.is-hot { padding-left: 0.6rem; color: var(--gold-300); }
+.explorer__level.is-hot .i { opacity: 1; translate: 0 0; }
+.explorer__levels .explorer__item { font-size: clamp(1.05rem, 1.4vw, 1.25rem); min-height: 2.6rem; }
+.explorer__dot { display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.65rem; border-radius: 2px; vertical-align: 0.05em; }
+
+/* ---- A level of the building ------------------------------------------------------ */
+.explorer__floor {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-block: calc(var(--header-h-compact) + 1.25rem) 1.5rem;
+}
+.explorer__floor-panel { display: grid; gap: clamp(0.6rem, 1.5vh, 1.1rem); justify-items: start; align-content: center; max-width: 27rem; }
+.explorer__floor-num {
+  font-size: clamp(6rem, 16vw, 15rem);
+  line-height: 0.78;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(216, 195, 148, 0.75);
+}
+.explorer__floor-panel h3 { font-size: clamp(2.4rem, 5vw, 4.6rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.035em; outline: none; }
+.explorer__floor-spaces { width: 100%; display: grid; list-style: none; padding: 0; border-top: 1px solid var(--line-light); }
+.explorer__floor-spaces li { border-bottom: 1px solid var(--line-light); }
+.explorer__floor-spaces .explorer__item { min-height: 3rem; font-size: clamp(1.15rem, 1.7vw, 1.5rem); }
+.explorer__floor-spaces .explorer__item .i { opacity: 1; translate: 0 0; }
+.explorer__picker { position: absolute; right: 0; top: 50%; translate: 0 -50%; display: grid; gap: 0.5rem; }
+.explorer__picker button {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--line-light);
+  border-radius: 50%;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--ivory-50);
+  background: rgba(7, 29, 21, 0.55);
+  transition: background-color 0.35s, color 0.35s, border-color 0.35s, scale 0.5s var(--ease-out);
+}
+.explorer__picker button.is-on { background: var(--gold-300); border-color: var(--gold-300); color: var(--forest-900); scale: 1.12; }
+@media (hover: hover) { .explorer__picker button:not(.is-on):hover { border-color: var(--gold-300); color: var(--gold-300); } }
+.explorer[data-3d][data-state="level"] .explorer__shade {
+  background: linear-gradient(90deg, rgba(7, 29, 21, 0.9) 0%, rgba(7, 29, 21, 0.6) 26%, rgba(7, 29, 21, 0) 52%), linear-gradient(0deg, rgba(7, 29, 21, 0.5) 0%, rgba(7, 29, 21, 0) 26%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (max-width: 899px) {
+  .explorer__layers { height: auto; }
+  .explorer__floor { height: auto; padding-block: 1rem 1.5rem; gap: 1.25rem; }
+  .explorer__floor-num { font-size: 5.5rem; }
+  .explorer__picker { position: static; translate: none; display: flex; }
+  .explorer[data-3d][data-state="level"] .explorer__scene { position: relative; height: 56svh; }
+  .explorer[data-3d][data-state="level"] .explorer__shade { height: 56svh; bottom: auto; background: linear-gradient(180deg, rgba(7, 29, 21, 0) 70%, var(--forest-950) 100%); }
+  .explorer__grain { display: none; }
+}
+
+/* ---- The stage fits its content at any screen height ---------------------------- */
+@media (min-width: 900px) {
+  .explorer__stage { height: auto; min-height: max(100svh, 40rem); display: grid; }
+  .explorer__layers { height: auto; display: grid; }
+  .explorer__overview, .explorer__floor, .explorer__detail { height: auto; min-height: max(100svh, 40rem); }
+  .explorer__overview { align-content: center; row-gap: clamp(0.8rem, 2.2vh, 2rem); padding-block: calc(var(--header-h-compact) + 1rem) 1.5rem; }
+  .explorer__intro h2 { font-size: clamp(2rem, min(4.4vw, 8.5vh), 4.4rem); }
+  .explorer__intro { gap: clamp(0.5rem, 1.4vh, 1rem); }
+  .explorer__level { min-height: clamp(2.5rem, 6.2vh, 3.1rem); }
+  .explorer__floor-num { font-size: clamp(4.5rem, min(16vw, 22vh), 15rem); }
+  .explorer__floor-panel h3 { font-size: clamp(2rem, min(5vw, 8vh), 4.6rem); }
+
+  /* The 3D / photo switch sits in the top corner, clear of the lists */
+  .explorer__views { position: absolute; top: calc(var(--header-h-compact) + 1.25rem); right: 0; margin: 0; }
+}
+
+/* Places on the campus: a row of chips under the levels */
+.explorer__levels ul { display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 0; padding-top: 0.35rem; }
+.explorer__levels ul li { border-bottom: 0; }
+.explorer__levels ul .explorer__item {
+  width: auto;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: rgba(7, 29, 21, 0.45);
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.explorer__levels ul .explorer__item .i { display: none; }
+.explorer__levels ul .explorer__item.is-hot { padding-left: 1rem; background: var(--gold-300); border-color: var(--gold-300); color: var(--forest-900); }
+.explorer__levels { max-width: 27rem; }

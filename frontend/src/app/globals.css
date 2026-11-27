@@ -1,0 +1,52 @@
+/* The design system lives in src/styles (tokens → base → components → page styles).
+   Tailwind is loaded without its reset: utilities are available for layout, and sit
+   above the component layer so a utility always wins over a component rule.
+   All of the site's own CSS shares one layer, so ordinary specificity applies within it. */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+/* `.container` is the site's own layout class (styles/base.css), not Tailwind's. */
+@source not inline("container");
+
+@import "../styles/tokens.css";
+@import "../styles/base.css" layer(components);
+@import "../styles/components.css" layer(components);
+@import "../styles/home.css" layer(components);
+@import "../styles/pages.css" layer(components);
+@import "../styles/explorer.css" layer(components);
+@import "../styles/cinema.css" layer(components);
+@import "../styles/academics.css" layer(components);
+@import "../styles/why-ib.css" layer(components);
+@import "../styles/admissions.css" layer(components);
+@import "../styles/careers.css" layer(components);
+@import "../styles/contact.css" layer(components);
+@import "../styles/calendar.css" layer(components);
+@import "../styles/campus-life.css" layer(components);
+
+/* School palette and type, exposed to Tailwind (bg-forest-900, text-gold-300, font-display …) */
+@theme inline {
+  --color-forest-950: var(--forest-950);
+  --color-forest-900: var(--forest-900);
+  --color-forest-800: var(--forest-800);
+  --color-forest-700: var(--forest-700);
+  --color-forest-600: var(--forest-600);
+  --color-sage-50: var(--sage-50);
+  --color-sage-100: var(--sage-100);
+  --color-sage-200: var(--sage-200);
+  --color-sage-400: var(--sage-400);
+  --color-sage-600: var(--sage-600);
+  --color-ivory-50: var(--ivory-50);
+  --color-ivory-100: var(--ivory-100);
+  --color-ivory-200: var(--ivory-200);
+  --color-gold-700: var(--gold-700);
+  --color-gold-500: var(--gold-500);
+  --color-gold-300: var(--gold-300);
+  --color-gold-100: var(--gold-100);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --font-display: var(--font-display);
+  --font-accent: var(--font-accent);
+  --font-sans: var(--font-sans);
+}

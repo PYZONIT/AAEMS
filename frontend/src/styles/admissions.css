@@ -1,0 +1,283 @@
+/* ==========================================================================
+   AAEMS — Admissions and Book a Visit
+   Status band · the four-step path · entry table · documents checklist ·
+   fees · enquiry · visit page.
+   ========================================================================== */
+
+/* ---- Status band --------------------------------------------------------- */
+.adm-status { padding-block: clamp(1.4rem, 2.6vw, 2rem); border-top: 1px solid var(--line-light); }
+.adm-status__inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.9rem clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+.adm-status__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+.adm-status__dot {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--gold-300);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: spin 8s linear infinite;
+}
+.adm-status__text { font-size: 1rem; line-height: 1.55; color: var(--on-dark-muted); }
+.adm-status__text strong {
+  margin-right: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  color: var(--ivory-50);
+}
+.adm-status .link-arrow { color: var(--gold-300); white-space: nowrap; }
+@media (max-width: 899px) {
+  .adm-status__inner { grid-template-columns: 1fr; justify-items: start; }
+  .adm-status__text strong { display: block; margin: 0 0 0.25rem; }
+}
+
+/* ---- The admissions process: a sticky heading beside a numbered path ----- */
+.adm-process { overflow: clip; }
+.adm-process__mark {
+  position: absolute;
+  left: -9rem;
+  bottom: -11rem;
+  width: 32rem;
+  height: auto;
+  color: var(--gold-300);
+  opacity: 0.1;
+  pointer-events: none;
+}
+.adm-process__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: 3rem;
+  align-items: start;
+}
+.adm-process__aside {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: 1.4rem;
+  justify-items: start;
+  position: sticky;
+  top: calc(var(--header-h-compact) + 2.5rem);
+}
+.adm-process__aside h2 { font-size: clamp(2.2rem, 4.4vw, 4rem); }
+.adm-process__aside .lead strong { color: var(--ivory-50); font-weight: 600; }
+.adm-process__path { grid-column: 7 / -1; display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.adm-process__note { max-width: 40rem; }
+
+.adm-path { --adm-num: clamp(3.25rem, 5vw, 4.5rem); display: grid; }
+.adm-path__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--adm-num) minmax(0, 1fr);
+  column-gap: clamp(1.1rem, 2.4vw, 2.25rem);
+  padding-bottom: clamp(2.75rem, 7vw, 5.5rem);
+}
+.adm-path__step:last-child { padding-bottom: 0.5rem; }
+/* The line that joins one step to the next, and the gold line that fills it */
+.adm-path__step:not(:last-child)::before,
+.adm-path__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--adm-num) / 2 - 0.5px);
+  top: var(--adm-num);
+  bottom: 0;
+  width: 1px;
+}
+.adm-path__step:not(:last-child)::before { background: var(--line-light); }
+.adm-path__step:not(:last-child)::after { background: var(--gold-300); transform-origin: top center; }
+.adm-path__num {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--adm-num);
+  height: var(--adm-num);
+  border: 1px solid var(--gold-300);
+  border-radius: 50%;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: calc(var(--adm-num) * 0.5);
+  line-height: 1;
+  color: var(--forest-900);
+  background: var(--gold-300);
+}
+.adm-path__body { display: grid; gap: 0.7rem; align-content: start; padding-top: calc(var(--adm-num) / 2 - 0.6rem); }
+.adm-path__count { font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-300); }
+.adm-path__count span { opacity: 0.6; }
+.adm-path__body h3 { font-size: clamp(1.7rem, 3vw, 2.6rem); }
+.adm-path__body > p:last-child { max-width: 32rem; color: var(--on-dark-muted); }
+
+/* Where the browser can tie animation to scrolling, the path draws itself as you read */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .adm-path__step { view-timeline: --adm-step block; view-timeline-inset: 62% 38%; }
+    .adm-path__step:not(:last-child)::after {
+      animation: adm-path-draw linear both;
+      animation-timeline: --adm-step;
+      animation-range: cover 0% cover 100%;
+    }
+    .adm-path__num {
+      animation: adm-path-lit linear both;
+      animation-timeline: --adm-step;
+      animation-range: cover 0% cover 12%;
+    }
+  }
+}
+@keyframes adm-path-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes adm-path-lit {
+  from { color: var(--gold-300); background: var(--forest-800); }
+  to { color: var(--forest-900); background: var(--gold-300); }
+}
+
+@media (max-width: 959px) {
+  .adm-process__aside { grid-column: 1 / -1; position: static; }
+  .adm-process__path { grid-column: 1 / -1; }
+}
+
+/* ---- Entry points --------------------------------------------------------- */
+.adm-entry__note { margin-top: 1.5rem; max-width: 46rem; }
+.adm-entry .data-table td { font-size: 1rem; }
+.adm-entry .data-table td[data-label="Grades"] { white-space: nowrap; }
+@media (max-width: 699px) {
+  /* Each stage becomes its own block: nothing to scroll sideways */
+  .adm-entry { overflow: visible; }
+  .adm-entry .data-table { min-width: 0; display: block; }
+  .adm-entry .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .adm-entry .data-table tbody { display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
+  .adm-entry .data-table tr { display: grid; gap: 0.75rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+  .adm-entry .data-table th[scope="row"] { display: block; padding: 0; border: 0; font-size: 1.6rem; }
+  .adm-entry .data-table td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    justify-items: start;
+    padding: 0;
+    border: 0;
+  }
+  .adm-entry .data-table td::before {
+    content: attr(data-label);
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+}
+
+/* ---- Documents checklist --------------------------------------------------- */
+.adm-docs__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: 2.5rem; align-items: center; }
+.adm-docs__media { grid-column: 1 / span 4; }
+.adm-docs__frame { aspect-ratio: 3 / 4; border-radius: 50vw 50vw 0 0; }
+.adm-docs__frame img { height: 116%; }
+.adm-docs__text { grid-column: 6 / -1; display: grid; gap: 1.25rem; justify-items: start; }
+.adm-docs__text h2 { font-size: clamp(2.2rem, 4.4vw, 4rem); }
+.adm-docs__text .lead { color: var(--text); }
+
+.adm-checklist { width: 100%; margin-top: 0.5rem; border-top: 1px solid var(--line-strong); }
+.adm-checklist li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+  align-items: center;
+  padding-block: clamp(0.85rem, 1.6vw, 1.15rem);
+  border-bottom: 1px solid var(--line-strong);
+}
+.adm-checklist__box {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1px solid var(--forest-800);
+  border-radius: 50%;
+  color: var(--ivory-50);
+  background: var(--forest-800);
+}
+.adm-checklist__box svg { width: 0.9rem; height: 0.9rem; }
+.adm-checklist__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.adm-checklist__num { font-size: 1.25rem; line-height: 1; color: var(--gold-700); }
+@media (max-width: 899px) {
+  .adm-docs__media { grid-column: 1 / -1; order: 2; width: min(100%, 22rem); }
+  .adm-docs__frame { aspect-ratio: 1 / 1; }
+  .adm-docs__text { grid-column: 1 / -1; }
+}
+
+/* ---- Fees ------------------------------------------------------------------ */
+.adm-fees { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 40rem; border-block: 1px solid var(--line-strong); }
+.adm-fees > div { display: grid; gap: 0.4rem; padding: 1.4rem 1.5rem 1.5rem 0; }
+.adm-fees > div + div { padding-left: 1.5rem; border-left: 1px solid var(--line-strong); }
+.adm-fees dt { font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+.adm-fees dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.2rem, 1.9vw, 1.6rem); font-weight: 560; letter-spacing: -0.03em; line-height: 1.15; }
+@media (max-width: 479px) {
+  .adm-fees { grid-template-columns: 1fr; }
+  .adm-fees > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-strong); }
+}
+
+/* ---- Enquiry ---------------------------------------------------------------- */
+.adm-enquire__grid { align-items: start; row-gap: 3rem; }
+.adm-enquire__info {
+  grid-column: 1 / span 6;
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  position: sticky;
+  top: calc(var(--header-h-compact) + 2.5rem);
+}
+.adm-enquire__info h2 { font-size: clamp(2.3rem, 4.8vw, 4.4rem); }
+.adm-enquire__info .link-arrow { color: var(--gold-300); }
+@media (max-width: 1099px) {
+  .adm-enquire__info { grid-column: 1 / -1; position: static; }
+}
+
+.adm-contact { padding-block: clamp(3rem, 6vw, 5rem); }
+
+/* ==========================================================================
+   Book a Visit
+   ========================================================================== */
+.visit-book__grid { align-items: start; row-gap: 3rem; }
+.visit-book__info { grid-column: 1 / span 6; display: grid; gap: 1.5rem; justify-items: start; }
+.visit-book__info h2 { font-size: clamp(2.3rem, 4.8vw, 4.4rem); }
+.visit-expect { width: 100%; margin-top: 0.5rem; border-top: 1px solid var(--line); }
+.visit-expect li {
+  display: grid;
+  grid-template-columns: clamp(2.25rem, 4vw, 3.25rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  padding-block: clamp(1.1rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--line);
+}
+.visit-expect .numeral { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1; color: var(--gold-300); }
+.visit-expect p { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.5; color: var(--on-dark); }
+@media (max-width: 1099px) {
+  .visit-book__info { grid-column: 1 / -1; }
+}
+
+/* A photograph band between the form and the contact details */
+.visit-band { position: relative; }
+.visit-band__frame { aspect-ratio: 21 / 8; border-radius: clamp(6rem, 18vw, 18rem) clamp(6rem, 18vw, 18rem) 0 0; }
+.visit-band__frame img { height: 124%; }
+@media (max-width: 699px) {
+  .visit-band__frame { aspect-ratio: 4 / 3; }
+}
+.visit-find { padding-top: clamp(3rem, 6vw, 5rem); }
+.visit-find .sec-head { margin-bottom: clamp(2rem, 4vw, 3.5rem); }

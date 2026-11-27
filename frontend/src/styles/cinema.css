@@ -1,0 +1,221 @@
+/* ==========================================================================
+   AAEMS — Cinematic opening and full-screen chapters (homepage)
+   Default state is the still, readable one. The .has-motion rules set the
+   stage for the scroll choreography in lib/site.js.
+   ========================================================================== */
+
+/* ---- Opening scene ------------------------------------------------------ */
+.cinema { position: relative; background: var(--forest-950); color: var(--ivory-50); }
+.cinema__stage { position: relative; height: 100vh; height: 100svh; min-height: 38rem; overflow: hidden; isolation: isolate; }
+
+.cinema__shot { position: absolute; inset: 0; z-index: 0; will-change: transform, opacity; }
+.cinema__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.cinema__shot--near img { object-position: 58% 50%; }
+.cinema__shot:not(.cinema__shot--near) { display: none; }
+.has-motion .cinema__shot:not(.cinema__shot--near) { display: block; }
+.has-motion .cinema__shot--near { opacity: 0; }
+
+/* Dusk grade: lifts the type off the photograph */
+.cinema__grade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(7, 29, 21, 0.86) 0%, rgba(7, 29, 21, 0.5) 42%, rgba(7, 29, 21, 0.05) 78%),
+    linear-gradient(0deg, rgba(7, 29, 21, 0.85) 0%, rgba(7, 29, 21, 0) 42%),
+    linear-gradient(180deg, rgba(7, 29, 21, 0.55) 0%, rgba(7, 29, 21, 0) 22%);
+}
+.has-motion .cinema__grade { opacity: 0.35; }
+
+.cinema__fog, .cinema__clouds, .cinema__name { display: none; }
+.has-motion .cinema__fog {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(226, 230, 224, 0.96) 0%, rgba(206, 213, 207, 0.92) 55%, rgba(170, 182, 176, 0.9) 100%);
+}
+.has-motion .cinema__clouds { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.cinema__clouds img { position: absolute; height: auto; max-width: none; will-change: transform, opacity; filter: drop-shadow(0 2rem 3rem rgba(30, 50, 42, 0.18)); }
+
+/* The school's name, hanging in the cloud */
+.has-motion .cinema__name {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(0.4rem, 1.2vh, 1rem);
+  padding-inline: var(--gutter);
+  text-align: center;
+  color: var(--forest-900);
+  will-change: transform, opacity;
+}
+.cinema__name-place { font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: var(--forest-700); }
+.cinema__name-big {
+  font-family: var(--font-accent);
+  font-size: clamp(3.6rem, 13.5vw, 14rem);
+  line-height: 0.86;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  /* the lower half of the word dissolves into the cloud, as if seen through it */
+  -webkit-mask-image: linear-gradient(180deg, #000 42%, rgba(0, 0, 0, 0.25) 100%);
+  mask-image: linear-gradient(180deg, #000 42%, rgba(0, 0, 0, 0.25) 100%);
+}
+.cinema__name-sub { font-family: var(--font-accent); font-size: clamp(1.1rem, 3.2vw, 2.9rem); letter-spacing: 0.3em; text-transform: uppercase; color: var(--forest-800); }
+
+/* Headline */
+.cinema__copy {
+  position: absolute;
+  z-index: 5;
+  left: 0; right: 0;
+  bottom: clamp(4.5rem, 12vh, 8.5rem);
+  display: grid;
+  gap: clamp(1rem, 2.4vh, 1.6rem);
+  justify-items: start;
+}
+.cinema__title { font-size: clamp(2.8rem, 6.6vw, 7.4rem); font-weight: 600; line-height: 0.92; letter-spacing: -0.035em; }
+.cinema__title span { display: block; }
+.cinema__title em { color: var(--gold-300); }
+.cinema__lead { max-width: 31rem; font-size: var(--fs-lead); line-height: 1.55; color: var(--on-dark-muted); }
+.cinema__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.4rem; }
+.has-motion .cinema__copy { visibility: hidden; }
+
+.cinema__scroll {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 1.5rem;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--forest-800);
+}
+.cinema__scroll i { width: 1px; height: 2.6rem; background: currentColor; transform-origin: top; animation: cinema-scroll 2.2s var(--ease-in-out) infinite; }
+@keyframes cinema-scroll { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+html:not(.has-motion) .cinema__scroll { display: none; }
+
+@media (max-width: 699px) {
+  .cinema__copy { bottom: 3.5rem; }
+  .cinema__grade { background: linear-gradient(0deg, rgba(7, 29, 21, 0.94) 0%, rgba(7, 29, 21, 0.6) 48%, rgba(7, 29, 21, 0.15) 78%), linear-gradient(180deg, rgba(7, 29, 21, 0.55) 0%, rgba(7, 29, 21, 0) 22%); }
+  .cinema__clouds img { width: 190% !important; }
+}
+
+/* ---- Header over the opening scene: clear, with light type ----------------- */
+.site-header.is-cinema,
+.site-header.is-cinema.is-scrolled {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--ivory-50);
+}
+.site-header.is-cinema .brand__on-light { display: none; }
+.site-header.is-cinema .brand__on-dark { display: block; }
+.site-header.is-cinema .nav-toggle { color: var(--gold-300); }
+.site-header.is-cinema .header-cta { --btn-bg: var(--gold-300); --btn-fg: var(--forest-900); --btn-disc: var(--forest-900); --btn-disc-fg: var(--gold-100); }
+.site-header.is-cinema .burger { background: var(--gold-300); color: var(--forest-900); }
+/* While the name is still in cloud the type is dark */
+.site-header.is-cinema.is-cloud { color: var(--forest-900); }
+.site-header.is-cinema.is-cloud .brand__on-light { display: block; }
+.site-header.is-cinema.is-cloud .brand__on-dark { display: none; }
+.site-header.is-cinema.is-cloud .nav-toggle { color: var(--gold-700); }
+.site-header.is-cinema.is-cloud .header-cta { --btn-bg: var(--forest-800); --btn-fg: var(--ivory-50); --btn-disc: var(--gold-300); --btn-disc-fg: var(--forest-900); }
+.site-header.is-cinema.is-cloud .burger { background: var(--forest-800); color: var(--ivory-50); }
+.nav-open .site-header.is-cinema .brand__on-light { display: none; }
+.nav-open .site-header.is-cinema .brand__on-dark { display: block; }
+
+/* ---- Chapters --------------------------------------------------------------- */
+.chapters { position: relative; background: var(--forest-950); color: var(--ivory-50); }
+.chapter { position: relative; min-height: 86svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+.chapter__media { position: absolute; inset: 0; z-index: -1; }
+.chapter__media img { width: 100%; height: 100%; object-fit: cover; }
+.chapter__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(7, 29, 21, 0.9) 0%, rgba(7, 29, 21, 0.35) 45%, rgba(7, 29, 21, 0.12) 100%), linear-gradient(90deg, rgba(7, 29, 21, 0.55) 0%, rgba(7, 29, 21, 0) 60%);
+}
+.chapter__text { display: grid; gap: clamp(0.8rem, 2vh, 1.4rem); justify-items: start; padding-block: clamp(3rem, 9vh, 6.5rem); }
+.chapter__count { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--on-dark-muted); font-variant-numeric: tabular-nums; }
+.chapter__count .numeral { font-size: 1.7rem; letter-spacing: 0; color: var(--gold-300); }
+.chapter__kicker { margin-left: 0.9rem; padding: 0.25rem 0.8rem; border: 1px solid rgba(251, 249, 243, 0.4); border-radius: var(--radius-pill); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ivory-50); }
+.chapter__title { font-family: var(--font-accent); font-weight: 400; font-size: clamp(3.6rem, 12vw, 12.5rem); line-height: 0.86; letter-spacing: -0.02em; }
+.chapter__line { max-width: 30rem; font-size: var(--fs-lead); line-height: 1.5; color: rgba(251, 249, 243, 0.86); }
+.chapters__bar { display: none; }
+
+.has-motion .chapters__stage { position: relative; height: 100vh; height: 100svh; min-height: 36rem; overflow: hidden; }
+.has-motion .chapter { position: absolute; inset: 0; min-height: 0; will-change: clip-path; }
+.has-motion .chapters__bar { display: block; position: absolute; z-index: 5; left: var(--gutter); right: var(--gutter); bottom: 1.5rem; height: 1px; background: rgba(251, 249, 243, 0.25); }
+.has-motion .chapters__bar span { display: block; height: 100%; background: var(--gold-300); transform: scaleX(0); transform-origin: left center; }
+
+/* ==========================================================================
+   The homepage after the opening: one continuous dark film.
+   The light sections of the design system are re-toned here by re-pointing
+   their colour tokens, so every component inside follows without new rules.
+   ========================================================================== */
+main:has(> .cinema) > :is(.facts-band, .band, .surface-ivory, .surface-ivory-2, .surface-sage),
+main:has(> .cinema) .vm__half.surface-sage {
+  --ink: #f6f1e6;
+  --ink-2: rgba(251, 249, 243, 0.78);
+  --ink-3: rgba(251, 249, 243, 0.58);
+  --text: var(--on-dark);
+  --text-muted: var(--on-dark-muted);
+  --line: var(--line-light);
+  --line-strong: rgba(251, 249, 243, 0.34);
+  --gold-700: var(--gold-300);
+  --gold-500: #cfb682;
+  --ivory-100: #113527;
+  --ivory-200: #17402f;
+  --sage-100: #103225;
+  --sage-200: #1b4634;
+  --mq-stroke: rgba(216, 195, 148, 0.7);
+  color: var(--on-dark);
+  background: var(--forest-950);
+}
+main:has(> .cinema) > .surface-ivory-2 { background: #0a271d; }
+main:has(> .cinema) > .surface-sage, main:has(> .cinema) .vm__half.surface-sage { background: var(--forest-900); }
+main:has(> .cinema) > .band { color: var(--ivory-50); }
+main:has(> .cinema) > :is(.surface-ivory, .surface-ivory-2, .surface-sage) .btn:not(.btn--gold):not(.btn--ghost-light):not(.btn--ghost-dark) {
+  --btn-bg: var(--gold-300); --btn-fg: var(--forest-900); --btn-disc: var(--forest-900); --btn-disc-fg: var(--gold-100);
+}
+main:has(> .cinema) > :is(.surface-ivory, .surface-ivory-2, .surface-sage) .btn--ghost-dark {
+  --btn-fg: var(--ivory-50); --btn-disc: var(--ivory-50); --btn-disc-fg: var(--forest-900); border-color: rgba(251, 249, 243, 0.45);
+}
+main:has(> .cinema) .story__img-inset { outline-color: var(--forest-950); }
+main:has(> .cinema) .filters button.is-active { color: var(--forest-900); }
+
+/* Each section arrives as a sheet sliding over the one before it */
+main:has(> .cinema) > section.section {
+  position: relative;
+  margin-top: -2.75rem;
+  border-radius: 2.75rem 2.75rem 0 0;
+  box-shadow: 0 -1.5rem 3rem -1.5rem rgba(0, 0, 0, 0.55);
+}
+main:has(> .cinema) > .facts-band { padding-bottom: 2.75rem; }
+@media (max-width: 699px) {
+  main:has(> .cinema) > section.section { margin-top: -1.5rem; border-radius: 1.5rem 1.5rem 0 0; }
+}
+
+/* Cards that were light panels become dark panels with a hairline */
+main:has(> .cinema) :is(.stage--primary, .value) { background: #0f3125; border: 1px solid var(--line-light); color: var(--on-dark); }
+main:has(> .cinema) .tally strong { color: var(--gold-300); opacity: 1; }
+main:has(> .cinema) .stage__badge { color: var(--gold-300); border-color: rgba(216, 195, 148, 0.5); }
+
+/* On the homepage the header is dark glass, to sit with the film */
+html:has(main > .cinema) .site-header.is-scrolled:not(.is-cinema) {
+  background: rgba(7, 29, 21, 0.82);
+  box-shadow: 0 1px 0 var(--line-light);
+  color: var(--ivory-50);
+}
+html:has(main > .cinema) .site-header.is-scrolled:not(.is-cinema) .brand__on-light { display: none; }
+html:has(main > .cinema) .site-header.is-scrolled:not(.is-cinema) .brand__on-dark { display: block; }
+html:has(main > .cinema) .site-header.is-scrolled:not(.is-cinema) .nav-toggle { color: var(--gold-300); }
+html:has(main > .cinema) .site-header.is-scrolled:not(.is-cinema) .header-cta { --btn-bg: var(--gold-300); --btn-fg: var(--forest-900); --btn-disc: var(--forest-900); --btn-disc-fg: var(--gold-100); }
+html:has(main > .cinema) .site-header.is-scrolled:not(.is-cinema) .burger { background: var(--gold-300); color: var(--forest-900); }
