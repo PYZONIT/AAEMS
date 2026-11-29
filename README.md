@@ -21,6 +21,43 @@ npm run build && npm run start   # production build
 The frontend runs on its own. Without a backend, pages use the verified content in
 `frontend/src/data`, and forms open the visitor's email app addressed to the school office.
 
+## Run with Docker
+
+The whole stack — PostgreSQL, the Django CMS/API, the Next.js site and an nginx front door — runs
+with Docker Compose. Only `docker` is needed; no local Node or Python.
+
+```
+cp .env.example .env              # then fill in DJANGO_SECRET_KEY and POSTGRES_PASSWORD
+docker compose up -d --build      # http://localhost:8080
+```
+
+First time only — create an admin login and load the school's content into the CMS:
+
+```
+docker compose exec backend python manage.py createsuperuser
+docker compose exec backend python manage.py seed_content
+```
+
+The admin is then at <http://localhost:8080/admin/>. `seed_content` leaves records edited in the admin
+alone; `seed_content --reset` overwrites them with the content in `backend/cms/seed/`.
+
+| Service    | What it runs                                  | Reached at |
+| ---------- | --------------------------------------------- | ---------- |
+| `web`      | nginx — the only published port               | `http://localhost:${HTTP_PORT}` (8080) |
+| `frontend` | Next.js production server (`output: "standalone"`) | via `web`, all paths except below |
+| `backend`  | Django + gunicorn; migrates on every start    | via `web`: `/api/`, `/admin/`, `/static/` |
+| `db`       | PostgreSQL 18                                 | internal only |
+
+- Forms post to `/api/v1` on the same address, so no CORS set-up is needed.
+- Uploads (`/media/`) and the admin's static files are served by nginx from named volumes.
+  Résumés go to the `private` volume and are never served.
+- Data lives in the `pgdata`, `media`, `private` and `static` volumes; `docker compose down` keeps
+  them, `docker compose down -v` deletes them.
+- After changing code: `docker compose up -d --build`. For day-to-day frontend work `npm run dev`
+  is faster than rebuilding the image.
+- For production, put the stack behind a TLS proxy and set in `.env`: `SITE_URL=https://…`,
+  `SITE_HOSTS`, `DJANGO_BEHIND_PROXY=true` and `DJANGO_SECURE_SSL_REDIRECT=true`.
+
 ## Run the CMS and connect it
 
 Setup, environment variables and the API contract are in [`backend/README.md`](backend/README.md).
