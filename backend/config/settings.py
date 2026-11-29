@@ -86,7 +86,9 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 # Public uploads (facility, gallery and content images).
-MEDIA_URL = "media/"
+# An absolute URL (e.g. https://www.aaems.in/media/) makes API image links point at the public site even when
+# the frontend reads the API over an internal address, as it does in Docker.
+MEDIA_URL = env_str("DJANGO_MEDIA_URL", "media/")
 MEDIA_ROOT = BASE_DIR / "media"
 # Résumés. Deliberately outside MEDIA_ROOT and never mapped to a URL; staff download them through the admin.
 PRIVATE_MEDIA_ROOT = BASE_DIR / "private"
