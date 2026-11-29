@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Ast, Editorial, Faq, PageHero, SectionHead, delay } from "@/components/Blocks";
-import Icon, { Khatam } from "@/components/Icon";
+import { Ast, Editorial, Faq, SectionHead, delay } from "@/components/Blocks";
+import ChapterNav from "@/components/ChapterNav";
+import WelcomeHero from "@/components/WelcomeHero";
+import Icon, { GrowthMark } from "@/components/Icon";
 import Photo from "@/components/Photo";
 import SiteScripts from "@/components/SiteScripts";
 
@@ -21,9 +23,10 @@ const figures: { value: string; count?: number; label: string }[] = [
   { value: "1983", count: 1983, label: "Association of Indian Universities first recognised the IB Diploma" },
 ];
 
-const pairings: { title: string; ib: string; quote: string; source: string }[] = [
+const pairings: { title: string; ib: string; quote: string; source: string; icon: ReactNode }[] = [
   {
     title: "International-mindedness",
+    icon: <><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17" /><path d="M12 3.5c2.3 2.3 3.5 5.2 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.2-3.5-8.5S9.7 5.8 12 3.5Z" /></>,
     ib: "The IB asks schools to develop “internationally minded people who, recognising their common humanity and shared guardianship of the planet, help to create a better and more peaceful world.” It wants children to understand that other people, with their differences, can also be right.",
     quote:
       "“O mankind, We created you from a male and a female and made you peoples and tribes so that you may come to know one another. Truly the most noble of you in the sight of God is the most righteous of you.”",
@@ -31,12 +34,14 @@ const pairings: { title: string; ib: string; quote: string; source: string }[] =
   },
   {
     title: "Inquiry",
+    icon: <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5.5 5.5" /><path d="M10.5 7.5a3 3 0 0 1 3 3" /></>,
     ib: "The PYP is built on inquiry: children learn by asking, investigating and constructing understanding, not by receiving it. The IB learner is an inquirer first — someone who never stops asking.",
     quote: "“My Lord, increase me in knowledge.”",
     source: "The Qur’an, 20:114",
   },
   {
     title: "Character",
+    icon: <><path d="M12 3.5v17M7.5 20.5h9M5 6.5h14" /><path d="m5 6.5-2.5 6a2.5 2.5 0 0 0 5 0Z" /><path d="m19 6.5-2.5 6a2.5 2.5 0 0 0 5 0Z" /></>,
     ib: "Of the ten learner-profile attributes, more than half are about character rather than intellect: principled, caring, open-minded, balanced, reflective, courageous. The IB measures a school by the people it produces, not only the marks.",
     quote: "“I was sent only to perfect good character.”",
     source: "The Prophet Muhammad, peace be upon him · Hadith (Musnad Aḥmad)",
@@ -92,18 +97,28 @@ const questions: { question: string; answer: ReactNode }[] = [
   },
 ];
 
-function PracticeColumn({ id, kicker, title, items }: { id: string; kicker: string; title: ReactNode; items: string[] }) {
+/* The road to authorization. Only "Candidacy" carries a date: the one stated on this page. */
+const steps = [
+  { t: "Consideration", d: "The school studies the programme and prepares to apply.", state: "done" },
+  { t: "Candidacy", d: "Since October 2026: the PYP runs in Grades 1–5 on a trial basis, teachers train and policies are built.", state: "now" },
+  { t: "Verification visit", d: "The IB visits the school to see the programme in practice.", state: "next" },
+  { t: "Authorization decision", d: "The IB decides whether to authorize the school. It is not guaranteed.", state: "next" },
+];
+
+function PracticeColumn({ id, kicker, title, items, kind }: { id: string; kicker: string; title: ReactNode; items: string[]; kind: "change" | "stay" }) {
   return (
-    <div className="ib-practice__col" data-reveal>
+    <div className={`ib-practice__col ib-practice__col--${kind}`} data-reveal>
       <p className="ib-practice__kicker numeral" aria-hidden="true">
         {kicker}
       </p>
       <h3 id={id}>{title}</h3>
       <ol aria-labelledby={id}>
-        {items.map((item, i) => (
+        {items.map((item) => (
           <li key={item}>
-            <span className="numeral" aria-hidden="true">
-              {i + 1}
+            <span className="ib-practice__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                {kind === "change" ? <path d="M5 12h14M13 6l6 6-6 6" /> : <path d="m5 12.5 4.5 4.5L19 7.5" />}
+              </svg>
             </span>
             <p>{item}</p>
           </li>
@@ -116,7 +131,7 @@ function PracticeColumn({ id, kicker, title, items }: { id: string; kicker: stri
 export default function WhyIbPage() {
   return (
     <>
-      <PageHero
+      <WelcomeHero
         crumb="Why the IB?"
         eyebrow="Primary Years Programme · Grades 1–5"
         title={
@@ -127,9 +142,23 @@ export default function WhyIbPage() {
         lead="Why a school in the tribal belt of Nandurbar chose the Primary Years Programme — and what it means for your child."
         image="group-study"
         imagePosition="50% 40%"
+        caption="Students learning together"
         actions={[
           { label: "The Questions Parents Ask", href: "#questions" },
-          { label: "Book a Campus Visit", href: "/book-a-visit", variant: "ghost" },
+          { label: "Book a Campus Visit", href: "/book-a-visit", ghost: true },
+        ]}
+      />
+
+      <ChapterNav
+        items={[
+          { id: "a-fair-question", label: "A Fair Question" },
+          { id: "what-the-ib-is", label: "In Brief" },
+          { id: "why-it-fits", label: "Why It Fits" },
+          { id: "access", label: "Access" },
+          { id: "in-practice", label: "In Practice" },
+          { id: "teachers", label: "Teachers" },
+          { id: "where-we-are", label: "Where We Are" },
+          { id: "questions", label: "Questions" },
         ]}
       />
 
@@ -148,7 +177,7 @@ export default function WhyIbPage() {
             We are a State Board school in Akkalkuwa. Most of our families pay about a thousand rupees a month. Most of our teachers had never heard of the International Baccalaureate two years ago. And we have chosen to take our primary years through the most demanding primary curriculum in the world.
           </p>
           <div className="ib-open__body">
-            <Khatam className="ib-open__mark" ring />
+            <GrowthMark className="ib-open__mark" ring />
             <div className="ib-open__text">
               <p data-reveal>
                 People ask us why, and they are right to. The honest answer is not that the IB is prestigious, though it is. It is that when we looked carefully at what we wanted for our children — minds that ask, character that holds, and a sense of belonging to the whole human family — we found that the IB had written it down more clearly than any other curriculum we could find. This page explains that answer properly.
@@ -228,13 +257,17 @@ export default function WhyIbPage() {
             {pairings.map((p, i) => (
               <article className="ib-pair" key={p.title}>
                 <div className="ib-pair__ib" data-reveal>
-                  <span className="ib-pair__num numeral" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  <div className="ib-pair__top">
+                    <span className="ib-pair__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{p.icon}</svg>
+                    </span>
+                    <span className="ib-pair__num" aria-hidden="true">{String(i + 1).padStart(2, "0")} / 03</span>
+                  </div>
                   <h3>{p.title}</h3>
                   <p className="ib-pair__label">The IB says</p>
                   <p>{p.ib}</p>
                 </div>
+                <span className="ib-pair__link" aria-hidden="true">&amp;</span>
                 <figure className="ib-pair__ours" data-reveal style={delay(150)}>
                   <p className="ib-pair__label">Our tradition says</p>
                   <blockquote>{p.quote}</blockquote>
@@ -312,6 +345,7 @@ export default function WhyIbPage() {
                 </>
               }
               items={changes}
+              kind="change"
             />
             <PracticeColumn
               id="practice-stays"
@@ -322,6 +356,7 @@ export default function WhyIbPage() {
                 </>
               }
               items={stays}
+              kind="stay"
             />
           </div>
         </div>
@@ -390,6 +425,20 @@ export default function WhyIbPage() {
           <p className="callout" data-reveal>
             During this period the PYP is not being offered under authorized status but only on a trial basis, as a candidate school. Candidate status gives no guarantee that authorization will be granted. We say this plainly because it is true, and because a school that asks its children to be principled should be principled about its own status.
           </p>
+          <ol className="ib-steps" aria-label="The road to IB authorization" data-reveal>
+            {steps.map((step, i) => (
+              <li key={step.t} className={`ib-steps__item is-${step.state}`}>
+                <span className="ib-steps__dot" aria-hidden="true">{step.state === "done" ? "✓" : i + 1}</span>
+                <div>
+                  <p className="ib-steps__title">
+                    {step.t}
+                    {step.state === "now" ? <span className="ib-steps__here">We are here</span> : null}
+                  </p>
+                  <p className="ib-steps__text">{step.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
           <p data-reveal>
             What we can promise is the work: an experienced PYP leadership team, teachers in sustained training, and a programme already running in Grades 1–5 that you are welcome to come and see.
           </p>
@@ -414,7 +463,7 @@ export default function WhyIbPage() {
 
       {/* Closing */}
       <section className="section quote-band ib-closing surface-forest" aria-label="One community at a time">
-        <Khatam className="quote-band__mark" ring />
+        <GrowthMark className="quote-band__mark" ring />
         <div className="container">
           <figure>
             <p className="eyebrow" data-reveal>

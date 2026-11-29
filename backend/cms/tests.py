@@ -214,11 +214,12 @@ class SeedContentTests(ApiTestCase):
         # Stand-in photographs, so the test does not depend on the frontend folder.
         cls.images_dir = TEMP_ROOT / "seed-images"
         cls.images_dir.mkdir(parents=True, exist_ok=True)
-        for facility in FACILITIES:
-            for file_name, _alt in facility["images"]:
-                (cls.images_dir / file_name).write_bytes(b"image")
-        for file_name, *_ in GALLERY:
-            (cls.images_dir / file_name).write_bytes(b"image")
+        names = [file_name for facility in FACILITIES for file_name, _alt in facility["images"]]
+        names += [file_name for file_name, *_ in GALLERY]
+        for file_name in names:
+            path = cls.images_dir / file_name  # some live in a subfolder (opt/)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"image")
 
     def seed(self, *args):
         out = StringIO()
@@ -234,7 +235,7 @@ class SeedContentTests(ApiTestCase):
         self.assertEqual(
             self.counts(),
             {
-                "SiteSettings": 1, "Facility": 7, "FacilityImage": 18, "GalleryImage": 23,
+                "SiteSettings": 1, "Facility": 7, "FacilityImage": 23, "GalleryImage": 51,
                 "Vacancy": 13, "Event": 101, "FAQ": 12, "ContentBlock": 0,
             },
         )
@@ -255,7 +256,11 @@ class SeedContentTests(ApiTestCase):
         )
         self.assertEqual(
             list(Facility.objects.get(slug="hostels").images.values_list("image", "alt")),
-            [("facilities/hero-1.jpg", "The school lawns and tree-lined walk, seen from an upper floor")],
+            [
+                ("facilities/opt/campus-courtyard-1600.webp", "The school wings and gardens, seen from an upper floor"),
+                ("facilities/opt/campus-lawn-1600.webp", "A green lawn and frangipani tree in front of the school wings"),
+                ("facilities/hero-1.jpg", "The school lawns and tree-lined walk, seen from an upper floor"),
+            ],
         )
         for image in [*FacilityImage.objects.all(), *GalleryImage.objects.all()]:
             self.assertTrue(Path(image.image.path).is_file())
@@ -271,27 +276,28 @@ class SeedContentTests(ApiTestCase):
         self.assertTrue(data["swimming-pool"]["description"].startswith("Swimming in the school pool — part of sport"))
         self.assertEqual(
             [image["image"].rsplit("/", 1)[-1] for image in data["sports-grounds"]["images"]],
-            ["archery.jpg", "boxing.jpg", "physical-training.jpg", "archery-2.jpg", "boxing-2.jpg"],
+            ["drone-grounds-1600.webp", "archery.jpg", "boxing.jpg", "physical-training.jpg", "archery-2.jpg", "boxing-2.jpg"],
         )
-        self.assertEqual([len(item["images"]) for item in data.values()], [3, 3, 3, 5, 1, 2, 1])
+        self.assertEqual([len(item["images"]) for item in data.values()], [3, 3, 3, 6, 3, 2, 3])
 
     def test_gallery_is_seeded_in_order(self):
         self.seed()
         data = self.get("gallery/").json()
-        self.assertEqual(len(data), 23)
+        self.assertEqual(len(data), 51)
         self.assertEqual(
             [(item["image"].rsplit("/", 1)[-1], item["category"], item["caption"], item["alt"]) for item in data],
-            GALLERY,
+            [(name.rsplit("/", 1)[-1], *rest) for name, *rest in GALLERY],
         )
-        self.assertEqual(data[0]["image"], "http://testserver/media/gallery/hero-aerial.jpg")
-        self.assertEqual(len(self.get("gallery/", category="sport").json()), 6)
+        self.assertEqual(data[0]["image"], f"http://testserver/media/gallery/{GALLERY[0][0]}")
+        sport = sum(1 for _name, category, *_ in GALLERY if category == "sport")
+        self.assertEqual(len(self.get("gallery/", category="sport").json()), sport)
 
     def test_is_idempotent(self):
         first = self.seed()
         counts = self.counts()
         files = sorted(path.name for path in (TEMP_ROOT / "media" / "facilities").iterdir())
         second = self.seed()
-        self.assertIn("175 created", first)
+        self.assertIn("208 created", first)
         self.assertIn("0 created, 0 updated", second)
         self.assertEqual(self.counts(), counts)
         self.assertEqual(sorted(path.name for path in (TEMP_ROOT / "media" / "facilities").iterdir()), files)

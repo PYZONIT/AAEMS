@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { Ast, Editorial, PageHero, Rows, SectionHead, delay } from "@/components/Blocks";
-import Icon, { Khatam } from "@/components/Icon";
+import type { ReactNode } from "react";
+import { Ast, Editorial, SectionHead, delay } from "@/components/Blocks";
+import FitCheck from "@/components/careers/FitCheck";
+import RoleBoard from "@/components/careers/RoleBoard";
+import Icon, { GrowthMark } from "@/components/Icon";
 import Photo from "@/components/Photo";
 import SiteScripts from "@/components/SiteScripts";
 import ApplicationForm from "@/components/forms/ApplicationForm";
@@ -15,6 +18,26 @@ export const metadata: Metadata = {
   alternates: { canonical: "/careers" },
   openGraph: { url: "/careers", title: "Careers — Build the Impossible. Become the Exceptional." },
 };
+
+/* Line drawings, 24×24 */
+const I = {
+  door: <><path d="M5 20.5V4.5a1 1 0 0 1 1-1h9.5a1 1 0 0 1 1 1v16" /><path d="M3 20.5h18" /><circle cx="13.5" cy="12.5" r="0.9" fill="currentColor" /></>,
+  heart: <path d="M12 19.5s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10Z" />,
+  people: <><circle cx="8" cy="9" r="2.8" /><circle cx="16" cy="9" r="2.8" /><path d="M3 19c0-2.8 2.2-5 5-5s5 2.2 5 5" /><path d="M11 19c0-2.8 2.2-5 5-5s5 2.2 5 5" /></>,
+  growth: <><path d="M5 13.5 9 9.5l3 3 7-7" /><path d="M14 5.5h5v5" /><path d="M4 19.5h16" /></>,
+  leaf: <><path d="M12 20v-8" /><path d="M12 12c-4.5 0-7-2.5-7-7 4.5 0 7 2.5 7 7Z" /><path d="M12 14c0-4 2.2-6.5 6.5-6.5 0 4-2.2 6.5-6.5 6.5Z" /></>,
+  child: <><circle cx="12" cy="6.5" r="2.5" /><path d="M8 20l1-6-2.5-2.5M16 20l-1-6 2.5-2.5M9 11h6" /></>,
+  ball: <><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.2 3.8 8.5s-1.3 6.1-3.8 8.5M12 3.5C9.5 5.9 8.2 8.7 8.2 12s1.3 6.1 3.8 8.5" /></>,
+  home: <><path d="M3.5 10.5 12 4l8.5 6.5" /><path d="M5.5 9v10.5h13V9" /><path d="M10 19.5v-5h4v5" /></>,
+  mail: <><rect x="3" y="5.5" width="18" height="13" rx="1.5" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></>,
+  video: <><rect x="3" y="6" width="13" height="12" rx="1.5" /><path d="m16 10 5-3v10l-5-3" /></>,
+  shield: <><path d="M12 3.5 19 6v5.5c0 4.2-2.9 7.7-7 9-4.1-1.3-7-4.8-7-9V6l7-2.5Z" /><path d="m8.8 12 2.2 2.2 4.4-4.6" /></>,
+};
+const G = ({ d }: { d: ReactNode }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
+);
+const commitmentIcons = [I.door, I.heart, I.people];
+const offerIcons = [I.growth, I.leaf, I.child, I.ball, I.home];
 
 const commitments = [
   {
@@ -68,28 +91,57 @@ const applyEmail = `mailto:${contact.email}?subject=Application`;
 export default async function CareersPage() {
   // Open roles come from the CMS when it is connected; otherwise the list published on the official site
   const vacancies = (await getVacancies()) ?? localVacancies;
+  const totalPosts = vacancies.reduce((sum, v) => sum + v.posts, 0);
   const groups = vacancySections.map((section) => ({ ...section, roles: vacancies.filter((v) => v.section === section.id) })).filter((group) => group.roles.length > 0);
 
   return (
     <>
-      <PageHero
-        variant="wide"
-        crumb="Careers"
-        eyebrow="Careers at AAEMS"
-        title={
-          <>
-            Build the impossible. <em>Become the exceptional.</em>
-          </>
-        }
-        lead="We are building a world-class school in a small town in the tribal belt of Maharashtra. We are looking for a few people who would rather build a school than inherit one."
-        image="hero-aerial"
-        imagePosition="50% 55%"
-        caption="The AAEMS campus, Akkalkuwa"
-        actions={[
-          { label: "Open Roles", href: "#roles" },
-          { label: "How to Apply", href: "#apply", variant: "ghost" },
-        ]}
-      />
+      {/* Hero: an invitation from Akkalkuwa — a postcard of the campus beside the headline */}
+      <section className="cr-hero" data-page-hero>
+        <div className="container cr-hero__grid">
+          <div className="cr-hero__copy">
+            <nav className="crumbs" aria-label="Breadcrumb" data-intro>
+              <a href="/">Home</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Careers</span>
+            </nav>
+            <p className="eyebrow" data-intro>Careers at AAEMS</p>
+            <h1 className="cr-hero__title" data-split>
+              Build the impossible. <em>Become the exceptional.</em>
+            </h1>
+            <p className="cr-hero__lead" data-intro>
+              We are building a world-class school in a small town in the tribal belt of Maharashtra. We are looking for a few people who would rather build a school than inherit one.
+            </p>
+            <div className="cr-hero__actions" data-intro>
+              <a className="btn" href="#roles" data-magnetic>Open Roles <Icon name="arrow" /></a>
+              <a className="btn btn--ghost-dark" href="#apply" data-magnetic>How to Apply <Icon name="arrow" /></a>
+            </div>
+            <ul className="cr-hero__stats" data-intro>
+              <li><strong>{totalPosts}</strong> open posts</li>
+              <li><strong>{vacancies.length}</strong> roles</li>
+              <li><strong>{recruitingYear}</strong> academic year</li>
+            </ul>
+          </div>
+
+          <figure className="cr-card" data-intro>
+            <div className="cr-card__photo">
+              <Photo name="hero-aerial" alt="The AAEMS campus from the air" sizes="(min-width: 900px) 40vw, 92vw" position="50% 55%" priority />
+              <span className="cr-card__stamp" aria-hidden="true">
+                <GrowthMark />
+                <small>AAEMS</small>
+              </span>
+              <span className="cr-card__postmark" aria-hidden="true">
+                Akkalkuwa
+                <small>{recruitingYear}</small>
+              </span>
+            </div>
+            <figcaption className="cr-card__note">
+              <span className="cr-card__hello">Wish you were here —</span>
+              <span>a green campus among fields and hills, where the work is building a school.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
       {/* Why this matters */}
       <section className="section careers-why surface-ivory" aria-labelledby="why-title">
@@ -132,7 +184,16 @@ export default async function CareersPage() {
             }
             lead="The school is the visible part. Underneath it are three commitments, and they are why we ask for people of a particular kind."
           />
-          <Rows items={commitments} />
+          <ol className="cr-commit">
+            {commitments.map((c, i) => (
+              <li key={c.title} data-reveal style={delay(i * 110)}>
+                <span className="cr-commit__icon"><G d={commitmentIcons[i]} /></span>
+                <span className="cr-commit__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -149,8 +210,13 @@ export default async function CareersPage() {
             <p className="careers-honest__pull" data-reveal style={delay(120)}>
               We would rather you decide against us now than leave in a year.
             </p>
+            <ul className="cr-facts" data-reveal style={delay(160)}>
+              <li><strong>~4 hours</strong> to the nearest airport</li>
+              <li><strong>~₹1,000</strong> a month, what most families pay</li>
+              <li><strong>Grades 1–5</strong> moving to the IB PYP, as a Candidate School<Ast /></li>
+            </ul>
             <div className="careers-honest__frame frame" data-reveal="wipe">
-              <Photo name="campus-wide" sizes="(min-width: 960px) 38vw, 92vw" position="40% 50%" parallax />
+              <Photo name="campus-courtyard" sizes="(min-width: 960px) 38vw, 92vw" position="50% 50%" parallax />
             </div>
           </div>
           <div className="careers-honest__body">
@@ -184,12 +250,10 @@ export default async function CareersPage() {
             }
             lead="Not perks. The conditions in which serious educators do their best work."
           />
-          <ul className="careers-offer__list" data-stagger>
+          <ul className="cr-offer">
             {offer.map((item, i) => (
-              <li key={item.head}>
-                <span className="numeral" aria-hidden="true">
-                  {["i.", "ii.", "iii.", "iv.", "v."][i]}
-                </span>
+              <li key={item.head} data-reveal style={delay(i * 80)}>
+                <span className="cr-offer__icon"><G d={offerIcons[i]} /></span>
                 <p>
                   <strong>{item.head}</strong>
                   {item.rest ? ` ${item.rest}` : null}
@@ -198,7 +262,7 @@ export default async function CareersPage() {
             ))}
           </ul>
           <p className="careers-offer__earned" data-reveal>
-            <Khatam />
+            <GrowthMark />
             <span>The package is earned, not offered by default. We will discuss it openly with every shortlisted candidate.</span>
           </p>
         </div>
@@ -206,7 +270,7 @@ export default async function CareersPage() {
 
       {/* Who does well here */}
       <section className="section careers-fit surface-forest" aria-labelledby="fit-title">
-        <Khatam className="careers-fit__mark" ring />
+        <GrowthMark className="careers-fit__mark" ring />
         <div className="container careers-fit__grid">
           <div className="careers-fit__head">
             <p className="eyebrow" data-reveal>
@@ -216,19 +280,12 @@ export default async function CareersPage() {
               Who Does <em>Well Here.</em>
             </h2>
             <p className="lead" data-reveal style={delay(120)}>
-              Five plain tests. Be honest with yourself about each one.
+              Five plain tests. Be honest with yourself about each one — tick the ones that are true. Only you see this.
             </p>
           </div>
-          <ol className="careers-fit__tests">
-            {tests.map((test, i) => (
-              <li key={test} data-reveal style={delay(Math.min(i, 3) * 60)}>
-                <span className="numeral" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <p>{test}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="cr-fit-wrap" data-reveal>
+            <FitCheck tests={tests} />
+          </div>
         </div>
       </section>
 
@@ -247,36 +304,8 @@ export default async function CareersPage() {
           />
           {groups.length ? (
             <>
-              <div className="table-wrap careers-roles__table" data-reveal>
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Role</th>
-                      <th scope="col">Section</th>
-                      <th scope="col" className="num">
-                        Posts
-                      </th>
-                    </tr>
-                  </thead>
-                  {groups.map((group) => (
-                    <tbody key={group.id}>
-                      <tr className="group">
-                        <th scope="rowgroup" colSpan={3}>
-                          {group.heading}
-                        </th>
-                      </tr>
-                      {group.roles.map((role) => (
-                        <tr key={role.title}>
-                          <th scope="row">{role.title}</th>
-                          <td>
-                            <span className="pill pill--open">{group.short}</span>
-                          </td>
-                          <td className="num">{role.posts}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  ))}
-                </table>
+              <div data-reveal>
+                <RoleBoard groups={groups} />
               </div>
               <div className="careers-roles__foot" data-reveal>
                 <p className="note">Strong candidates for roles not listed here are always welcome to write to us.</p>
@@ -287,7 +316,7 @@ export default async function CareersPage() {
             </>
           ) : (
             <div className="careers-roles__empty" data-reveal>
-              <Khatam />
+              <GrowthMark />
               <h3>No roles are listed at the moment.</h3>
               <p>Strong candidates are always welcome to write to us.</p>
               <a className="btn" href="#apply" data-magnetic>
@@ -312,10 +341,11 @@ export default async function CareersPage() {
             lead="The first step takes effort on purpose. It tells us, and you, whether this is serious."
           />
 
-          <ol className="careers-steps" data-stagger>
+          <ol className="careers-steps cr-steps" data-stagger>
             <li>
-              <span className="careers-steps__num numeral" aria-hidden="true">
-                1
+              <span className="careers-steps__num" aria-hidden="true">
+                <G d={I.mail} />
+                <small>1</small>
               </span>
               <h3>Write to us</h3>
               <p>
@@ -330,15 +360,17 @@ export default async function CareersPage() {
               </p>
             </li>
             <li>
-              <span className="careers-steps__num numeral" aria-hidden="true">
-                2
+              <span className="careers-steps__num" aria-hidden="true">
+                <G d={I.video} />
+                <small>2</small>
               </span>
               <h3>A conversation</h3>
               <p>We watch the lesson or portfolio first, then talk online. Shortlisted candidates are invited to spend a day on campus, including a lesson with our students.</p>
             </li>
             <li>
-              <span className="careers-steps__num numeral" aria-hidden="true">
-                3
+              <span className="careers-steps__num" aria-hidden="true">
+                <G d={I.shield} />
+                <small>3</small>
               </span>
               <h3>Checks and offer</h3>
               <p>We follow safer-recruitment practice: references, identity and qualification checks for every appointment. Offers follow within a week of the campus visit.</p>
@@ -368,7 +400,7 @@ export default async function CareersPage() {
 
       {/* One last thing */}
       <section className="section careers-last surface-forest-deep" aria-labelledby="last-title">
-        <Khatam className="careers-last__mark" ring />
+        <GrowthMark className="careers-last__mark" ring />
         <div className="container careers-last__inner">
           <p className="eyebrow" data-reveal>
             One Last Thing

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { ImageKey } from "@/data/images";
-import Icon, { Khatam } from "./Icon";
+import Icon, { GrowthMark } from "./Icon";
 import Photo from "./Photo";
 
 /** Stagger delay for [data-reveal] elements, in milliseconds. */
@@ -68,12 +68,8 @@ export function PageHero({ crumb, eyebrow, title, lead, image, imagePosition, im
     <section className={`page-hero${variant === "wide" ? " page-hero--wide" : ""}`} data-page-hero>
       <svg className="page-hero__lattice" aria-hidden="true">
         <defs>
-          <pattern id="page-lattice" width="130" height="130" patternUnits="userSpaceOnUse">
-            <g fill="none" stroke="currentColor" strokeWidth="1">
-              <rect x="38" y="38" width="54" height="54" />
-              <rect x="38" y="38" width="54" height="54" transform="rotate(45 65 65)" />
-              <path d="M65 0v27M65 103v27M0 65h27M103 65h27" />
-            </g>
+          <pattern id="page-lattice" width="30" height="30" patternUnits="userSpaceOnUse">
+            <circle cx="15" cy="15" r="1.3" fill="currentColor" />
           </pattern>
         </defs>
         <g>
@@ -90,7 +86,7 @@ export function PageHero({ crumb, eyebrow, title, lead, image, imagePosition, im
           <div className="page-hero__arch" data-intro-wipe>
             <Photo name={image} alt={imageAlt} position={imagePosition} sizes={variant === "wide" ? "100vw" : "(min-width: 900px) 40vw, 92vw"} priority />
           </div>
-          {variant === "split" ? <Khatam className="page-hero__mark" ring /> : null}
+          {variant === "split" ? <GrowthMark className="page-hero__mark" ring /> : null}
           {caption ? (
             <p className="page-hero__caption" data-intro>
               <span className="numeral">✦</span>
@@ -203,7 +199,7 @@ export function Feature({ image, imageAlt, imagePosition, arch, flip, num, eyebr
 export function QuoteBand({ quote, source, surface = "surface-sage", children }: { quote: string; source: string; surface?: string; children?: ReactNode }) {
   return (
     <section className={`section quote-band ${surface}`}>
-      <Khatam className="quote-band__mark" ring />
+      <GrowthMark className="quote-band__mark" ring />
       <div className="container">
         <figure>
           <blockquote data-split>{quote}</blockquote>
@@ -236,7 +232,7 @@ export function Faq({ items }: { items: { question: string; answer: ReactNode }[
 export function Cta({ eyebrow, title, text, actions, image, imagePosition }: { eyebrow: string; title: ReactNode; text: ReactNode; actions: Action[]; image?: ImageKey; imagePosition?: string }) {
   return (
     <section className="section cta surface-forest">
-      <Khatam className="cta__ornament" ring />
+      <GrowthMark className="cta__ornament" ring />
       <div className="container cta__grid">
         <div className="cta__copy">
           <p className="eyebrow" data-reveal>

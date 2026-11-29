@@ -52,12 +52,16 @@ export default function Header() {
             <a className="btn btn--gold btn--block" href="/book-a-visit">
               Book a Visit <Icon name="arrow" />
             </a>
-            <p>
-              <a href={contact.phones[0].href}>{contact.phones[0].label}</a> &nbsp;·&nbsp;{" "}
-              <a href={contact.phones[1].href}>{contact.phones[1].label}</a>
-              <br />
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            </p>
+            <div className="primary-nav__quick">
+              <a href={contact.phones[0].href}>
+                <Icon name="phone" />
+                <span><small>Call the office</small>{contact.phones[0].label}</span>
+              </a>
+              <a href={`mailto:${contact.email}`}>
+                <Icon name="mail" />
+                <span><small>Email</small>{contact.email}</span>
+              </a>
+            </div>
           </div>
         </nav>
 

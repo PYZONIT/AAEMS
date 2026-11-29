@@ -1,4 +1,4 @@
-import Icon, { Khatam } from "./Icon";
+import Icon from "./Icon";
 import { school } from "@/data/site";
 
 /** Icon sprite, intro/transition curtain and scroll progress bar. Sits before the header. */
@@ -14,13 +14,21 @@ export function ChromeTop() {
         <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1" /><path d="M3.5 6.5l8.5 6.5 8.5-6.5" /></symbol>
         <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></symbol>
         <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1" /><path d="M3.5 10h17M8 3v4M16 3v4" /></symbol>
-        <symbol id="i-khatam" viewBox="0 0 64 64"><rect x="13" y="13" width="38" height="38" /><rect x="13" y="13" width="38" height="38" transform="rotate(45 32 32)" /><circle cx="32" cy="32" r="9" /></symbol>
       </svg>
 
       <div className="loader" aria-hidden="true" data-loader>
-        <Khatam className="loader__mark" />
-        <p className="loader__label">{school.name}</p>
-        <p className="loader__count" data-loader-count>0</p>
+        <div className="loader__center">
+          <div className="loader__emblem">
+            <span className="loader__halo" />
+            <img src="/images/logo-emblem-light.svg" alt="" width="96" height="98" />
+          </div>
+          <p className="loader__name">{school.name}</p>
+          <p className="loader__motto">Where Knowledge Meets Character</p>
+          <div className="loader__progress">
+            <span className="loader__bar"><span /></span>
+            <span className="loader__count" data-loader-count>0</span>
+          </div>
+        </div>
       </div>
       <div className="scroll-progress" aria-hidden="true" data-progress></div>
     </>

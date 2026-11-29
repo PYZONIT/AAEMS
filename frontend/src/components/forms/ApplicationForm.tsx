@@ -6,8 +6,9 @@ import { resumeRules, vacancySections, type Vacancy } from "@/data/careers";
 import { contact } from "@/data/site";
 import { hasApi, isEmail, mailto, submit } from "@/lib/api";
 import { site } from "@/lib/site";
-import Icon, { Khatam } from "../Icon";
+import Icon, { GrowthMark } from "../Icon";
 import Field, { Honeypot, controlProps } from "./Field";
+import Select from "./Select";
 
 type Status = "idle" | "sending" | "sent" | "emailed";
 
@@ -191,22 +192,24 @@ export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] })
             <input {...controlProps(id("phone"), errors.phone)} name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={30} onInput={() => clear("phone")} />
           </Field>
           <Field id={id("role")} label="Role" required error={errors.role}>
-            <select {...controlProps(id("role"), errors.role)} name="role" defaultValue="" required onChange={() => clear("role")}>
-              <option value="">Select a role…</option>
-              {vacancySections.map((section) => {
-                const roles = vacancies.filter((v) => v.section === section.id);
-                return roles.length ? (
-                  <optgroup label={section.heading} key={section.id}>
-                    {roles.map((role) => (
-                      <option key={role.title} value={`${role.title} (${section.short})`}>
-                        {role.title}
-                      </option>
-                    ))}
-                  </optgroup>
-                ) : null;
-              })}
-              <option value={GENERAL}>{GENERAL}</option>
-            </select>
+            <Select
+              id={id("role")}
+              name="role"
+              placeholder="Select a role…"
+              required
+              options={[
+                ...vacancySections
+                  .map((section) => ({
+                    label: section.heading,
+                    options: vacancies.filter((v) => v.section === section.id).map((role) => ({ value: `${role.title} (${section.short})`, label: role.title })),
+                  }))
+                  .filter((g) => g.options.length),
+                { value: GENERAL, label: GENERAL },
+              ]}
+              invalid={!!errors.role}
+              describedBy={`${id("role")}-err`}
+              onChange={() => clear("role")}
+            />
           </Field>
 
           <Field
@@ -279,7 +282,7 @@ export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] })
       </div>
 
       <div className="enquiry__done" hidden={!done} tabIndex={-1} ref={doneRef}>
-        <Khatam className="enquiry__done-mark" />
+        <GrowthMark className="enquiry__done-mark" />
         {status === "sent" ? (
           <>
             <h3>Thank you</h3>

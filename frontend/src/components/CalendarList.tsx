@@ -21,6 +21,8 @@ const filters: { id: Filter; label: string; noun: [string, string] }[] = [
  */
 export default function CalendarList({ events }: { events: CalendarEvent[] }) {
   const [filter, setFilter] = useState<Filter>("all");
+  /* Phones: months that are over fold away; a tap opens one */
+  const [opened, setOpened] = useState<string[]>([]);
   // Known only in the browser, after hydration: the server must not guess the visitor's date
   const [today, setToday] = useState("");
 
@@ -50,16 +52,40 @@ export default function CalendarList({ events }: { events: CalendarEvent[] }) {
       </div>
 
       {months.length ? (
+        <nav className="cal-jump" aria-label="Jump to a month">
+          {months.map((m) => (
+            <a key={m.key} href={`#cal-${m.key}`} className={today.slice(0, 7) === m.key ? "is-current" : undefined}>
+              {m.month.slice(0, 3)}
+              <small>{String(m.year).slice(2)}</small>
+            </a>
+          ))}
+        </nav>
+      ) : null}
+
+      {months.length ? (
         <div className="cal-months">
           {months.map((month) => {
             const current = today.slice(0, 7) === month.key;
+            const over = today !== "" && month.key < today.slice(0, 7);
+            const shut = over && !opened.includes(month.key);
             return (
-              <section className={`cal-month${current ? " is-current" : ""}`} key={month.key} aria-labelledby={`cal-${month.key}`}>
+              <section className={`cal-month${current ? " is-current" : ""}${over ? " is-over" : ""}${shut ? " is-shut" : ""}`} key={month.key} aria-labelledby={`cal-${month.key}`}>
                 <header className="cal-month__head">
                   <h3 id={`cal-${month.key}`}>
                     {month.month} <span>{month.year}</span>
                   </h3>
                   {current ? <p className="cal-month__now">This month</p> : null}
+                  {over ? (
+                    <button
+                      type="button"
+                      className="cal-month__toggle"
+                      aria-expanded={!shut}
+                      onClick={() => setOpened((o) => (o.includes(month.key) ? o.filter((k) => k !== month.key) : [...o, month.key]))}
+                    >
+                      {shut ? `Past · ${month.events.length}` : "Hide"}
+                      <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg>
+                    </button>
+                  ) : null}
                 </header>
                 <ul className="cal-events">
                   {month.events.map((event) => {

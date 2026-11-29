@@ -731,11 +731,11 @@ export function initSite() {
     cinema(scope) {
       const stage = $('.cinema__stage', scope);
       const wide = $('[data-cinema-wide]', scope);
-      const near = $('[data-cinema-near]', scope);
-      const grade = $('[data-cinema-grade]', scope);
       const fog = $('[data-cinema-fog]', scope);
       const name = $('[data-cinema-name]', scope);
       const copy = $('[data-cinema-copy]', scope);
+      const welcome = $('[data-cinema-welcome]', scope);
+      const people = $('[data-cinema-people] img', scope);
       const hint = $('[data-cinema-scroll]', scope);
       const clouds = $$('[data-cloud]', scope);
       const lines = $$('.cinema__title span', scope);
@@ -747,12 +747,35 @@ export function initSite() {
 
       // Arriving: the name resolves out of the cloud
       intro
-        .from($$('p', name), { autoAlpha: 0, y: 34, filter: 'blur(14px)', duration: 1.8, ease: 'power3.out', stagger: 0.16, clearProps: 'filter' }, 0.2)
+        .from([...name.children].filter((el) => el.tagName === 'P'), { autoAlpha: 0, y: 34, filter: 'blur(14px)', duration: 1.8, ease: 'power3.out', stagger: 0.16, clearProps: 'filter' }, 0.2)
         .from(hint, { autoAlpha: 0, duration: 1 }, 1.4);
 
-      if (header) header.classList.add('is-cinema', 'is-cloud');
+      // ...then the IB seal: it turns in, a gold ring draws round it, the PYP ribbon
+      // unfurls from behind it and the hairlines run out to either side.
+      const ib = $('[data-ib]', name);
+      if (ib) {
+        intro
+          .from($('[data-ib-seal]', ib), { autoAlpha: 0, scale: 0.35, rotation: -140, duration: 1.3, ease: 'back.out(1.5)' }, 1.0)
+          .fromTo($('[data-ib-trace]', ib), { strokeDasharray: '0 1' }, { strokeDasharray: '1 0', duration: 1.4, ease: 'power2.inOut' }, 1.35)
+          .fromTo($('[data-ib-ribbon] img', ib), { clipPath: 'inset(0% 100% 0% 0%)', x: -24 }, { clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 1.1, ease: 'power3.out', clearProps: 'clipPath' }, 1.7)
+          .from($$('[data-ib-line]', ib), { scaleX: 0, duration: 1.2, ease: 'power3.out' }, 1.9)
+          .from($('[data-ib-note]', ib), { autoAlpha: 0, y: 12, letterSpacing: '0.5em', duration: 1.2, ease: 'power3.out' }, 2.05);
+      }
+
+      const syncHeader = (self) => {
+        // Once the visitor starts scrolling, the "Scroll" cue goes, even if its fade-in is still running
+        scope.classList.toggle('is-moved', self.progress > 0.01);
+        if (!header) return;
+        // See-through only over the clouds and the aerial view, not over the light welcome page
+        const inHero = self.scroll() < self.end - 1 && self.progress < 0.58;
+        header.classList.toggle('is-cinema', inHero);
+        header.classList.toggle('is-cloud', inHero && self.progress < 0.2);
+      };
+      // Before the trigger is measured: see-through only if the page opens at the top
+      if (header && window.scrollY < 10) header.classList.add('is-cinema', 'is-cloud');
 
       gsap.set(copy, { autoAlpha: 0 });
+      gsap.set(welcome, { clipPath: 'inset(100% 0% 0% 0%)' });
       gsap.set(lines, { yPercent: 70, autoAlpha: 0 });
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
@@ -764,8 +787,11 @@ export function initSite() {
           scrub: 0.8,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onUpdate: (self) => { if (header) header.classList.toggle('is-cloud', self.progress < 0.2); },
-          onToggle: (self) => { if (header) header.classList.toggle('is-cinema', self.isActive || self.progress === 0); },
+          // The see-through header belongs to the hero only. Read the real scroll position each
+          // time, so a reload mid-page or a #section link never leaves it switched on below.
+          onUpdate: syncHeader,
+          onToggle: syncHeader,
+          onRefresh: syncHeader,
         },
       });
       tl.fromTo(wide, { scale: 1.32 }, { scale: 1.06, duration: 0.5, ease: 'power1.out' }, 0)
@@ -777,12 +803,15 @@ export function initSite() {
         tl.to(cloud, { x: () => dx * window.innerWidth * 0.75, y: () => dy * window.innerHeight * 0.7, scale: 1.5, duration: 0.42, ease: 'power1.in' }, 0.02 + i * 0.012)
           .to(cloud, { opacity: 0, duration: 0.2 }, 0.26 + i * 0.012);
       });
-      tl.to(near, { opacity: 1, duration: 0.2, ease: 'power1.inOut' }, 0.44)
-        .fromTo(near, { scale: 1.3 }, { scale: 1.04, duration: 0.56, ease: 'power2.out' }, 0.44)
-        .to(grade, { opacity: 1, duration: 0.22 }, 0.5)
-        .to(copy, { autoAlpha: 1, duration: 0.05 }, 0.6)
-        .to(lines, { yPercent: 0, autoAlpha: 1, duration: 0.16, ease: 'power3.out', stagger: 0.04 }, 0.6)
-        .from($$('.eyebrow, .cinema__lead, .cinema__actions', copy), { autoAlpha: 0, y: 24, duration: 0.12, ease: 'power2.out', stagger: 0.03 }, 0.68)
+      // One photograph throughout: once the clouds have gone the view keeps flying in on
+      // the campus (no second photo cross-fading over it, which read as a double exposure)
+      tl.to(wide, { scale: 1.2, duration: 0.2, ease: 'power1.inOut' }, 0.5)
+        // ...then the light welcome page wipes up over it, its photo settling as it comes
+        .to(welcome, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.16, ease: 'power3.inOut' }, 0.54)
+        .fromTo(people, { scale: 1.18 }, { scale: 1, duration: 0.3, ease: 'power2.out' }, 0.54)
+        .to(copy, { autoAlpha: 1, duration: 0.05 }, 0.64)
+        .to(lines, { yPercent: 0, autoAlpha: 1, duration: 0.16, ease: 'power3.out', stagger: 0.04 }, 0.64)
+        .from($$('.eyebrow, .cinema__lead, .cinema__status, .cinema__actions', copy), { autoAlpha: 0, y: 24, duration: 0.12, ease: 'power2.out', stagger: 0.03 }, 0.72)
         .to({}, { duration: 0.12 });
     },
 
@@ -822,6 +851,83 @@ export function initSite() {
       });
     },
 
+    // Vision → Mission. Large screens: the stage pins, the mission photograph wipes up
+    // over the vision one and the statements trade places. Elsewhere: each panel reveals.
+    vm(scope) {
+      const stage = $('.vm__stage', scope);
+      const panels = $$('[data-vm-panel]', scope);
+      if (panels.length !== 2) return;
+      const media = panels.map((p) => $('[data-vm-media]', p));
+      const imgs = media.map((m) => $('img', m));
+      const nums = media.map((m) => $('.vm__num', m));
+      const copy = panels.map((p) => $('[data-vm-copy]', p).children);
+      const steps = $$('[data-vm-step]', scope);
+      const bar = $('[data-vm-progress]', scope);
+      const setStep = (i) => steps.forEach((s, n) => s.classList.toggle('is-active', n === i));
+
+      const mm = gsap.matchMedia();
+
+      mm.add('(min-width: 960px) and (min-height: 700px)', () => {
+        // Set before any trigger below is measured, so they see the pinned layout
+        scope.classList.add('is-pinned');
+
+        // Arriving: the first photograph opens and the vision statement rises in
+        gsap.timeline({ scrollTrigger: { trigger: scope, start: 'top 70%', once: true } })
+          .fromTo(media[0], { clipPath: 'inset(18% 12% 18% 12% round 1.75rem)' },
+            { clipPath: 'inset(0% 0% 0% 0% round 1.75rem)', duration: 1.5, ease: 'expo.inOut' }, 0)
+          .from(imgs[0], { scale: 1.3, duration: 2, ease: 'expo.out' }, 0)
+          .from(nums[0], { autoAlpha: 0, yPercent: 60, duration: 1 }, 0.6)
+          .from(copy[0], { autoAlpha: 0, y: 40, duration: 1, stagger: 0.08 }, 0.35);
+
+        gsap.set(media[1], { clipPath: 'inset(100% 0% 0% 0% round 1.75rem)' });
+        gsap.set(copy[1], { autoAlpha: 0, y: 60 });
+        gsap.set(nums[1], { autoAlpha: 0, yPercent: 60 });
+
+        const tl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: scope,
+            start: 'top top',
+            end: () => `+=${window.innerHeight * 1.6}`,
+            pin: stage,
+            scrub: 0.8,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (bar) bar.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+              setStep(self.progress > 0.5 ? 1 : 0);
+            },
+          },
+        });
+        // Explicit start values: the arrival above animates the same elements, and a lazily
+        // recorded start could catch it half-way and leave the vision hidden on the way back.
+        const settled = { immediateRender: false };
+        tl.fromTo(imgs[0], { yPercent: 0 }, { yPercent: -7, duration: 1, ...settled }, 0)
+          .fromTo(copy[0], { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -50, duration: 0.22, stagger: 0.03, ease: 'power2.in', ...settled }, 0.3)
+          .fromTo(nums[0], { autoAlpha: 1, yPercent: 0 }, { autoAlpha: 0, duration: 0.15, ...settled }, 0.35)
+          .to(media[1], { clipPath: 'inset(0% 0% 0% 0% round 1.75rem)', duration: 0.38, ease: 'power2.inOut' }, 0.34)
+          .fromTo(imgs[1], { scale: 1.3 }, { scale: 1.04, duration: 0.66, ease: 'power2.out' }, 0.34)
+          .to(nums[1], { autoAlpha: 1, yPercent: 0, duration: 0.15, ease: 'power3.out' }, 0.62)
+          .to(copy[1], { autoAlpha: 1, y: 0, duration: 0.24, stagger: 0.035, ease: 'power3.out' }, 0.52);
+
+        return () => {
+          scope.classList.remove('is-pinned');
+          gsap.set([media[1], ...copy[1], nums[1]], { clearProps: 'all' });
+          setStep(0);
+        };
+      });
+
+      mm.add('(max-width: 959px), (max-height: 699px)', () => {
+        panels.forEach((panel, i) => {
+          const tl = gsap.timeline({ scrollTrigger: { trigger: panel, start: 'top 78%', once: true } });
+          tl.fromTo(media[i], { clipPath: 'inset(100% 0% 0% 0% round 1.75rem)' },
+            { clipPath: 'inset(0% 0% 0% 0% round 1.75rem)', duration: 1.4, ease: 'expo.inOut' }, 0)
+            .from(imgs[i], { scale: 1.3, duration: 1.9, ease: 'expo.out' }, 0)
+            .from(copy[i], { autoAlpha: 0, y: 36, duration: 0.9, stagger: 0.07 }, 0.3);
+        });
+      });
+    },
+
     pillars(scope) {
       gsap.from($$('.trip__panel', scope), {
         autoAlpha: 0,
@@ -834,6 +940,7 @@ export function initSite() {
     },
 
     academics(scope) {
+      if (!$('.stages', scope)) return; // the home section's cards now reveal via data-reveal
       gsap.from($$('.stage__list li', scope), {
         autoAlpha: 0,
         x: -24,
@@ -849,7 +956,9 @@ export function initSite() {
       const track = $('[data-hscroll-track]', scope);
       const bar = $('[data-hscroll-bar]', scope);
       const ghost = $('[data-hscroll-ghost]', scope);
+      const count = $('[data-hscroll-count]', scope);
       const cards = $$('.hcard', track);
+      const counted = cards.filter((c) => !c.classList.contains('hcard--end')).length;
 
       const mm = gsap.matchMedia();
       mm.add('(min-width: 960px) and (min-height: 620px)', () => {
@@ -865,7 +974,10 @@ export function initSite() {
             scrub: 0.8,
             anticipatePin: 1,
             invalidateOnRefresh: true,
-            onUpdate: (self) => { bar.style.transform = `scaleX(${self.progress.toFixed(4)})`; },
+            onUpdate: (self) => {
+              bar.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+              if (count) count.textContent = String(Math.min(counted, Math.round(self.progress * (counted - 1)) + 1)).padStart(2, '0');
+            },
           },
         });
         gsap.fromTo(ghost, { x: () => window.innerWidth * 0.2 }, {
@@ -882,14 +994,29 @@ export function initSite() {
               scrollTrigger: { trigger: card, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true },
             });
           }
-          gsap.from(card, {
-            autoAlpha: 0,
-            y: 70,
-            rotate: 3,
-            duration: 1,
-            scrollTrigger: { trigger: card, containerAnimation: slide, start: 'left 96%', once: true },
-          });
         });
+
+        // Cards rise in as they slide onto the screen. Checked against their real position
+        // on every frame, so a reload part-way through the row still shows every card.
+        gsap.set(cards, { autoAlpha: 0, y: 70, rotate: 3 });
+        const waiting = new Set(cards);
+        const showDue = () => {
+          waiting.forEach((card) => {
+            if (card.getBoundingClientRect().left < window.innerWidth * 0.96) {
+              waiting.delete(card);
+              gsap.to(card, { autoAlpha: 1, y: 0, rotate: 0, duration: 1, overwrite: 'auto' });
+            }
+          });
+          if (!waiting.size) gsap.ticker.remove(showDue);
+        };
+        const watch = ScrollTrigger.create({
+          trigger: pin,
+          start: 'top bottom',
+          end: () => `+=${distance() + window.innerHeight * 2}`,
+          onToggle: (self) => { if (self.isActive) gsap.ticker.add(showDue); else gsap.ticker.remove(showDue); },
+        });
+        if (watch.isActive) gsap.ticker.add(showDue);
+        return () => { gsap.ticker.remove(showDue); gsap.set(cards, { clearProps: 'all' }); };
       });
 
       mm.add('(max-width: 959px), (max-height: 619px)', () => {
@@ -914,13 +1041,16 @@ export function initSite() {
     },
 
     admissions(scope) {
-      gsap.from($$('.steps li', scope), {
+      const list = $('.adm-steps', scope);
+      if (!list) return;
+      gsap.from($$('li', list), {
         autoAlpha: 0,
-        y: 30,
+        x: -24,
         duration: 0.8,
-        stagger: 0.1,
-        scrollTrigger: { trigger: $('.steps', scope), start: 'top 88%', once: true },
+        stagger: 0.12,
+        scrollTrigger: { trigger: list, start: 'top 85%', once: true },
       });
+      gsap.from(list, { '--line': 0, duration: 1.4, ease: 'power2.inOut', scrollTrigger: { trigger: list, start: 'top 85%', once: true } });
     },
   };
 
@@ -972,7 +1102,10 @@ export function initSite() {
         v: 100,
         duration: 1.5,
         ease: 'power2.inOut',
-        onUpdate: () => { countEl.textContent = Math.round(state.v); },
+        onUpdate: () => {
+          countEl.textContent = `${Math.round(state.v)}%`;
+          loader.style.setProperty('--load', (state.v / 100).toFixed(3));
+        },
         onComplete: resolve,
       });
     });
@@ -988,5 +1121,19 @@ export function initSite() {
   }
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+
+  /* Content above a pinned section can change height after load (a journey step with
+     more text, an accordion opening). Re-measure then, or pins start at stale positions. */
+  if (motion && 'ResizeObserver' in window) {
+    const main = document.getElementById('main') || document.body;
+    let lastH = main.offsetHeight;
+    let t = 0;
+    new ResizeObserver(() => {
+      const h = main.offsetHeight;
+      if (Math.abs(h - lastH) < 2) return;
+      window.clearTimeout(t);
+      t = window.setTimeout(() => { ScrollTrigger.refresh(); lastH = main.offsetHeight; }, 200);
+    }).observe(main);
+  }
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }

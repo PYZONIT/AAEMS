@@ -29,9 +29,9 @@ export default function Hero() {
                          sizes="100vw" alt="" width="1500" height="765" fetchPriority="high" decoding="async" style={{ objectPosition: "60% 50%" } as CSSProperties} />
                   </div>
                   <div className="hero__slide">
-                    <img data-src="/images/opt/hero-entrance-1200.webp"
-                         data-srcset="/images/opt/hero-entrance-800.webp 800w, /images/opt/hero-entrance-1200.webp 1200w, /images/opt/hero-entrance-1500.webp 1500w"
-                         sizes="100vw" alt="" width="1500" height="1000" decoding="async" style={{ objectPosition: "50% 38%" } as CSSProperties} />
+                    <img data-src="/images/opt/aerial-signboard-1200.webp"
+                         data-srcset="/images/opt/aerial-signboard-800.webp 800w, /images/opt/aerial-signboard-1200.webp 1200w, /images/opt/aerial-signboard-1600.webp 1600w"
+                         sizes="100vw" alt="" width="1600" height="900" decoding="async" style={{ objectPosition: "50% 40%" } as CSSProperties} />
                   </div>
                   <div className="hero__slide">
                     <img data-src="/images/opt/library-reading-room-1200.webp"

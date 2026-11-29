@@ -19,7 +19,7 @@ export default function Philosophy() {
                   <h3><button className="trip__toggle" type="button" aria-expanded="true" aria-controls="trip-1"><span className="trip__name">Character</span></button></h3>
                   <div className="trip__body" id="trip-1"><div>
                     <p>Building moral integrity, ethical grounding and intellectual rigour.</p>
-                    <a className="link-arrow" href="/about">Our values <svg className="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    <a className="link-arrow" href="#beliefs">Our values <svg className="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                   </div></div>
                 </div>
               </article>

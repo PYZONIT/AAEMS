@@ -17,11 +17,11 @@ export type Facility = {
   description: string;
   features: string[];
   /**
-   * Position on the aerial photograph, in percent. Only set where the place can be
-   * recognised in the photograph itself; the school has not supplied a campus plan,
-   * so no other positions are guessed.
+   * Position on the aerial photograph, in percent. `approx` marks a position that is
+   * not confirmed: the school has not supplied a campus plan, and the place cannot be
+   * recognised in the photograph itself. Replace these once the school confirms them.
    */
-  pin: { x: number; y: number } | null;
+  pin: { x: number; y: number; approx?: boolean } | null;
   images: FacilityImage[];
   /** Shown under the photograph when no photograph of the space itself exists. */
   note?: string;
@@ -60,7 +60,7 @@ export const facilities: Facility[] = [
     tagline: "Learning",
     description: "A place for quiet reading and independent study — and for building the habit of reading for its own sake.",
     features: ["Quiet reading and independent study", "Building the habit of reading for its own sake"],
-    pin: null,
+    pin: { x: 68, y: 30, approx: true },
     images: [photo("library-reading-room"), photo("primary-years"), photo("boy-reading-book")],
   },
   {
@@ -71,7 +71,7 @@ export const facilities: Facility[] = [
     description:
       "In our robotics lab, students design, build, and test — learning to think like engineers by making things that work, and fixing them when they do not.",
     features: ["A space where students design, build, test, and try again", "Learning technology by using it"],
-    pin: null,
+    pin: { x: 86, y: 37, approx: true },
     images: [photo("robotics-ai"), photo("activity-robotics"), photo("robotics")],
   },
   {
@@ -83,7 +83,7 @@ export const facilities: Facility[] = [
       "We believe that sport teaches lessons no textbook can — about perseverance, teamwork, grace in defeat, and the discipline that excellence requires. Our archery classes and boxing club are new additions this year.",
     features: ["Archery — precision, patience, and focus", "Boxing club — strength through discipline", "Team sports and physical education on open grounds", "Regular physical training"],
     pin: { x: 62, y: 70 },
-    images: [photo("archery"), photo("boxing"), photo("physical-training"), photo("archery-2"), photo("boxing-2")],
+    images: [photo("drone-grounds"), photo("archery"), photo("boxing"), photo("physical-training"), photo("archery-2"), photo("boxing-2")],
   },
   {
     slug: "swimming-pool",
@@ -92,8 +92,8 @@ export const facilities: Facility[] = [
     tagline: "In the Pool",
     description: "Swimming in the school pool — part of sport at AAEMS, alongside archery, boxing and physical education on the open grounds.",
     features: ["Swimming in the school pool"],
-    pin: null,
-    images: [photo("swimming")],
+    pin: { x: 82, y: 61, approx: true },
+    images: [photo("swimming"), photo("pool-entrance"), photo("drone-pool")],
   },
   {
     slug: "organic-farm",
@@ -103,7 +103,7 @@ export const facilities: Facility[] = [
     description:
       "Our small organic farm began during this year's summer camp. Students sow, tend, and harvest — and come to understand where food comes from. This hands-on relationship with the land teaches patience and responsibility in ways a classroom cannot.",
     features: ["Sowing, tending, and harvesting by students", "Grown organically, on campus"],
-    pin: null,
+    pin: { x: 74, y: 81, approx: true },
     images: [photo("farming"), photo("seeding")],
   },
   {
@@ -114,22 +114,12 @@ export const facilities: Facility[] = [
     description:
       "We take the wellbeing of our students seriously. Regular physical training, structured routines, and pastoral care help every student feel supported, seen, and capable — in school and in the hostels.",
     features: ["Separate hostels for boys and girls, Std 6–10", "Pastoral care for day scholars and boarders", "A Qur'an period for hostel students"],
-    pin: null,
-    images: [photo("hero-1", "The school lawns and tree-lined walk, seen from an upper floor")],
+    pin: { x: 93, y: 50, approx: true },
+    images: [photo("campus-courtyard"), photo("campus-lawn"), photo("hero-1", "The school lawns and tree-lined walk, seen from an upper floor")],
     note: "A view across the campus. Photographs of the hostels will be added when the school supplies them.",
   },
 ];
 
-/**
- * Storeys of the school building, as shown in the 3D model. The building's three storeys
- * are visible in the school's photographs; which rooms sit on which storey has not been
- * confirmed by the school, so the layout in the model is labelled as illustrative.
- */
+/** Spaces inside the school building: the building outline lights up on the aerial photograph for these. */
 export type RoomKind = "class" | "library" | "lab";
 export const roomKind: Record<string, RoomKind> = { "smart-classrooms": "class", "library-reading-room": "library", "robotics-lab": "lab" };
-
-export const levels: { label: string; name: string; text: string; spaces: string[] }[] = [
-  { label: "Level 01", name: "Ground Floor", text: "The entrance, the library and reading room, the robotics lab and classrooms, opening onto the lawns.", spaces: ["library-reading-room", "robotics-lab", "smart-classrooms"] },
-  { label: "Level 02", name: "First Floor", text: "Smart classrooms along an open corridor that looks out over the lawns.", spaces: ["smart-classrooms"] },
-  { label: "Level 03", name: "Second Floor", text: "Smart classrooms in the central tower and the east wing, above the entrance.", spaces: ["smart-classrooms"] },
-];

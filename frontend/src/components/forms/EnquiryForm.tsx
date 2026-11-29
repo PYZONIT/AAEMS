@@ -5,8 +5,9 @@ import gsap from "gsap";
 import { contact, grades } from "@/data/site";
 import { hasApi, isEmail, isPhone, mailto, submit, todayISO } from "@/lib/api";
 import { site } from "@/lib/site";
-import Icon, { Khatam } from "../Icon";
+import Icon, { GrowthMark } from "../Icon";
 import Field, { Honeypot, controlProps } from "./Field";
+import Select from "./Select";
 
 type Mode = "enquiry" | "visit";
 type Status = "idle" | "sending" | "sent" | "emailed";
@@ -196,49 +197,52 @@ export default function EnquiryForm({ defaultMode = "enquiry" }: { defaultMode?:
             <input {...controlProps(id("email"), errors.email)} name="email" type="email" autoComplete="email" maxLength={254} required onInput={() => clear("email")} />
           </Field>
           <Field id={id("grade")} label="Grade sought" error={errors.grade}>
-            <select {...controlProps(id("grade"), errors.grade)} name="grade" defaultValue="">
-              <option value="">Select a grade…</option>
-              <optgroup label="Primary Years">
-                {grades.primary.map((g) => (
-                  <option key={g}>{g}</option>
-                ))}
-              </optgroup>
-              <optgroup label="Secondary Years">
-                {grades.secondary.map((g) => (
-                  <option key={g}>{g}</option>
-                ))}
-              </optgroup>
-            </select>
+            <Select
+              id={id("grade")}
+              name="grade"
+              placeholder="Select a grade…"
+              options={[
+                { label: "Primary Years", options: grades.primary.map((g) => ({ value: g, label: g })) },
+                { label: "Secondary Years", options: grades.secondary.map((g) => ({ value: g, label: g })) },
+              ]}
+              invalid={!!errors.grade}
+              describedBy={`${id("grade")}-err`}
+            />
           </Field>
 
           <Field id={id("topic")} label="Enquiry about" hidden={isVisit} error={errors.topic}>
-            <select {...controlProps(id("topic"), errors.topic)} name="topic" defaultValue="Admissions">
-              <option>Admissions</option>
-              <option>Academics &amp; Curriculum</option>
-              <option>Fees</option>
-              <option>Boarding &amp; Residential</option>
-              <option>General Enquiry</option>
-            </select>
+            <Select
+              id={id("topic")}
+              name="topic"
+              defaultValue="Admissions"
+              options={["Admissions", "Academics & Curriculum", "Fees", "Boarding & Residential", "General Enquiry"].map((t) => ({ value: t, label: t }))}
+              invalid={!!errors.topic}
+              describedBy={`${id("topic")}-err`}
+            />
           </Field>
           <Field id={id("residency")} label="Day scholar or boarder" hidden={isVisit} error={errors.residency}>
-            <select {...controlProps(id("residency"), errors.residency)} name="residency" defaultValue="">
-              <option value="">Not sure yet</option>
-              <option>Day scholar</option>
-              <option>Boarder (Std 6–10)</option>
-            </select>
+            <Select
+              id={id("residency")}
+              name="residency"
+              placeholder="Not sure yet"
+              options={[{ value: "Day scholar", label: "Day scholar" }, { value: "Boarder (Std 6–10)", label: "Boarder (Std 6–10)" }]}
+              invalid={!!errors.residency}
+              describedBy={`${id("residency")}-err`}
+            />
           </Field>
 
           <Field id={id("date")} label="Preferred date" hidden={!isVisit} error={errors.date}>
             <input {...controlProps(id("date"), errors.date)} name="date" type="date" min={minDate} onInput={() => clear("date")} />
           </Field>
           <Field id={id("time")} label="Preferred time" hidden={!isVisit} error={errors.time}>
-            <select {...controlProps(id("time"), errors.time)} name="time" defaultValue="morning">
-              {times.map((t) => (
-                <option key={t.value} value={t.value}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
+            <Select
+              id={id("time")}
+              name="time"
+              defaultValue="morning"
+              options={times}
+              invalid={!!errors.time}
+              describedBy={`${id("time")}-err`}
+            />
           </Field>
 
           <Field id={id("message")} label="Message" className="enquiry__full" error={errors.message}>
@@ -264,7 +268,7 @@ export default function EnquiryForm({ defaultMode = "enquiry" }: { defaultMode?:
       </div>
 
       <div className="enquiry__done" hidden={!done} tabIndex={-1} ref={doneRef}>
-        <Khatam className="enquiry__done-mark" />
+        <GrowthMark className="enquiry__done-mark" />
         {status === "sent" ? (
           <>
             <h3>Thank you</h3>

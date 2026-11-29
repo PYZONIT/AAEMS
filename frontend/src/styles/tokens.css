@@ -5,68 +5,74 @@
    ========================================================================== */
 
 :root {
-  /* ---- Colour: forest (primary brand) ---- */
-  --forest-950: #071d15;
-  --forest-900: #0b2a1f;
-  --forest-800: #0f3426;   /* brand green */
-  --forest-700: #1a4a37;
-  --forest-600: #2a6049;
+  /* Palette: the school's evergreen and gold (taken from the emblem) on clean white,
+     with cool green-grey neutrals. Green carries the brand; gold is a small accent only.
+     The ivory/sage/gold names are kept so every page stylesheet picks the palette up. */
 
-  /* ---- Colour: sage (secondary surfaces) ---- */
-  --sage-50:  #f0f3eb;
-  --sage-100: #e4eadd;
-  --sage-200: #cfd9c9;
-  --sage-400: #9bae9c;
-  --sage-600: #5f7564;
+  /* ---- Colour: evergreen (primary brand) ---- */
+  --forest-950: #062218;
+  --forest-900: #0b2e23;
+  --forest-800: #0e3d2f;   /* brand green */
+  --forest-700: #17533f;
+  --forest-600: #1f6b51;
 
-  /* ---- Colour: ivory (page ground) ---- */
-  --ivory-50:  #fbf9f3;
-  --ivory-100: #f6f1e6;
-  --ivory-200: #ece5d4;
+  /* ---- Colour: mist (secondary surfaces, a cool green-grey) ---- */
+  --sage-50:  #f3f7f5;
+  --sage-100: #e8f0ec;
+  --sage-200: #d3e1da;
+  --sage-400: #93aea2;
+  --sage-600: #557567;
 
-  /* ---- Colour: muted gold / champagne (accent) ---- */
-  --gold-700: #84662c;     /* small text on ivory (AA) */
-  --gold-500: #b08f52;
-  --gold-300: #d8c394;     /* champagne, for use on forest */
-  --gold-100: #f1e7cf;
+  /* ---- Colour: page ground (white and soft neutrals) ---- */
+  --ivory-50:  #ffffff;
+  --ivory-100: #f6f8f7;
+  --ivory-200: #e9eeeb;
+
+  /* ---- Colour: gold (accent, from the emblem) ---- */
+  --gold-700: #85662a;     /* small text on white (AA) */
+  --gold-500: #a17e3a;     /* emblem gold */
+  --gold-300: #d6bc85;     /* for use on evergreen */
+  --gold-100: #f4ebd8;
 
   /* ---- Colour: ink ---- */
-  --ink:   #15211b;
-  --ink-2: #404c45;
-  --ink-3: #68736c;
+  --ink:   #14201b;
+  --ink-2: #3e4a45;
+  --ink-3: #5f6b66;
 
   /* ---- Semantic ---- */
   --bg: var(--ivory-50);
   --text: var(--ink);
   --text-muted: var(--ink-2);
-  --line: rgba(21, 33, 27, 0.14);
-  --line-strong: rgba(21, 33, 27, 0.28);
-  --line-light: rgba(251, 249, 243, 0.18);
+  --line: rgba(20, 32, 27, 0.12);
+  --line-strong: rgba(20, 32, 27, 0.26);
+  --line-light: rgba(255, 255, 255, 0.18);
   --on-dark: var(--ivory-50);
-  --on-dark-muted: rgba(251, 249, 243, 0.72);
+  --on-dark-muted: rgba(255, 255, 255, 0.76);
 
-  /* ---- Typography ---- */
-  --font-display: var(--font-bricolage), "Bricolage Grotesque", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --font-accent: var(--font-instrument), "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-dm-sans), "DM Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  /* ---- Typography ----
+     Headings: Plus Jakarta Sans. Text: Inter. No decorative or italic display face:
+     the "accent" role (quotes, numerals, highlighted words) uses the heading face, upright. */
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-accent: var(--font-display);
+  --font-sans: var(--font-inter), "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
 
-  --fs-hero:    clamp(2.85rem, 6.4vw, 7.4rem);
-  --fs-h1:      clamp(2.5rem, 6vw, 5.5rem);
-  --fs-h2:      clamp(2.2rem, 5vw, 4.5rem);
-  --fs-h3:      clamp(1.5rem, 2.4vw, 2.2rem);
-  --fs-h4:      clamp(1.15rem, 1.5vw, 1.35rem);
-  --fs-lead:    clamp(1.06rem, 1.3vw, 1.28rem);
+  --fs-hero:    clamp(2.6rem, 5.4vw, 6rem);
+  --fs-h1:      clamp(2.35rem, 4.8vw, 4.5rem);
+  --fs-h2:      clamp(2rem, 3.9vw, 3.5rem);
+  --fs-h3:      clamp(1.4rem, 2.1vw, 1.9rem);
+  --fs-h4:      clamp(1.1rem, 1.4vw, 1.25rem);
+  --fs-lead:    clamp(1.06rem, 1.25vw, 1.22rem);
   --fs-body:    1.0625rem;
   --fs-small:   0.9rem;
-  --fs-eyebrow: 0.72rem;
+  --fs-eyebrow: 0.75rem;
 
-  --lh-tight: 0.94;
-  --lh-heading: 1;
-  --lh-body: 1.7;
+  --lh-tight: 1.06;
+  --lh-heading: 1.12;
+  --lh-body: 1.65;
 
-  --tracking-display: -0.03em;
-  --tracking-eyebrow: 0.22em;
-  --tracking-button: 0.14em;
+  --tracking-display: -0.018em;
+  --tracking-eyebrow: 0.14em;
+  --tracking-button: 0.02em;
 
   /* ---- Space (4px base) ---- */
   --sp-1: 0.25rem;
@@ -86,7 +92,7 @@
   --grid-gap: clamp(1.25rem, 2.4vw, 2.5rem);
 
   /* ---- Shape ---- */
-  --radius: 2px;
+  --radius: 6px;
   --radius-pill: 100px;
   --header-h: 5.5rem;
   --header-h-compact: 4.25rem;

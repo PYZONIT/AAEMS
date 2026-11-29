@@ -1,28 +1,22 @@
+import MobileBar from "@/components/MobileBar";
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans, Instrument_Serif } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ChromeBottom, ChromeTop } from "@/components/SiteChrome";
 import { SITE_URL, contact, school } from "@/data/site";
 
-const display = Bricolage_Grotesque({
+// Headings: Plus Jakarta Sans. Text: Inter. Both are variable fonts, so every weight is available.
+const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-bricolage",
+  variable: "--font-jakarta",
   display: "swap",
 });
-const sans = DM_Sans({
+const sans = Inter({
   subsets: ["latin"],
   axes: ["opsz"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-const accent = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -56,7 +50,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#FBF9F3" };
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
 
 const schoolJsonLd = {
   "@context": "https://schema.org",
@@ -80,7 +74,7 @@ const schoolJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${accent.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         {/* Marks the document as scripted before first paint, so the intro curtain is in place. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
@@ -94,6 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <ChromeBottom />
+        <MobileBar />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schoolJsonLd) }} />
       </body>
     </html>

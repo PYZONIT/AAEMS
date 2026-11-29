@@ -1,34 +1,24 @@
-import CampusExplorer from "@/components/CampusExplorer";
-import Gallery from "@/components/Gallery";
 import SiteScripts from "@/components/SiteScripts";
-import { gallery } from "@/data/gallery";
-import { getFacilities } from "@/lib/cms";
 import Academics from "@/sections/home/Academics";
 import Admissions from "@/sections/home/Admissions";
 import CampusLife from "@/sections/home/CampusLife";
-import Facts from "@/sections/home/Facts";
-import Chapters from "@/sections/home/Chapters";
+import FactsStrip from "@/sections/home/Facts";
+import LearnerProfile from "@/sections/home/LearnerProfile";
+import Journey from "@/sections/home/Journey";
 import Cinema from "@/sections/home/Cinema";
-import Philosophy from "@/sections/home/Philosophy";
-import Story from "@/sections/home/Story";
-import Values from "@/sections/home/Values";
-import VisionMission from "@/sections/home/VisionMission";
 
-export default async function HomePage() {
-  const facilities = await getFacilities();
+/* The home page is a short overview: each section points on to the page that tells it in full.
+   Story, Vision & Mission, Philosophy and Values live on /about; the explorer on /campus;
+   the gallery on /campus-life. */
+export default function HomePage() {
   return (
     <>
       <Cinema />
-      <CampusExplorer facilities={facilities} />
-      <Facts />
-      <Chapters />
-      <Philosophy />
-      <VisionMission />
-      <Story />
+      <FactsStrip />
+      <Journey />
+      <LearnerProfile />
       <Academics />
       <CampusLife />
-      <Values />
-      <Gallery items={gallery} title={<>Life at <em>AAEMS.</em></>} />
       <Admissions />
       <SiteScripts />
     </>

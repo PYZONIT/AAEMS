@@ -3,19 +3,6 @@ import { contact, footerNav, ibStatement, school } from "@/data/site";
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-marquee" aria-hidden="true">
-        <div className="marquee" data-marquee="1">
-          <div className="marquee__track">
-            <span className="marquee__item marquee__item--outline">Rooted in Faith</span>
-            <i className="marquee__star"></i>
-            <span className="marquee__item">Driven by Excellence</span>
-            <i className="marquee__star"></i>
-            <span className="marquee__item marquee__item--serif">Committed to Justice</span>
-            <i className="marquee__star"></i>
-          </div>
-        </div>
-      </div>
-
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
@@ -24,6 +11,7 @@ export default function Footer() {
             </a>
             <p>{school.blurb}</p>
             <p className="footer-motto">{school.pillars}</p>
+            <p className="footer-tagline">{school.motto}</p>
           </div>
 
           {footerNav.map((col) => (

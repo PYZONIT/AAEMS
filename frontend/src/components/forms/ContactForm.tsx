@@ -5,8 +5,9 @@ import gsap from "gsap";
 import { contact } from "@/data/site";
 import { hasApi, isEmail, mailto, submit } from "@/lib/api";
 import { site } from "@/lib/site";
-import Icon, { Khatam } from "../Icon";
+import Icon, { GrowthMark } from "../Icon";
 import Field, { Honeypot, controlProps } from "./Field";
+import Select from "./Select";
 
 type Status = "idle" | "sending" | "sent" | "emailed";
 
@@ -154,12 +155,16 @@ export default function ContactForm() {
             <input {...controlProps(id("phone"), errors.phone)} name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={30} placeholder="Your mobile number" onInput={() => clear("phone")} />
           </Field>
           <Field id={id("enquiry_type")} label="Enquiry Type" required error={errors.enquiry_type}>
-            <select {...controlProps(id("enquiry_type"), errors.enquiry_type)} name="enquiry_type" defaultValue="" required onChange={() => clear("enquiry_type")}>
-              <option value="">Select a topic…</option>
-              {topics.map((topic) => (
-                <option key={topic}>{topic}</option>
-              ))}
-            </select>
+            <Select
+              id={id("enquiry_type")}
+              name="enquiry_type"
+              placeholder="Select a topic…"
+              required
+              options={topics.map((t) => ({ value: t, label: t }))}
+              invalid={!!errors.enquiry_type}
+              describedBy={`${id("enquiry_type")}-err`}
+              onChange={() => clear("enquiry_type")}
+            />
           </Field>
           <Field id={id("child_age_grade")} label="Child's Age / Grade (if applicable)" error={errors.child_age_grade}>
             <input {...controlProps(id("child_age_grade"), errors.child_age_grade)} name="child_age_grade" type="text" maxLength={100} placeholder="e.g. 8 years old / Grade 3" onInput={() => clear("child_age_grade")} />
@@ -185,7 +190,7 @@ export default function ContactForm() {
       </div>
 
       <div className="enquiry__done" hidden={!done} tabIndex={-1} ref={doneRef}>
-        <Khatam className="enquiry__done-mark" />
+        <GrowthMark className="enquiry__done-mark" />
         {status === "sent" ? (
           <>
             <h3>Thank You</h3>

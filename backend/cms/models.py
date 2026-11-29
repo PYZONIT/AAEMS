@@ -94,6 +94,7 @@ class FacilityImage(models.Model):
 class GalleryImage(models.Model):
     class Category(models.TextChoices):
         CAMPUS = "campus", "Campus"
+        AERIAL = "aerial", "From the Air"
         LEARNING = "learning", "Learning"
         SPORT = "sport", "Sport"
         INNOVATION = "innovation", "Innovation"
