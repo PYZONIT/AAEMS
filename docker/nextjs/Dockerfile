@@ -1,21 +1,20 @@
-# Production image for the Next.js site (standalone output, see next.config.ts).
-# Built by docker-compose.yml at the repo root; can also be built on its own:
-#   docker build -t aaems-frontend --build-arg NEXT_PUBLIC_API_URL=/api/v1 frontend
+# Production image for the Next.js site (standalone output, see frontend/next.config.ts).
+# Built by docker-compose.yml / docker-compose-prod.yml with the repo root as context.
 
 FROM node:24-alpine AS deps
 WORKDIR /app
-COPY package.json package-lock.json ./
+COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 
 FROM node:24-alpine AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 # Where the browser sends forms. Inlined into the client bundle at build time, so it is a build argument.
-# "/api/v1" = same origin, through the nginx service in docker-compose.yml.
+# "/api/v1" = same origin, through the nginx service.
 ARG NEXT_PUBLIC_API_URL=/api/v1
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 COPY --from=deps /app/node_modules ./node_modules
-COPY . .
+COPY frontend/ .
 # CMS_API_URL is deliberately unset here: pages prerender from src/data and read the CMS at runtime.
 RUN npm run build
 

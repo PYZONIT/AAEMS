@@ -61,10 +61,23 @@ TEMPLATES = [
     },
 ]
 
-# --- Database: PostgreSQL via DATABASE_URL, SQLite fallback for local dev and tests ---
+# --- Database: PostgreSQL via DATABASE_URL or POSTGRES_* (Docker), SQLite fallback for local dev and tests ---
 _database_url = env_str("DATABASE_URL")
 if _database_url:
     DATABASES = {"default": database_from_url(_database_url)}
+elif env_str("POSTGRES_HOST"):
+    # The same POSTGRES_* variables the postgres container reads (environments/*.env).
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": env_str("POSTGRES_DB"),
+            "USER": env_str("POSTGRES_USER"),
+            "PASSWORD": env_str("POSTGRES_PASSWORD"),
+            "HOST": env_str("POSTGRES_HOST"),
+            "PORT": env_str("POSTGRES_PORT", "5432"),
+            "CONN_MAX_AGE": 60,
+        }
+    }
 else:
     DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
 
@@ -139,9 +152,13 @@ REST_FRAMEWORK = {
     "NUM_PROXIES": int(_num_proxies) if _num_proxies else None,
 }
 
-# Throttle counters live in the default cache. The in-process cache is per worker; point this at a shared
-# cache (Redis/Memcached/database) if the site runs more than one worker process.
-CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+# Throttle counters live in the default cache. The in-process cache is per worker, so with several gunicorn
+# workers set REDIS_URL (Docker does) to share the counters.
+_redis_url = env_str("REDIS_URL")
+if _redis_url:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": _redis_url}}
+else:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 
 # --- Security ---
 X_FRAME_OPTIONS = "DENY"

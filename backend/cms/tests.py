@@ -19,7 +19,8 @@ def tearDownModule():
     shutil.rmtree(TEMP_ROOT, ignore_errors=True)
 
 
-@override_settings(SECURE_SSL_REDIRECT=False, MEDIA_ROOT=TEMP_ROOT / "media")
+# MEDIA_URL is pinned so the expected image links do not depend on DJANGO_MEDIA_URL (Docker sets it).
+@override_settings(SECURE_SSL_REDIRECT=False, MEDIA_ROOT=TEMP_ROOT / "media", MEDIA_URL="/media/")
 class ApiTestCase(TestCase):
     def setUp(self):
         cache.clear()
