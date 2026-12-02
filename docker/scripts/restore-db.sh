@@ -15,7 +15,11 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
 [ -f "$BACKUP" ] || { echo "File not found: $BACKUP"; exit 1; }
-set -a; . "$APP_DIR/environments/prod.env"; set +a
+# Read only the database settings: prod.env is not a shell script (values such as
+# "AAEMS website <no-reply@aaems.in>" are not valid shell).
+env_value() { grep -E "^$1=" "$APP_DIR/environments/prod.env" | tail -1 | cut -d= -f2-; }
+POSTGRES_USER="$(env_value POSTGRES_USER)"
+POSTGRES_DB="$(env_value POSTGRES_DB)"
 
 echo "==> Preparing backup..."
 cp "$BACKUP" "$WORK/in"

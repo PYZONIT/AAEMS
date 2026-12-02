@@ -8,7 +8,11 @@ BACKUP_DIR="${BACKUP_DIR:-/root/backups}"
 KEEP_DAYS="${KEEP_DAYS:-14}"
 STAMP="$(date +%Y%m%d-%H%M)"
 
-set -a; . "$APP_DIR/environments/prod.env"; set +a
+# Read only the database settings: prod.env is not a shell script (values such as
+# "AAEMS website <no-reply@aaems.in>" are not valid shell).
+env_value() { grep -E "^$1=" "$APP_DIR/environments/prod.env" | tail -1 | cut -d= -f2-; }
+POSTGRES_USER="$(env_value POSTGRES_USER)"
+POSTGRES_DB="$(env_value POSTGRES_DB)"
 mkdir -p "$BACKUP_DIR"
 
 # Database
