@@ -157,8 +157,11 @@ jobs:
           if [ $fail = 1 ]; then docker compose logs --tail=60; exit 1; fi
 
       - name: Production nginx config is valid
+        # nginx -t loads the certificate, which exists only on the server: test with a throwaway one.
         run: |
-          docker run --rm -v "$PWD/docker/nginx/nginx.prod.conf:/etc/nginx/nginx.conf:ro" nginx:latest nginx -t
+          mkdir -p ci-certs/live/demo.aaems.in
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 1             -subj "/CN=demo.aaems.in"             -keyout ci-certs/live/demo.aaems.in/privkey.pem -out ci-certs/live/demo.aaems.in/fullchain.pem
+          docker run --rm             -v "$PWD/docker/nginx/nginx.prod.conf:/etc/nginx/nginx.conf:ro"             -v "$PWD/ci-certs:/etc/letsencrypt:ro"             nginx:latest nginx -t
 
       - name: Production compose file is valid
         run: |
