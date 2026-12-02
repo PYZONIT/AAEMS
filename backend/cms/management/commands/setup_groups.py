@@ -15,7 +15,10 @@ class Command(BaseCommand):
         )
         self.sync(
             "Admissions office",
-            [("intake", model, action) for model in SUBMISSION_MODELS for action in ("view", "change")],
+            [("intake", model, action) for model in SUBMISSION_MODELS for action in ("view", "change")]
+            # Leads: work them, but never delete; follow-up history can be added to, never rewritten
+            + [("intake", "lead", action) for action in ("view", "add", "change")]
+            + [("intake", "followup", action) for action in ("view", "add")],
         )
 
     def sync(self, name, wanted):

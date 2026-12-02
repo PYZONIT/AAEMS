@@ -1,0 +1,302 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+{% comment %}
+  Dashboard. Every panel is built in config.admin_site.AAEMSAdminSite._dashboard and only appears when the
+  signed-in user may see what it shows (Content editors see content, the Admissions office sees submissions).
+{% endcomment %}
+
+{% block bodyclass %}{{ block.super }} dashboard aa-dashboard{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block coltype %}colM{% endblock %}
+
+{% block content %}
+{% with d=dashboard %}
+<div class="aa-dash">
+
+  <section class="aa-hero" style="--hero-photo: url('{% static 'aaems/admin/img/login-campus.webp' %}')">
+    <div class="aa-hero__main">
+      <p class="aa-hero__date">{{ d.today|date:"l, j F Y" }}</p>
+      <h1 class="aa-hero__title">{{ d.greeting }}, {{ d.name }}</h1>
+      <p class="aa-hero__lead">
+        {% if d.follow_ups_due is not None %}
+          {% if d.follow_ups_due or d.total_new %}You have
+            {% if d.follow_ups_due %}<strong>{{ d.follow_ups_due }} famil{{ d.follow_ups_due|pluralize:"y,ies" }} to follow up</strong>{% endif %}{% if d.follow_ups_due and d.total_new %} and {% endif %}{% if d.total_new %}<strong>{{ d.total_new }} new {% if d.only_applications %}job application{% else %}submission{% endif %}{{ d.total_new|pluralize }}</strong>{% endif %} today.
+          {% else %}All caught up: no follow-ups due{% if d.show_inbox %} and nothing waiting for a reply{% endif %}.{% endif %}
+        {% elif d.tiles %}
+          {% if d.total_new %}You have <strong>{{ d.total_new }} new submission{{ d.total_new|pluralize }}</strong> waiting for a reply.{% else %}All caught up: no new submissions are waiting.{% endif %}
+        {% else %}
+          Here is what is on the website right now.
+        {% endif %}
+      </p>
+      <div class="aa-hero__actions">
+        {% if d.follow_ups_due %}
+        <a class="aa-btn aa-btn--gold" href="{{ d.follow_ups_url }}">{% include "admin/aaems/icon.html" with name="phone" %}<span>Start follow-ups</span></a>
+        {% elif d.review_url %}
+        <a class="aa-btn aa-btn--gold" href="{{ d.review_url }}">{% include "admin/aaems/icon.html" with name="inbox" %}<span>Review new {% if d.only_applications %}applications{% else %}submissions{% endif %}</span></a>
+        {% elif d.actions %}
+        {% with a=d.actions.0 %}<a class="aa-btn aa-btn--gold" href="{{ a.url }}">{% include "admin/aaems/icon.html" with name="plus" %}<span>{{ a.label }}</span></a>{% endwith %}
+        {% endif %}
+        {% if site_url %}
+        <a class="aa-btn aa-btn--glass" href="{{ site_url }}" target="_blank" rel="noopener">{% include "admin/aaems/icon.html" with name="external" %}<span>Open the website</span></a>
+        {% endif %}
+      </div>
+    </div>
+    {% if d.admissions %}
+    <div class="aa-admissions {% if d.admissions.open %}is-open{% else %}is-closed{% endif %}">
+      <span class="aa-admissions__label">Admissions page</span>
+      <span class="aa-status">
+        <span class="aa-status__dot" aria-hidden="true"></span>
+        Admissions {% if d.admissions.open %}open{% else %}closed{% endif %}
+      </span>
+      <p class="aa-admissions__note">{% if d.admissions.notice %}{{ d.admissions.notice|truncatechars:90 }}{% else %}Shown on the website's Admissions page.{% endif %}</p>
+      {% if d.admissions.url %}<a class="aa-link" href="{{ d.admissions.url }}">{% if d.admissions.can_change %}Change{% else %}View{% endif %} {% include "admin/aaems/icon.html" with name="arrow-right" %}</a>{% endif %}
+    </div>
+    {% endif %}
+  </section>
+
+  {% if d.tiles %}
+  <section class="aa-tiles" aria-label="At a glance">
+    {% for t in d.tiles %}
+    <a class="aa-tile" href="{{ t.url }}">
+      <span class="aa-tile__head">
+        <span class="aa-tile__icon">{% include "admin/aaems/icon.html" with name=t.icon %}</span>
+        <span class="aa-tile__label">{{ t.label }}</span>
+      </span>
+      <span class="aa-tile__body">
+        <span class="aa-tile__figure">
+          <span class="aa-tile__value">{{ t.value }}</span>
+          <span class="aa-tile__unit">{{ t.unit }}</span>
+        </span>
+        <svg class="aa-spark" viewBox="0 0 {{ t.spark.width }} {{ t.spark.height }}" width="{{ t.spark.width }}" height="{{ t.spark.height }}" role="img" aria-label="{{ t.spark_label }}">
+          <path class="aa-spark__area" d="{{ t.spark.area }}"/>
+          <polyline class="aa-spark__line" points="{{ t.spark.line }}"/>
+          <circle class="aa-spark__end" cx="{{ t.spark.end_x }}" cy="{{ t.spark.end_y }}" r="3.5"/>
+        </svg>
+      </span>
+      <span class="aa-tile__foot">
+        <span class="aa-trend aa-trend--{{ t.change.dir }}">{% if t.change.dir == "up" %}{% include "admin/aaems/icon.html" with name="trend-up" %}{% elif t.change.dir == "down" %}{% include "admin/aaems/icon.html" with name="trend-down" %}{% else %}{% include "admin/aaems/icon.html" with name="minus" %}{% endif %}{{ t.week }} {{ t.week_label }}</span>
+        <span class="aa-tile__compare">{{ t.change.text }}</span>
+      </span>
+    </a>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <div class="aa-grid">
+    <div class="aa-col">
+
+      {% if d.chart %}
+      <section class="aa-card">
+        <header class="aa-card__head">
+          <div>
+            <h2 class="aa-card__title">Website forms, last 30 days</h2>
+            <p class="aa-card__sub">Everything sent through the website's forms, per day</p>
+          </div>
+        </header>
+        <div class="aa-kpis">
+          <div class="aa-kpi"><span class="aa-kpi__value">{{ d.chart.total }}</span><span class="aa-kpi__label">received</span></div>
+          <div class="aa-kpi"><span class="aa-kpi__value">{{ d.chart.peak }}</span><span class="aa-kpi__label">on the busiest day</span></div>
+          {% if d.chart.change %}<div class="aa-kpi"><span class="aa-trend aa-trend--{{ d.chart.change.dir }}">{% if d.chart.change.dir == "up" %}{% include "admin/aaems/icon.html" with name="trend-up" %}{% elif d.chart.change.dir == "down" %}{% include "admin/aaems/icon.html" with name="trend-down" %}{% else %}{% include "admin/aaems/icon.html" with name="minus" %}{% endif %}{{ d.chart.change.text }}</span></div>{% endif %}
+        </div>
+        <div class="aa-chart" role="img" aria-label="Column chart of submissions per day over the last 30 days: {{ d.chart.total }} in total. The same numbers are in the table below.">
+          <div class="aa-chart__axis" aria-hidden="true">
+            {% for tick in d.chart.ticks %}<span>{{ tick }}</span>{% endfor %}
+          </div>
+          <div class="aa-chart__plot">
+            <div class="aa-chart__grid" aria-hidden="true"><span></span><span></span><span></span></div>
+            <ol class="aa-chart__bars">
+              {% for b in d.chart.bars %}
+              <li class="aa-bar{% if b.today %} is-today{% endif %}" style="--h: {{ b.height }}%" tabindex="0" aria-label="{{ b.date|date:'D j M' }}: {{ b.count }} submission{{ b.count|pluralize }}">
+                <span class="aa-bar__fill"></span>
+                <span class="aa-bar__tip" role="tooltip"><strong>{{ b.count }}</strong> submission{{ b.count|pluralize }}<br>{{ b.date|date:"D j M" }}</span>
+                {% if b.label %}<span class="aa-bar__date" aria-hidden="true">{% if b.today %}Today{% else %}{{ b.date|date:"j M" }}{% endif %}</span>{% endif %}
+              </li>
+              {% endfor %}
+            </ol>
+          </div>
+        </div>
+        <details class="aa-tableview">
+          <summary>Show as a table</summary>
+          <table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Submissions</th></tr></thead>
+            <tbody>{% for b in d.chart.bars %}<tr><td>{{ b.date|date:"D j M Y" }}</td><td>{{ b.count }}</td></tr>{% endfor %}</tbody>
+          </table>
+        </details>
+      </section>
+      {% endif %}
+
+      {% if d.pipeline %}
+      <section class="aa-card">
+        <header class="aa-card__head">
+          <div>
+            <h2 class="aa-card__title">Lead pipeline</h2>
+            <p class="aa-card__sub">{{ d.leads_open }} open lead{{ d.leads_open|pluralize }} · every family the school is talking to</p>
+          </div>
+          <a class="aa-link" href="{{ d.leads_url }}">Leads {% include "admin/aaems/icon.html" with name="arrow-right" %}</a>
+        </header>
+        <ul class="aa-pipeline">
+          {% for s in d.pipeline %}
+          <li>
+            <a class="aa-pipeline__row" href="{{ s.url }}">
+              <span class="aa-pill aa-stage aa-stage--{{ s.key }}">{{ s.label }}</span>
+              <span class="aa-pipeline__track" aria-hidden="true"><span class="aa-pipeline__fill aa-pipeline__fill--{{ s.key }}" style="width: {{ s.width }}%"></span></span>
+              <span class="aa-pipeline__count">{{ s.count }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if d.show_inbox %}
+      <section class="aa-card">
+        <header class="aa-card__head">
+          <div>
+            <h2 class="aa-card__title">{% if d.only_applications %}New job applications{% else %}Waiting for a reply{% endif %}</h2>
+            <p class="aa-card__sub">{% if d.only_applications %}Applications still marked “New”{% else %}The newest submissions still marked “New”{% endif %}</p>
+          </div>
+        </header>
+        {% if d.inbox %}
+        <ul class="aa-inbox">
+          {% for item in d.inbox %}
+          <li>
+            <a class="aa-inbox__row" href="{{ item.url }}">
+              <span class="aa-initials aa-initials--{{ item.tone }}" aria-hidden="true">{{ item.initials }}</span>
+              <span class="aa-inbox__main">
+                <span class="aa-inbox__who">{{ item.who }}</span>
+                <span class="aa-inbox__detail">{{ item.email }}{% if item.detail %} · {{ item.detail }}{% endif %}</span>
+              </span>
+              <span class="aa-chip aa-chip--{{ item.tone }}">{% include "admin/aaems/icon.html" with name=item.icon %}{{ item.kind }}</span>
+              <time class="aa-inbox__when" datetime="{{ item.created|date:'c' }}" title="{{ item.created|date:'j M Y, H:i' }}">{{ item.created|timesince }} ago</time>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <div class="aa-empty">
+          <span class="aa-empty__icon">{% include "admin/aaems/icon.html" with name="check" %}</span>
+          <p>{% if d.only_applications %}No new applications. Job applications from the Careers page appear here.{% else %}Nothing waiting. New enquiries, visit requests, messages and applications from the website appear here.{% endif %}</p>
+        </div>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      {% if d.content %}
+      <section class="aa-card">
+        <header class="aa-card__head">
+          <div>
+            <h2 class="aa-card__title">On the website</h2>
+            <p class="aa-card__sub">What the website is showing from the CMS</p>
+          </div>
+        </header>
+        <div class="aa-content">
+          {% for c in d.content %}
+          <a class="aa-content__item" href="{{ c.url }}">
+            <span class="aa-content__icon">{% include "admin/aaems/icon.html" with name=c.icon %}</span>
+            <span class="aa-content__count">{{ c.count }}</span>
+            <span class="aa-content__label">{{ c.label }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+    </div>
+
+    <div class="aa-col aa-col--side">
+      {% if d.leads_url %}
+      <section class="aa-card aa-due-card">
+        <header class="aa-card__head">
+          <div>
+            <h2 class="aa-card__title">Follow-ups due</h2>
+            <p class="aa-card__sub">{% if d.leads_due_total %}{{ d.leads_due_total }} famil{{ d.leads_due_total|pluralize:"y,ies" }} to contact today{% else %}Nobody is waiting for a call{% endif %}</p>
+          </div>
+          {% if d.leads_due_total %}<a class="aa-link" href="{{ d.leads_due_url }}">All {% include "admin/aaems/icon.html" with name="arrow-right" %}</a>{% endif %}
+        </header>
+        {% if d.leads_due %}
+        <ul class="aa-due-list">
+          {% for item in d.leads_due %}
+          <li>
+            <a class="aa-due-row" href="{{ item.url }}">
+              <span class="aa-initials aa-initials--{% if item.mine %}forest{% else %}sage{% endif %}" aria-hidden="true">{{ item.initials }}</span>
+              <span class="aa-due-row__main">
+                <span class="aa-due-row__name">{{ item.lead.name }}</span>
+                <span class="aa-due-row__meta">{{ item.lead.get_stage_display }}{% if item.lead.grade %} · {{ item.lead.grade }}{% endif %}{% if item.lead.assigned_to %} · {% if item.mine %}you{% else %}{% firstof item.lead.assigned_to.get_full_name item.lead.assigned_to.get_username %}{% endif %}{% else %} · unassigned{% endif %}</span>
+              </span>
+              {% if item.late_days %}<span class="aa-due aa-due--late">{{ item.late_days }}d late</span>{% else %}<span class="aa-due aa-due--today">Today</span>{% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <div class="aa-empty"><span class="aa-empty__icon">{% include "admin/aaems/icon.html" with name="check" %}</span><p>All follow-ups are done. New website enquiries appear here the day they arrive.</p></div>
+        {% endif %}
+        {% if d.leads_add_url %}<a class="aa-btn aa-btn--ghost aa-btn--block aa-due-card__add" href="{{ d.leads_add_url }}">{% include "admin/aaems/icon.html" with name="plus" %}<span>Add a lead (phone call or walk-in)</span></a>{% endif %}
+      </section>
+      {% endif %}
+
+      {% if d.actions %}
+      <section class="aa-card">
+        <header class="aa-card__head"><h2 class="aa-card__title">Quick actions</h2></header>
+        <div class="aa-actions">
+          {% for a in d.actions %}
+          <a class="aa-action" href="{{ a.url }}">
+            <span class="aa-action__icon">{% include "admin/aaems/icon.html" with name=a.icon %}</span>
+            <span>{{ a.label }}</span>
+            {% include "admin/aaems/icon.html" with name="plus" class="aa-action__plus" %}
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if d.show_events %}
+      <section class="aa-card">
+        <header class="aa-card__head">
+          <h2 class="aa-card__title">Coming up</h2>
+          {% if d.events_url %}<a class="aa-link" href="{{ d.events_url }}">Calendar {% include "admin/aaems/icon.html" with name="arrow-right" %}</a>{% endif %}
+        </header>
+        {% if d.events %}
+        <ul class="aa-events">
+          {% for e in d.events %}
+          <li class="aa-event">
+            <span class="aa-event__date"><span class="aa-event__day">{{ e.start_date|date:"j" }}</span><span class="aa-event__month">{{ e.start_date|date:"M" }}</span></span>
+            <span class="aa-event__main">
+              <a class="aa-event__title" href="{% url 'admin:cms_event_change' e.pk %}">{{ e.title }}</a>
+              <span class="aa-event__meta">{{ e.get_category_display }}{% if e.end_date and e.end_date != e.start_date %} · until {{ e.end_date|date:"j M" }}{% endif %}{% if e.tentative %} · tentative{% endif %}</span>
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <div class="aa-empty"><p>No upcoming dates in the calendar.</p></div>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      <section class="aa-card">
+        <header class="aa-card__head"><h2 class="aa-card__title">Your recent changes</h2></header>
+        {% if d.activity %}
+        <ul class="aa-activity">
+          {% for entry in d.activity %}
+          <li>
+            <span class="aa-activity__mark is-{% if entry.is_addition %}add{% elif entry.is_change %}change{% else %}delete{% endif %}" aria-hidden="true">{% if entry.is_addition %}{% include "admin/aaems/icon.html" with name="plus" %}{% elif entry.is_change %}{% include "admin/aaems/icon.html" with name="pencil" %}{% else %}{% include "admin/aaems/icon.html" with name="trash" %}{% endif %}</span>
+            <span class="aa-activity__main">
+              <span class="visually-hidden">{% if entry.is_addition %}Added:{% elif entry.is_change %}Changed:{% else %}Deleted:{% endif %}</span>
+              {% if entry.is_deletion or not entry.get_admin_url %}<span class="aa-activity__what">{{ entry.object_repr }}</span>{% else %}<a class="aa-activity__what" href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>{% endif %}
+              <span class="aa-activity__meta">{% if entry.content_type %}{{ entry.content_type.name|capfirst }}{% endif %} · {{ entry.action_time|timesince }} ago</span>
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <div class="aa-empty"><p>Changes you make in the admin will be listed here.</p></div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</div>
+{% endwith %}
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

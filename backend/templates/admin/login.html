@@ -1,0 +1,64 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block title %}{% if form.errors %}Error: {% endif %}Sign in | AAEMS website admin{% endblock %}
+{% block extrastyle %}{{ block.super }}{{ form.media }}{% endblock %}
+{% block bodyclass %}login aa-login{% endblock %}
+{% block header %}{% endblock %}
+{% block usertools %}{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div class="aa-login__layout">
+  <div class="aa-login__visual" style="background-image: url('{% static 'aaems/admin/img/login-campus.webp' %}')">
+    <div class="aa-login__visual-inner">
+      <img class="aa-login__emblem" src="{% static 'aaems/admin/img/logo-emblem-light.svg' %}" alt="" width="64" height="65">
+      <p class="aa-login__quote">Where knowledge meets character.</p>
+      <p class="aa-login__place">Ali Allana English Medium School · Akkalkuwa</p>
+    </div>
+  </div>
+
+  <div class="aa-login__panel">
+    <div class="aa-login__card">
+      <img class="aa-login__wordmark" src="{% static 'aaems/admin/img/logo-wordmark-dark.svg' %}" alt="Ali Allana English Medium School" width="190" height="37">
+      <h1 class="aa-login__title">Sign in to the website admin</h1>
+      <p class="aa-login__lead">Manage the school website's content, enquiries and applications.</p>
+
+      {% if form.errors and not form.non_field_errors %}
+      <p class="errornote">{% blocktranslate count counter=form.errors.items|length %}Please correct the error below.{% plural %}Please correct the errors below.{% endblocktranslate %}</p>
+      {% endif %}
+      {% for error in form.non_field_errors %}
+      <p class="errornote">{{ error }}</p>
+      {% endfor %}
+
+      {% if user.is_authenticated %}
+      <p class="errornote">You are signed in as {{ username }}, but that account cannot open this page. You can sign in with a different account.</p>
+      {% endif %}
+
+      <form action="{{ app_path }}" method="post" id="login-form" class="aa-login__form">{% csrf_token %}
+        <div class="aa-field">
+          <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+          {{ form.username.errors }}
+          {{ form.username }}
+        </div>
+        <div class="aa-field">
+          <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+          {{ form.password.errors }}
+          {{ form.password }}
+          <input type="hidden" name="next" value="{{ next }}">
+        </div>
+        {% url 'admin_password_reset' as password_reset_url %}
+        {% if password_reset_url %}
+        <p class="aa-login__reset"><a href="{{ password_reset_url }}">Forgotten your password?</a></p>
+        {% endif %}
+        <button type="submit" class="aa-btn aa-btn--primary aa-btn--block">Sign in</button>
+      </form>
+
+      {% if site_url %}<p class="aa-login__back"><a href="{{ site_url }}">← Back to the website</a></p>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

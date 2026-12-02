@@ -1,0 +1,152 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% comment %}
+  The AAEMS admin shell: an evergreen sidebar (built by config.admin_site.AAEMSAdminSite from what the
+  user may see) and a white top bar, in the website's type and colours. Stock admin pages render inside it.
+{% endcomment %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:"AAEMS CMS" }}{% endblock %}
+
+{% block extrahead %}{{ block.super }}
+<link rel="icon" href="{% static 'aaems/admin/img/favicon-32.png' %}" sizes="32x32">
+<link rel="preload" href="{% static 'aaems/admin/fonts/inter-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'aaems/admin/fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+{% endblock %}
+
+{# The school theme is designed for a light background; Django's dark mode is not loaded. #}
+{% block dark-mode-vars %}{% endblock %}
+
+{# Loaded after Django's responsive.css so the theme has the last word. #}
+{% block responsive %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'aaems/admin/admin.css' %}">
+{% endblock %}
+
+{% block bodyclass %}{% if has_permission %}aa-app{% endif %}{% endblock %}
+
+{% block header %}
+{% if has_permission %}
+<input type="checkbox" id="aa-nav-toggle" class="aa-nav-toggle" aria-hidden="true" tabindex="-1">
+<aside class="aa-sidebar" aria-label="Main navigation">
+  <a class="aa-brand" href="{% url 'admin:index' %}">
+    <img class="aa-brand__emblem" src="{% static 'aaems/admin/img/logo-emblem-light.svg' %}" alt="" width="40" height="41">
+    <span class="aa-brand__text">
+      <img class="aa-brand__wordmark" src="{% static 'aaems/admin/img/logo-wordmark-light.svg' %}" alt="Ali Allana English Medium School" width="150" height="29">
+      <span class="aa-brand__sub">Website admin</span>
+    </span>
+  </a>
+
+  <nav class="aa-nav">
+    <ul class="aa-nav__list">
+      <li><a class="aa-nav__link{% if aaems_nav.dashboard_active %} is-active{% endif %}" href="{% url 'admin:index' %}"{% if aaems_nav.dashboard_active %} aria-current="page"{% endif %}>{% include "admin/aaems/icon.html" with name="dashboard" %}<span>Dashboard</span></a></li>
+      {% if aaems_nav.reports_url %}
+      <li><a class="aa-nav__link{% if aaems_nav.reports_active %} is-active{% endif %}" href="{{ aaems_nav.reports_url }}"{% if aaems_nav.reports_active %} aria-current="page"{% endif %}>{% include "admin/aaems/icon.html" with name="bar-chart" %}<span>Reports</span></a></li>
+      {% endif %}
+    </ul>
+    {% for group in aaems_nav.groups %}
+      <p class="aa-nav__heading">{{ group.title }}</p>
+      <ul class="aa-nav__list">
+        {% for item in group.items %}
+          <li><a class="aa-nav__link{% if item.active %} is-active{% endif %}" href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{% include "admin/aaems/icon.html" with name=item.icon %}<span>{{ item.label }}</span>{% if item.badge %}<span class="aa-nav__badge" title="{{ item.badge }} {{ item.badge_title }}">{{ item.badge }}<span class="visually-hidden"> {{ item.badge_title }}</span></span>{% endif %}</a></li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  </nav>
+
+  {% if site_url %}
+  <a class="aa-sidebar__site" href="{{ site_url }}" target="_blank" rel="noopener">{% include "admin/aaems/icon.html" with name="external" %}<span>Open the website</span></a>
+  {% endif %}
+</aside>
+<label for="aa-nav-toggle" class="aa-scrim" aria-hidden="true"></label>
+
+<header id="header" class="aa-topbar">
+  <label for="aa-nav-toggle" class="aa-topbar__menu" title="Menu">{% include "admin/aaems/icon.html" with name="menu" %}<span class="visually-hidden">Open menu</span></label>
+  <div class="aa-topbar__title">
+    <span class="aa-topbar__school">Ali Allana English Medium School</span>
+    <span class="aa-topbar__sep" aria-hidden="true">/</span>
+    <span class="aa-topbar__app">Website admin</span>
+  </div>
+  <form class="aa-search" role="search" method="get" action="{% url 'admin:search' %}">
+    <label for="aa-search-q" class="visually-hidden">Search the admin</label>
+    {% include "admin/aaems/icon.html" with name="search" class="aa-search__icon" %}
+    <input id="aa-search-q" name="q" type="search" value="{{ q|default:'' }}" placeholder="Search…" autocomplete="off">
+    <kbd class="aa-search__key" aria-hidden="true">/</kbd>
+  </form>
+  <div class="aa-topbar__tools">
+    {% if site_url %}
+    <a class="aa-btn aa-btn--ghost aa-topbar__site" href="{{ site_url }}" target="_blank" rel="noopener">{% include "admin/aaems/icon.html" with name="external" %}<span>View website</span></a>
+    {% endif %}
+    <details class="aa-user">
+      <summary class="aa-user__button">
+        <span class="aa-avatar" aria-hidden="true">{% firstof user.first_name|slice:":1"|upper user.get_username|slice:":1"|upper %}</span>
+        <span class="aa-user__who">
+          <span class="aa-user__name">{% firstof user.get_short_name user.get_username %}</span>
+          <span class="aa-user__role">{{ aaems_user_role }}</span>
+        </span>
+        {% include "admin/aaems/icon.html" with name="chevron-down" class="aa-user__chevron" %}
+      </summary>
+      <div class="aa-user__menu">
+        <p class="aa-user__menu-head">Signed in as <strong>{{ user.get_username }}</strong></p>
+        {% if user.has_usable_password %}
+        <a href="{% url 'admin:password_change' %}">{% include "admin/aaems/icon.html" with name="key" %}Change password</a>
+        {% endif %}
+        <form method="post" action="{% url 'admin:logout' %}">{% csrf_token %}
+          <button type="submit">{% include "admin/aaems/icon.html" with name="logout" %}Log out</button>
+        </form>
+      </div>
+    </details>
+  </div>
+</header>
+{% else %}
+<header id="header" class="aa-topbar aa-topbar--plain">
+  <a class="aa-plainbrand" href="{% url 'admin:index' %}">
+    <img src="{% static 'aaems/admin/img/logo-emblem.svg' %}" alt="" width="34" height="35">
+    <img src="{% static 'aaems/admin/img/logo-wordmark-dark.svg' %}" alt="Ali Allana English Medium School" width="150" height="29">
+  </a>
+</header>
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
+
+{% block footer %}{{ block.super }}
+{% if has_permission %}
+<script>
+  // "/" or Ctrl+K jumps to search; the user menu closes on an outside click or Escape.
+  (function () {
+    var search = document.getElementById("aa-search-q");
+    var menu = document.querySelector(".aa-user");
+    document.addEventListener("keydown", function (e) {
+      var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+      if (search && ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey)))) {
+        e.preventDefault();
+        search.focus();
+        search.select();
+      } else if (e.key === "Escape" && menu && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (menu && menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+
+    // Lists show as cards on phones and tablets: each value carries its column name.
+    var list = document.getElementById("result_list");
+    if (list && list.tHead) {
+      var heads = Array.prototype.map.call(list.tHead.rows[0].cells, function (c) { return c.textContent.trim(); });
+      Array.prototype.forEach.call(list.tBodies[0].rows, function (row) {
+        Array.prototype.forEach.call(row.cells, function (cell, i) { cell.setAttribute("data-label", heads[i] || ""); });
+      });
+    }
+    var toggle = document.querySelector(".aa-filters-toggle");
+    var changelist = document.getElementById("changelist");
+    if (toggle && changelist) {
+      toggle.addEventListener("click", function () {
+        var open = changelist.classList.toggle("is-filters-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+  })();
+</script>
+{% endif %}
+{% endblock %}
