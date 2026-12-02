@@ -9,13 +9,19 @@
 /* The stage's own colour is the fog's: if the browser is ever late painting part of a moving
    picture, that patch shows as soft grey rather than a dark block */
 .cinema__stage { position: relative; height: 100vh; height: 100svh; min-height: 38rem; overflow: hidden; isolation: isolate; background: #c4cbc5; }
+/* With motion, lib/site.js puts a still copy of the campus photograph behind the moving one,
+   zoomed about as far as the moving one usually is, so a patch the browser misses shows campus */
+.has-motion .cinema__stage { background-repeat: no-repeat; background-position: 50% 55%; background-size: auto 120%; }
+@media (min-aspect-ratio: 16/9) { .has-motion .cinema__stage { background-size: 120% auto; } }
 
 .cinema__shot { position: absolute; inset: 0; z-index: 0; will-change: transform, opacity; }
 .cinema__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
 .cinema__shot--near img { object-position: 55% 45%; }
 .cinema__shot:not(.cinema__shot--near) { display: none; }
 .has-motion .cinema__shot:not(.cinema__shot--near) { display: block; }
-.has-motion .cinema__shot--near { opacity: 0; }
+/* The close-up photo is for the still version only; with motion it is never shown, so it is not
+   kept as a hidden full-screen layer (that cost big screens painting time for nothing) */
+.has-motion .cinema__shot--near { display: none; }
 
 /* Dusk grade: lifts the type off the photograph */
 .cinema__grade {
@@ -39,11 +45,14 @@
 }
 .has-motion .cinema__clouds { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .cinema__clouds img { position: absolute; height: auto; max-width: none; will-change: transform, opacity; filter: drop-shadow(0 2rem 3rem rgba(30, 50, 42, 0.18)); }
-/* Very wide and large monitors (ultra-wide, big desktop screens): every cloud is wider than the
-   screen and grows to 1.5x while scrolling, so six of them plus their shadows came to more
-   picture than the browser keeps ready, and it skipped painting patches of the scene (flicker).
-   Here the clouds go without their faint shadow and the two repeated ones are left out; the fog
-   behind them fills the same space. The movement is unchanged. */
+/* Lighter scene (set by lib/site.js for ultra-wide and 4K screens, interactive boards and modest
+   graphics, or when frames come late): every cloud is wider than the screen and grows while
+   scrolling, so six of them plus their shadows came to more picture than such a device keeps
+   ready, and it skipped painting patches of the scene (flicker). Here the clouds go without
+   their faint shadow and only one of each cloud image is kept; the fog behind them fills the
+   same space. The wide-screen rule also covers the moment before the script runs. */
+.cinema.is-lite .cinema__clouds img { filter: none; }
+.cinema.is-lite .cinema__clouds img:nth-child(n+4) { display: none; } /* one of each cloud image */
 @media (min-width: 1800px) {
   .cinema__clouds img { filter: none; }
   .cinema__clouds img:nth-child(4), .cinema__clouds img:nth-child(5) { display: none; }

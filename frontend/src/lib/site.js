@@ -740,6 +740,48 @@ export function initSite() {
       const clouds = $$('[data-cloud]', scope);
       const lines = $$('.cinema__title span', scope);
 
+      // Behind the moving photograph sits a still copy of it (the file the browser already
+      // chose, so nothing more is downloaded). Some screens, interactive boards especially,
+      // now and then fail to paint part of a moving picture in time; where that happens the
+      // visitor sees the campus there instead of a block of background colour.
+      const wideImg = wide && $('img', wide);
+      if (stage && wideImg) {
+        const backdrop = () => {
+          if (wideImg.currentSrc) stage.style.backgroundImage = `url("${wideImg.currentSrc}")`;
+        };
+        if (wideImg.complete) backdrop();
+        else wideImg.addEventListener('load', backdrop, { once: true });
+      }
+
+      // A lighter scene where the full one is more than the device can paint in time
+      // (ultra-wide and 4K screens, interactive boards, modest graphics): fewer clouds, no
+      // cloud shadows, and the clouds grow less as they part (cinema.css ".cinema.is-lite").
+      // Otherwise the browser skips painting patches of the scene and it flickers.
+      // Screen size counts in real pixels: a 4K board scaled to 150% still paints 4K.
+      const dpr = window.devicePixelRatio || 1;
+      const screenPixels = window.innerWidth * window.innerHeight * dpr * dpr;
+      const modestDevice = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+      let lite = screenPixels > 4.5e6 || window.innerWidth >= 1800 || Boolean(modestDevice);
+      scope.classList.toggle('is-lite', lite);
+      if (!lite) {
+        // ...and a check while the name arrives: if frames keep coming late, go light
+        let frames = 0;
+        let late = 0;
+        let last = performance.now();
+        const sample = (now) => {
+          if (now - last > 34) late++;
+          last = now;
+          frames++;
+          if (frames < 90) requestAnimationFrame(sample);
+          else if (late > 15) {
+            lite = true;
+            scope.classList.add('is-lite');
+            ScrollTrigger.refresh();
+          }
+        };
+        requestAnimationFrame(sample);
+      }
+
       // Clouds drift a little on their own, so the still frame is alive
       clouds.forEach((cloud, i) => {
         gsap.to(cloud, { xPercent: i % 2 ? 3 : -3, yPercent: i % 3 ? -2 : 2, duration: 9 + i * 1.3, ease: 'sine.inOut', repeat: -1, yoyo: true });
@@ -800,7 +842,7 @@ export function initSite() {
         .to(hint, { autoAlpha: 0, duration: 0.06 }, 0);
       clouds.forEach((cloud, i) => {
         const [dx, dy] = cloud.dataset.cloud.split(',').map(Number);
-        tl.to(cloud, { x: () => dx * window.innerWidth * 0.75, y: () => dy * window.innerHeight * 0.7, scale: 1.5, duration: 0.42, ease: 'power1.in' }, 0.02 + i * 0.012)
+        tl.to(cloud, { x: () => dx * window.innerWidth * 0.75, y: () => dy * window.innerHeight * 0.7, scale: () => (lite ? 1.15 : 1.5), duration: 0.42, ease: 'power1.in' }, 0.02 + i * 0.012)
           .to(cloud, { opacity: 0, duration: 0.2 }, 0.26 + i * 0.012);
       });
       // One photograph throughout: once the clouds have gone the view keeps flying in on
