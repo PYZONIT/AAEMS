@@ -83,6 +83,15 @@ The site is set up for **https://demo.aaems.in**:
 4. Renewal: `certbot renew --webroot -w /var/www/certbot --deploy-hook "docker exec aaems_nginx nginx -s reload"`
    from cron.
 
+### CI/CD
+
+`.github/workflows/ci-cd.yml` runs on every push and pull request: Django checks and tests (Postgres +
+Redis), frontend lint and build, and the whole Docker stack built and started from scratch. When
+`nextjs-rebuild` is pushed and everything passes, it SSHes into the VPS, pulls the branch into
+`~/aaems` and rebuilds the stack, then checks that https://demo.aaems.in answers. It needs the repo
+secrets `KVM_HOST`, `KVM_USER` and `KVM_SSH_KEY` (same names as gc-portal); without them the deploy is
+skipped. It can also be run by hand from the Actions tab.
+
 `nginx.prod.conf` sends `X-Robots-Tag: noindex` so the demo stays out of search results. To move to
 the main domain, change the host names in `nginx.prod.conf` and `environments/prod.env` and drop that line.
 

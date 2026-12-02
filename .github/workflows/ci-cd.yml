@@ -1,0 +1,228 @@
+# CI on every push and pull request; deploy to the Hostinger VPS (https://demo.aaems.in) when the
+# deploy branch is pushed and every check has passed. Can also be started by hand from the Actions tab.
+#
+# Required repo secrets (Settings → Secrets and variables → Actions), same names as gc-portal:
+#   KVM_HOST     the VPS IP address
+#   KVM_USER     the SSH user (root)
+#   KVM_SSH_KEY  a private key whose public half is in that user's ~/.ssh/authorized_keys
+# The server is set up once by hand (README.md, "On the server"); this workflow only updates it.
+#
+# Deploy branch: nextjs-rebuild while the site is a demo. When it moves to master, change the two
+# places marked DEPLOY BRANCH below, and run `git checkout master` once on the server.
+
+name: CI/CD
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHON_VERSION: '3.14'
+  NODE_VERSION: '24'
+
+jobs:
+  # ─────────────────────────────────────────────────────────
+  backend:
+    name: Backend (Django tests)
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16.1
+        env:
+          POSTGRES_DB: aaems
+          POSTGRES_USER: aaems
+          POSTGRES_PASSWORD: aaems_ci
+        options: >-
+          --health-cmd "pg_isready -U aaems"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+        ports: ['5432:5432']
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+        ports: ['6379:6379']
+
+    env:
+      POSTGRES_DB: aaems
+      POSTGRES_USER: aaems
+      POSTGRES_PASSWORD: aaems_ci
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: '5432'
+      REDIS_URL: redis://localhost:6379/0
+      DJANGO_DEBUG: 'true'
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: System check
+        run: python manage.py check
+
+      - name: No missing migrations
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Production settings check
+        env:
+          DJANGO_DEBUG: 'false'
+          DJANGO_SECRET_KEY: ci-only-${{ github.run_id }}-not-a-real-secret-key-just-long-enough-for-the-check
+          DJANGO_ALLOWED_HOSTS: demo.aaems.in,web
+          DJANGO_BEHIND_PROXY: 'true'
+          # On the server this is false (nginx redirects to https); true here so the check passes on the rest.
+          DJANGO_SECURE_SSL_REDIRECT: 'true'
+        run: python manage.py check --deploy --fail-level WARNING
+
+      - name: Tests
+        run: python manage.py test --noinput
+
+  # ─────────────────────────────────────────────────────────
+  frontend:
+    name: Frontend (lint + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build (includes the type check)
+        env:
+          NEXT_PUBLIC_API_URL: /api/v1
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: npm run build
+
+  # ─────────────────────────────────────────────────────────
+  docker:
+    name: Docker stack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build every image
+        run: docker compose build
+
+      - name: Stack comes up from scratch
+        run: |
+          docker compose up -d
+          for _ in $(seq 1 40); do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost/api/v1/site-settings/)" = 200 ]; then
+              echo "stack up"; exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::stack did not come up"
+          docker compose ps
+          docker compose logs --tail=100
+          exit 1
+
+      - name: Site, admin, API and static files answer through nginx
+        run: |
+          fail=0
+          for path in / /about /campus /careers /contact /admin/login/ /api/v1/gallery/ /static/admin/css/base.css /robots.txt /sitemap.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost$path")
+            echo "$code $path"
+            [ "$code" = 200 ] || fail=1
+          done
+          [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost/no-such-page)" = 404 ] || { echo "404 page broken"; fail=1; }
+          if [ $fail = 1 ]; then docker compose logs --tail=60; exit 1; fi
+
+      - name: Production nginx config is valid
+        run: |
+          docker run --rm -v "$PWD/docker/nginx/nginx.prod.conf:/etc/nginx/nginx.conf:ro" nginx:latest nginx -t
+
+      - name: Production compose file is valid
+        run: |
+          cp environments/prod.env.example environments/prod.env
+          docker compose -f docker-compose-prod.yml config -q
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v
+
+  # ─────────────────────────────────────────────────────────
+  deploy:
+    name: Deploy to demo.aaems.in
+    needs: [backend, frontend, docker]
+    # DEPLOY BRANCH (1 of 2)
+    if: github.ref == 'refs/heads/nextjs-rebuild' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    concurrency: deploy-aaems
+    environment:
+      name: demo
+      url: https://demo.aaems.in
+
+    steps:
+      # Until the VPS is set up and the secrets are added, skip the deploy instead of failing.
+      - name: Deploy secrets are set
+        id: secrets
+        env:
+          KVM_HOST: ${{ secrets.KVM_HOST }}
+        run: |
+          if [ -n "$KVM_HOST" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Deploy skipped: add the KVM_HOST, KVM_USER and KVM_SSH_KEY repo secrets to enable it."
+          fi
+
+      - name: Update the server and rebuild
+        if: steps.secrets.outputs.ready == 'true'
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.KVM_HOST }}
+          username: ${{ secrets.KVM_USER }}
+          key: ${{ secrets.KVM_SSH_KEY }}
+          # The Next.js build on the server can take several minutes.
+          command_timeout: 30m
+          script: |
+            set -e
+            cd ~/aaems
+            # DEPLOY BRANCH (2 of 2)
+            git fetch origin nextjs-rebuild
+            git reset --hard origin/nextjs-rebuild
+            # Migrations, collectstatic and group setup run in the web container's entrypoint on start.
+            docker compose -f docker-compose-prod.yml up -d --build --remove-orphans
+            docker image prune -f
+
+      - name: Site is up after the deploy
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          for _ in $(seq 1 40); do
+            site=$(curl -s -o /dev/null -w '%{http_code}' https://demo.aaems.in/)
+            api=$(curl -s -o /dev/null -w '%{http_code}' https://demo.aaems.in/api/v1/site-settings/)
+            admin=$(curl -s -o /dev/null -w '%{http_code}' https://demo.aaems.in/admin/login/)
+            echo "site=$site api=$api admin=$admin"
+            if [ "$site" = 200 ] && [ "$api" = 200 ] && [ "$admin" = 200 ]; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::demo.aaems.in is not answering correctly after the deploy"
+          exit 1
