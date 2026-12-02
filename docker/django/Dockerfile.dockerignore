@@ -1,0 +1,12 @@
+# Build context is the repo root; only backend/ and the entrypoint go into the image.
+*
+!backend
+!docker/django/docker-entrypoint.sh
+backend/.venv
+backend/.env
+backend/db.sqlite3
+backend/media
+backend/private
+backend/staticfiles
+**/__pycache__
+**/*.pyc

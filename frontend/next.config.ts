@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Self-contained server bundle for the Docker image (see frontend/Dockerfile)
+  // Self-contained server bundle for the Docker image (see docker/nextjs/Dockerfile)
   output: "standalone",
   // Addresses from the previous static site keep working
   async redirects() {

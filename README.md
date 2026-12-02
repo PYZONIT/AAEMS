@@ -23,40 +23,71 @@ The frontend runs on its own. Without a backend, pages use the verified content 
 
 ## Run with Docker
 
-The whole stack — PostgreSQL, the Django CMS/API, the Next.js site and an nginx front door — runs
-with Docker Compose. Only `docker` is needed; no local Node or Python.
+The whole stack runs with Docker Compose, laid out like our other projects. Only `docker` is needed;
+no local Node or Python.
 
 ```
-cp .env.example .env              # then fill in DJANGO_SECRET_KEY and POSTGRES_PASSWORD
-docker compose up -d --build      # http://localhost:8080
+docker-compose.yml          local stack, settings in environments/dev.env (committed, no secrets)
+docker-compose-prod.yml     server stack with HTTPS, settings in environments/prod.env (git-ignored)
+docker/django/Dockerfile    Django + gunicorn image
+docker/nextjs/Dockerfile    Next.js image
+docker/nginx/               nginx.conf (local) and nginx.prod.conf (Let's Encrypt)
+docker/scripts/             backup-db.sh and restore-db.sh
+```
+
+### Locally
+
+```
+docker compose up -d --build      # http://localhost
 ```
 
 First time only — create an admin login and load the school's content into the CMS:
 
 ```
-docker compose exec backend python manage.py createsuperuser
-docker compose exec backend python manage.py seed_content
+docker compose exec web python manage.py createsuperuser
+docker compose exec web python manage.py seed_content
 ```
 
-The admin is then at <http://localhost:8080/admin/>. `seed_content` leaves records edited in the admin
+The admin is then at <http://localhost/admin/>. `seed_content` leaves records edited in the admin
 alone; `seed_content --reset` overwrites them with the content in `backend/cms/seed/`.
 
-| Service    | What it runs                                  | Reached at |
-| ---------- | --------------------------------------------- | ---------- |
-| `web`      | nginx — the only published port               | `http://localhost:${HTTP_PORT}` (8080) |
-| `frontend` | Next.js production server (`output: "standalone"`) | via `web`, all paths except below |
-| `backend`  | Django + gunicorn; migrates on every start    | via `web`: `/api/`, `/admin/`, `/static/` |
-| `db`       | PostgreSQL 18                                 | internal only |
+| Service  | Container        | What it runs                                       | Reached at |
+| -------- | ---------------- | -------------------------------------------------- | ---------- |
+| `nginx`  | `aaems_nginx`    | front door                                         | `http://localhost` (80) |
+| `nextjs` | `aaems_nextjs`   | Next.js production server (`output: "standalone"`) | via nginx, all paths except below |
+| `web`    | `aaems_django`   | Django + gunicorn; migrates on every start         | via nginx: `/api/`, `/admin/`, `/static/`, `/media/` |
+| `db`     | `aaems_postgres` | PostgreSQL 16                                      | `localhost:5432` (prod: server's localhost only, use an SSH tunnel) |
+| `redis`  | `aaems_redis`    | Redis 7, Django's cache (shared form throttling)   | `localhost:6379` (prod: internal only) |
 
 - Forms post to `/api/v1` on the same address, so no CORS set-up is needed.
 - Uploads (`/media/`) and the admin's static files are served by nginx from named volumes.
-  Résumés go to the `private` volume and are never served.
-- Data lives in the `pgdata`, `media`, `private` and `static` volumes; `docker compose down` keeps
-  them, `docker compose down -v` deletes them.
+  Résumés go to the `aaems_private_volume` volume and are never served.
+- `docker compose down` keeps the data volumes; `docker compose down -v` deletes them.
 - After changing code: `docker compose up -d --build`. For day-to-day frontend work `npm run dev`
   is faster than rebuilding the image.
-- For production, put the stack behind a TLS proxy and set in `.env`: `SITE_URL=https://…`,
-  `SITE_HOSTS`, `DJANGO_BEHIND_PROXY=true` and `DJANGO_SECURE_SSL_REDIRECT=true`.
+
+### On the server
+
+```
+cp environments/prod.env.example environments/prod.env    # set POSTGRES_PASSWORD and DJANGO_SECRET_KEY
+docker compose -f docker-compose-prod.yml up -d --build
+```
+
+The site is set up for **https://demo.aaems.in**:
+
+1. DNS: add an `A` record `demo` → the server's IP address (at the aaems.in DNS provider).
+2. Certificate, before nginx starts (port 80 must be free):
+   `certbot certonly --standalone -d demo.aaems.in`
+3. Start the stack (above), then create the admin and seed content with
+   `docker compose -f docker-compose-prod.yml exec web python manage.py ...`.
+4. Renewal: `certbot renew --webroot -w /var/www/certbot --deploy-hook "docker exec aaems_nginx nginx -s reload"`
+   from cron.
+
+`nginx.prod.conf` sends `X-Robots-Tag: noindex` so the demo stays out of search results. To move to
+the main domain, change the host names in `nginx.prod.conf` and `environments/prod.env` and drop that line.
+
+Backups: run `docker/scripts/backup-db.sh` from cron (database plus `media/` and `private/`, kept 14
+days in `/root/backups`). `docker/scripts/restore-db.sh <file>` replaces the database with a backup.
 
 ## Run the CMS and connect it
 

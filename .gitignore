@@ -2,7 +2,8 @@
 Thumbs.db
 node_modules/
 
-# Docker Compose settings (secrets)
+# Docker Compose production settings (secrets)
+environments/prod.env
 .env
 .env.bak
 *.bak

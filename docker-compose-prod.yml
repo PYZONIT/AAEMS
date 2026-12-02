@@ -1,0 +1,93 @@
+# Production stack on the server, with HTTPS from Let's Encrypt (see docker/nginx/nginx.prod.conf).
+#   cp environments/prod.env.example environments/prod.env   # then fill it in
+#   docker compose -f docker-compose-prod.yml up -d --build
+# See "Run with Docker" in README.md.
+
+volumes:
+  aaems_pg_data:
+  aaems_static_volume:
+  aaems_media_volume:
+  aaems_private_volume:   # résumés (never served)
+  aaems_redis_data:
+
+services:
+
+  db:
+    image: postgres:16.1
+    container_name: aaems_postgres
+    restart: always
+    shm_size: 1gb
+    volumes:
+      - aaems_pg_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"   # localhost only: reach via SSH tunnel (e.g. DBeaver)
+    env_file:
+      - environments/prod.env
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    container_name: aaems_django
+    build:
+      context: .
+      dockerfile: docker/django/Dockerfile
+    env_file:
+      - environments/prod.env
+    command: gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -
+    volumes:
+      - aaems_static_volume:/usr/src/app/staticfiles
+      - aaems_media_volume:/usr/src/app/media
+      - aaems_private_volume:/usr/src/app/private
+      # Lets `manage.py seed_content` find the site photographs.
+      - ./frontend/public/images:/usr/src/frontend/public/images:ro
+    expose:
+      - "8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: always
+
+  nextjs:
+    container_name: aaems_nextjs
+    build:
+      context: .
+      dockerfile: docker/nextjs/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: /api/v1
+    environment:
+      # Server-side reads from the CMS go straight to the Django container.
+      CMS_API_URL: http://web:8000/api/v1
+    expose:
+      - "3000"
+    depends_on:
+      - web
+    restart: always
+
+  nginx:
+    image: nginx:latest
+    container_name: aaems_nginx
+    restart: always
+    depends_on:
+      - web
+      - nextjs
+    volumes:
+      - ./docker/nginx/nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - aaems_static_volume:/usr/src/app/staticfiles:ro
+      - aaems_media_volume:/usr/src/app/media:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro
+    ports:
+      - "80:80"
+      - "443:443"
+
+  redis:
+    image: redis:7-alpine
+    container_name: aaems_redis
+    restart: always
+    volumes:
+      - aaems_redis_data:/data/
