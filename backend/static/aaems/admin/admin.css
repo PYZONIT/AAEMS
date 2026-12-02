@@ -700,7 +700,7 @@ a.aa-activity__what:hover { color: var(--forest-700); }
 .aa-login__emblem { width: 64px; height: auto; margin-bottom: 22px; }
 .aa-login__quote { font: 700 34px/1.15 var(--aa-display); letter-spacing: -0.02em; margin: 0 0 12px; color: #fff; }
 .aa-login__place { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-300); }
-.aa-login__panel { display: grid; place-items: center; padding: 40px 24px; background: #fff; }
+.aa-login__panel { display: grid; place-items: center; align-content: center; padding: 40px 24px; background: #fff; }
 .aa-login__card { width: 100%; max-width: 400px; }
 .aa-login__wordmark { width: 190px; height: auto; margin-bottom: 32px; }
 .aa-login__title { font: 700 26px/1.2 var(--aa-display) !important; color: var(--forest-900); margin: 0 0 8px !important; }
@@ -712,6 +712,10 @@ a.aa-activity__what:hover { color: var(--forest-700); }
 .aa-login__reset { margin: -4px 0 4px; text-align: right; font-size: 13px; }
 .aa-login__back { margin-top: 26px; font-size: 13.5px; text-align: center; }
 .aa-login__back a { color: var(--ink-3); }
+/* Who built the site: under the sign-in card, quiet */
+.aa-login__credit { margin: 22px 0 0; font-size: 12.5px; text-align: center; color: var(--ink-3); }
+.aa-login__credit a:link, .aa-login__credit a:visited { color: var(--forest-700); font-weight: 600; text-decoration: none; }
+.aa-login__credit a:hover, .aa-login__credit a:focus-visible { color: var(--forest-900); text-decoration: underline; text-underline-offset: 3px; }
 .aa-login .errornote { margin: 0 0 18px; }
 
 /* Signed-out pages (logged out, password reset) */
