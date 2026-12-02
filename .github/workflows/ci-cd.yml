@@ -1,5 +1,5 @@
-# CI on every push and pull request; deploy to the Hostinger VPS (https://demo.aaems.in) when the
-# deploy branch is pushed and every check has passed. Can also be started by hand from the Actions tab.
+# CI on every push and pull request; deploy to the Hostinger VPS (https://demo.aaems.in) when master
+# is pushed (including a merged pull request) and every check has passed. Can also be started by hand from the Actions tab.
 #
 # Required repo secrets (Settings → Secrets and variables → Actions), same names as gc-portal:
 #   KVM_HOST     the VPS IP address
@@ -7,8 +7,8 @@
 #   KVM_SSH_KEY  a private key whose public half is in that user's ~/.ssh/authorized_keys
 # The server is set up once by hand (README.md, "On the server"); this workflow only updates it.
 #
-# Deploy branch: nextjs-rebuild while the site is a demo. When it moves to master, change the two
-# places marked DEPLOY BRANCH below, and run `git checkout master` once on the server.
+# Deploy branch: master. To deploy another branch, change the two places marked DEPLOY BRANCH below
+# and run `git checkout <branch>` once in ~/aaems on the server.
 
 name: CI/CD
 
@@ -174,7 +174,7 @@ jobs:
     name: Deploy to demo.aaems.in
     needs: [backend, frontend, docker]
     # DEPLOY BRANCH (1 of 2)
-    if: github.ref == 'refs/heads/nextjs-rebuild' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     concurrency: deploy-aaems
     environment:
@@ -207,8 +207,8 @@ jobs:
             set -e
             cd ~/aaems
             # DEPLOY BRANCH (2 of 2)
-            git fetch origin nextjs-rebuild
-            git reset --hard origin/nextjs-rebuild
+            git fetch origin master
+            git reset --hard origin/master
             # Migrations, collectstatic and group setup run in the web container's entrypoint on start.
             docker compose -f docker-compose-prod.yml up -d --build --remove-orphans
             docker image prune -f

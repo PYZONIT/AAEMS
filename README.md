@@ -87,7 +87,7 @@ The site is set up for **https://demo.aaems.in**:
 
 `.github/workflows/ci-cd.yml` runs on every push and pull request: Django checks and tests (Postgres +
 Redis), frontend lint and build, and the whole Docker stack built and started from scratch. When
-`nextjs-rebuild` is pushed and everything passes, it SSHes into the VPS, pulls the branch into
+`master` is pushed (or a pull request is merged into it) and everything passes, it SSHes into the VPS, pulls the branch into
 `~/aaems` and rebuilds the stack, then checks that https://demo.aaems.in answers. It needs the repo
 secrets `KVM_HOST`, `KVM_USER` and `KVM_SSH_KEY` (same names as gc-portal); without them the deploy is
 skipped. It can also be run by hand from the Actions tab.
