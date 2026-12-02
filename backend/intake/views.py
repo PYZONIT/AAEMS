@@ -3,6 +3,7 @@ from rest_framework.generics import GenericAPIView
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 
+from .leads import attach_safely
 from .notifications import notify_office
 from .serializers import (
     ContactMessageSerializer,
@@ -29,6 +30,7 @@ class SubmissionView(GenericAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         submission = serializer.save()
+        attach_safely(submission)
         notify_office(submission, [name for name in serializer.fields if name != "resume"])
         return Response({"id": submission.pk, "detail": self.detail}, status=status.HTTP_201_CREATED)
 

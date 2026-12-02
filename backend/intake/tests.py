@@ -379,6 +379,6 @@ class AdminTests(IntakeTestCase):
         self.assertTrue(response["Content-Type"].startswith("text/csv"))
         body = response.content.decode("utf-8-sig")
         header, row = body.strip().splitlines()
-        self.assertIn("email", header)
+        self.assertIn("Email", header)
         self.assertIn("ayesha@example.com", row)
         self.assertIn("'=HYPERLINK(1)", row)

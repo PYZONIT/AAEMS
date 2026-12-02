@@ -1,0 +1,18 @@
+{% extends "admin/change_list.html" %}
+{% comment %}
+  Lists read as an app page: "Enquiries · 14" instead of Django's "Select enquiry to change".
+  Everything else is Django's own change list.
+{% endcomment %}
+
+{% block content_title %}
+<header class="aa-pagehead">
+  <h1>{{ cl.opts.verbose_name_plural|capfirst }}</h1>
+  <p class="aa-pagehead__sub">{% if cl.result_count != cl.full_result_count %}{{ cl.result_count }} of {{ cl.full_result_count }} shown{% else %}{{ cl.full_result_count }} in total{% endif %}</p>
+  {% if cl.has_filters %}
+  {# Phones and tablets: the filter panel opens from here (see admin.css "Phones and tablets") #}
+  <button type="button" class="aa-btn aa-btn--ghost aa-filters-toggle" aria-controls="changelist-filter" aria-expanded="false">
+    {% include "admin/aaems/icon.html" with name="search" %}<span>Filters{% if cl.has_active_filters %} (on){% endif %}</span>
+  </button>
+  {% endif %}
+</header>
+{% endblock %}

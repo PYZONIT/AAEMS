@@ -6,7 +6,9 @@
 
 /* ---- Opening scene ------------------------------------------------------ */
 .cinema { position: relative; background: var(--forest-950); color: var(--ivory-50); }
-.cinema__stage { position: relative; height: 100vh; height: 100svh; min-height: 38rem; overflow: hidden; isolation: isolate; }
+/* The stage's own colour is the fog's: if the browser is ever late painting part of a moving
+   picture, that patch shows as soft grey rather than a dark block */
+.cinema__stage { position: relative; height: 100vh; height: 100svh; min-height: 38rem; overflow: hidden; isolation: isolate; background: #c4cbc5; }
 
 .cinema__shot { position: absolute; inset: 0; z-index: 0; will-change: transform, opacity; }
 .cinema__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
@@ -37,6 +39,15 @@
 }
 .has-motion .cinema__clouds { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .cinema__clouds img { position: absolute; height: auto; max-width: none; will-change: transform, opacity; filter: drop-shadow(0 2rem 3rem rgba(30, 50, 42, 0.18)); }
+/* Very wide and large monitors (ultra-wide, big desktop screens): every cloud is wider than the
+   screen and grows to 1.5x while scrolling, so six of them plus their shadows came to more
+   picture than the browser keeps ready, and it skipped painting patches of the scene (flicker).
+   Here the clouds go without their faint shadow and the two repeated ones are left out; the fog
+   behind them fills the same space. The movement is unchanged. */
+@media (min-width: 1800px) {
+  .cinema__clouds img { filter: none; }
+  .cinema__clouds img:nth-child(4), .cinema__clouds img:nth-child(5) { display: none; }
+}
 
 /* The school's name, hanging in the cloud */
 .has-motion .cinema__name {

@@ -336,7 +336,10 @@ class SetupGroupsTests(TestCase):
         self.assertEqual(set(editors.values_list("content_type__app_label", flat=True)), {"cms"})
 
         office = Group.objects.get(name="Admissions office").permissions
-        self.assertEqual(office.count(), 8)
+        # 4 submission types × view/change, leads view/add/change, follow-ups view/add
+        self.assertEqual(office.count(), 13)
         self.assertEqual(set(office.values_list("content_type__app_label", flat=True)), {"intake"})
         actions = {codename.split("_")[0] for codename in office.values_list("codename", flat=True)}
-        self.assertEqual(actions, {"view", "change"})
+        self.assertEqual(actions, {"view", "add", "change"})  # never delete
+        added = {codename for codename in office.values_list("codename", flat=True) if codename.startswith("add_")}
+        self.assertEqual(added, {"add_lead", "add_followup"})

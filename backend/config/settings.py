@@ -20,7 +20,7 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]" if DEBUG else "")
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
+    "config.apps.AAEMSAdminConfig",  # Django's admin with the school's theme and dashboard
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -49,7 +49,8 @@ WSGI_APPLICATION = "config.wsgi.application"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        # Project templates first, so they override the admin's own (templates/admin/).
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -98,6 +99,8 @@ USE_TZ = True
 # --- Files ---
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+# The admin theme: fonts, logos and stylesheet (static/aaems/admin/).
+STATICFILES_DIRS = [BASE_DIR / "static"]
 # Public uploads (facility, gallery and content images).
 # An absolute URL (e.g. https://www.aaems.in/media/) makes API image links point at the public site even when
 # the frontend reads the API over an internal address, as it does in Docker.

@@ -1,0 +1,106 @@
+{% extends "admin/change_form.html" %}
+{% comment %}
+  A lead's page: Django's form for the lead on the left; on the right the contact buttons, "Log a follow-up",
+  how often staff have followed up, and the full history (intake.lead_admin.LeadAdmin.history_context).
+{% endcomment %}
+
+{# The History panel below replaces Django's change-log button #}
+{% block object-tools-items %}{% endblock %}
+
+{% block content %}
+{% if lead %}
+<div class="aa-lead">
+  <div class="aa-lead__main">
+    <section class="aa-card aa-lead__summary">
+      <div class="aa-lead__who">
+        <span class="aa-initials aa-initials--forest aa-initials--lg" aria-hidden="true">{{ initials }}</span>
+        <div>
+          <p class="aa-lead__name">{{ lead.name }}</p>
+          <p class="aa-lead__facts">{{ stage_pill }}{% if lead.grade %}<span>{{ lead.grade }}</span>{% endif %}<span>{{ lead.get_source_display }}</span><span>since {{ lead.created_at|date:"j M Y" }}</span></p>
+        </div>
+      </div>
+      <div class="aa-lead__reach">
+        {% if tel %}<a class="aa-btn aa-btn--primary" href="{{ tel }}">{% include "admin/aaems/icon.html" with name="phone" %}<span>Call {{ lead.phone }}</span></a>{% endif %}
+        {% if whatsapp %}<a class="aa-btn aa-btn--ghost" href="{{ whatsapp }}" target="_blank" rel="noopener">{% include "admin/aaems/icon.html" with name="message-circle" %}<span>WhatsApp</span></a>{% endif %}
+        {% if lead.email %}<a class="aa-btn aa-btn--ghost" href="mailto:{{ lead.email }}">{% include "admin/aaems/icon.html" with name="mail" %}<span>Email</span></a>{% endif %}
+      </div>
+      <dl class="aa-lead__stats">
+        <div><dt>Followed up</dt><dd>{{ contact_total }} time{{ contact_total|pluralize }}</dd></div>
+        <div><dt>Last contact</dt><dd>{% if last_contact %}{{ last_contact.happened_at|timesince }} ago{% else %}Not yet{% endif %}</dd></div>
+        <div><dt>Next follow-up</dt><dd>{% if lead.next_follow_up %}{{ lead.next_follow_up|date:"D j M" }}{% else %}–{% endif %}</dd></div>
+        <div><dt>Assigned to</dt><dd>{% if lead.assigned_to %}{% firstof lead.assigned_to.get_full_name lead.assigned_to.get_username %}{% else %}Nobody{% endif %}</dd></div>
+      </dl>
+      {% if contact_by_kind %}
+      <p class="aa-lead__breakdown">
+        {% for kind, n in contact_by_kind %}<span class="aa-tag">{{ n }} × {{ kind }}</span>{% endfor %}
+        {% for who, n in contact_by_staff %}<span class="aa-tag aa-tag--staff">{% include "admin/aaems/icon.html" with name="user" %}{{ who }}: {{ n }}</span>{% endfor %}
+      </p>
+      {% endif %}
+    </section>
+
+    {{ block.super }}
+
+    {% if lead_submissions %}
+    <section class="aa-card">
+      <header class="aa-card__head"><div><h2 class="aa-card__title">Forms from this family</h2><p class="aa-card__sub">Sent through the website</p></div></header>
+      <ul class="aa-result__list">
+        {% for s in lead_submissions %}
+        <li><a href="{{ s.url }}"><span>{{ s.label }} · {{ s.created|date:"j M Y, H:i" }}</span><span class="aa-pill aa-pill--{{ s.status }}">{{ s.status_label }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+
+  <aside class="aa-lead__side" id="history">
+    {% if follow_up_form %}
+    <section class="aa-card aa-log">
+      <h2 class="aa-card__title">Log a follow-up</h2>
+      <form method="post" action="{{ follow_up_url }}" class="aa-log__form" novalidate>{% csrf_token %}
+        {% if follow_up_form.non_field_errors %}<p class="errornote">{{ follow_up_form.non_field_errors|join:" " }}</p>{% endif %}
+        <fieldset class="aa-log__kinds">
+          <legend>{{ follow_up_form.kind.label }}</legend>
+          {% for radio in follow_up_form.kind %}
+          <label class="aa-chipradio">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>
+          {% endfor %}
+        </fieldset>
+        <div class="aa-log__row">
+          <label class="aa-log__field">{{ follow_up_form.outcome.label }}{{ follow_up_form.outcome }}</label>
+          <label class="aa-log__field">{{ follow_up_form.happened_at.label }}{{ follow_up_form.happened_at }}{{ follow_up_form.happened_at.errors }}</label>
+        </div>
+        <label class="aa-log__field">{{ follow_up_form.note.label }}{{ follow_up_form.note }}{{ follow_up_form.note.errors }}</label>
+        <div class="aa-log__row">
+          <label class="aa-log__field">{{ follow_up_form.next_follow_up.label }}{{ follow_up_form.next_follow_up }}{{ follow_up_form.next_follow_up.errors }}</label>
+          <label class="aa-log__field">{{ follow_up_form.stage.label }}{{ follow_up_form.stage }}</label>
+        </div>
+        <button type="submit" class="aa-btn aa-btn--primary aa-btn--block">{% include "admin/aaems/icon.html" with name="check" %}<span>Save follow-up</span></button>
+      </form>
+    </section>
+    {% endif %}
+
+    <section class="aa-card">
+      <header class="aa-card__head"><div><h2 class="aa-card__title">History</h2><p class="aa-card__sub">Everything that happened with this family, newest first</p></div></header>
+      <ol class="aa-timeline">
+        {% for h in history %}
+        <li class="aa-timeline__item{% if h.system %} is-system{% endif %}">
+          <span class="aa-timeline__icon aa-timeline__icon--{{ h.entry.kind }}" aria-hidden="true">{% include "admin/aaems/icon.html" with name=h.icon %}</span>
+          <div class="aa-timeline__body">
+            <p class="aa-timeline__head">
+              <strong>{{ h.entry.get_kind_display }}</strong>
+              {% if h.entry.outcome %}<span class="aa-tag">{{ h.entry.get_outcome_display }}</span>{% endif %}
+            </p>
+            {% if h.entry.note %}<p class="aa-timeline__note">{{ h.entry.note|linebreaksbr }}</p>{% endif %}
+            <p class="aa-timeline__meta">{{ h.who }} · <time datetime="{{ h.entry.happened_at|date:'c' }}" title="{{ h.entry.happened_at|date:'j M Y, H:i' }}">{{ h.entry.happened_at|date:"j M Y, H:i" }}</time></p>
+          </div>
+        </li>
+        {% empty %}
+        <li class="aa-empty"><p>Nothing yet.</p></li>
+        {% endfor %}
+      </ol>
+    </section>
+  </aside>
+</div>
+{% else %}
+{{ block.super }}
+{% endif %}
+{% endblock %}

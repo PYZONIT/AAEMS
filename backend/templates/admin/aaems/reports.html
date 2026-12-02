@@ -1,0 +1,232 @@
+{% extends "admin/base_site.html" %}
+{% comment %}
+  Reports (config.reports.report_view): submissions received in a period, broken down, with downloads.
+  Only what the signed-in user may view is counted, shown or offered for download.
+{% endcomment %}
+
+{% block bodyclass %}{{ block.super }} aa-reports{% endblock %}
+{% block breadcrumbs %}<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> › Reports</nav>{% endblock %}
+{% block content_title %}
+<header class="aa-pagehead aa-pagehead--split">
+  <div>
+    <h1>Reports</h1>
+    <p class="aa-pagehead__sub">{% if show_period %}What came in through the website, {{ period_label }}{% else %}Download the website's content{% endif %}</p>
+  </div>
+  {% if everything_xlsx %}
+  <a class="aa-btn aa-btn--primary" href="{{ everything_xlsx }}">{% include "admin/aaems/icon.html" with name="download" %}<span>Download full report (Excel)</span></a>
+  {% endif %}
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="aa-report">
+
+  {% if show_period %}
+  {# ---------------------------------------------------------------- period #}
+  <section class="aa-card aa-period" aria-label="Period">
+    <nav class="aa-period__presets" aria-label="Choose a period">
+      {% for p in periods %}
+      <a class="aa-seg{% if p.key == period_key %} is-active{% endif %}" href="{{ p.url }}"{% if p.key == period_key %} aria-current="true"{% endif %}>{{ p.label }}</a>
+      {% endfor %}
+    </nav>
+    <form class="aa-period__custom" method="get">
+      <input type="hidden" name="period" value="custom">
+      <label>From <input type="date" name="from" value="{{ start|date:'Y-m-d' }}" required></label>
+      <label>To <input type="date" name="to" value="{{ end|date:'Y-m-d' }}" required></label>
+      <button type="submit" class="aa-btn aa-btn--ghost{% if period_key == 'custom' %} is-active{% endif %}">Apply</button>
+    </form>
+  </section>
+  {% endif %}
+
+  {% if types %}
+
+  {# ---------------------------------------------------------------- headline numbers #}
+  <section class="aa-stats" aria-label="Totals for the period">
+    <div class="aa-stat"><span class="aa-stat__label">Received</span><span class="aa-stat__value">{{ totals.received }}</span><span class="aa-stat__meta">{{ period_label }}</span></div>
+    <div class="aa-stat"><span class="aa-stat__label"><span class="aa-pill aa-pill--new">New</span></span><span class="aa-stat__value">{{ totals.new }}</span><span class="aa-stat__meta">still waiting for a reply</span></div>
+    <div class="aa-stat"><span class="aa-stat__label"><span class="aa-pill aa-pill--in_progress">In progress</span></span><span class="aa-stat__value">{{ totals.in_progress }}</span><span class="aa-stat__meta">being handled</span></div>
+    <div class="aa-stat"><span class="aa-stat__label"><span class="aa-pill aa-pill--closed">Closed</span></span><span class="aa-stat__value">{{ totals.closed }}</span><span class="aa-stat__meta">done</span></div>
+    <div class="aa-stat aa-stat--accent">
+      <span class="aa-stat__label">Handled</span>
+      <span class="aa-stat__value">{% if reply_rate is not None %}{{ reply_rate }}%{% else %}–{% endif %}</span>
+      <span class="aa-meter" aria-hidden="true"><span style="width: {{ reply_rate|default:0 }}%"></span></span>
+      <span class="aa-stat__meta">marked in progress or closed</span>
+    </div>
+  </section>
+
+  {# ---------------------------------------------------------------- chart #}
+  <section class="aa-card">
+    <header class="aa-card__head">
+      <div>
+        <h2 class="aa-card__title">Submissions per {{ chart.unit }}</h2>
+        <p class="aa-card__sub">All submission types together{% if chart.peak %} · busiest {{ chart.unit }}: {{ chart.peak }}{% endif %}</p>
+      </div>
+    </header>
+    {% if totals.received %}
+    <div class="aa-chart{% if chart.bars|length > 40 %} is-dense{% endif %}" role="img" aria-label="Column chart of submissions per {{ chart.unit }}, {{ period_label }}: {{ totals.received }} in total. The same numbers are in the table below.">
+      <div class="aa-chart__axis" aria-hidden="true">{% for tick in chart.ticks %}<span>{{ tick }}</span>{% endfor %}</div>
+      <div class="aa-chart__plot">
+        <div class="aa-chart__grid" aria-hidden="true"><span></span><span></span><span></span></div>
+        <ol class="aa-chart__bars">
+          {% for b in chart.bars %}
+          <li class="aa-bar{% if b.current %} is-today{% endif %}" style="--h: {{ b.height }}%" tabindex="0" aria-label="{{ b.tip }}: {{ b.count }} submission{{ b.count|pluralize }}">
+            <span class="aa-bar__fill"></span>
+            <span class="aa-bar__tip" role="tooltip"><strong>{{ b.count }}</strong> submission{{ b.count|pluralize }}<br>{{ b.tip }}</span>
+            {% if b.label %}<span class="aa-bar__date" aria-hidden="true">{{ b.axis }}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+    <details class="aa-tableview">
+      <summary>Show as a table</summary>
+      <table>
+        <thead><tr><th scope="col">{{ chart.unit|capfirst }}</th><th scope="col">Submissions</th></tr></thead>
+        <tbody>{% for b in chart.bars %}<tr><td>{{ b.tip }}</td><td>{{ b.count }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </details>
+    {% else %}
+    <div class="aa-empty"><p>Nothing was received in this period. Try a longer one, such as “This school year”.</p></div>
+    {% endif %}
+  </section>
+
+  {# ---------------------------------------------------------------- per type, with downloads #}
+  <section class="aa-card aa-card--flush">
+    <header class="aa-card__head">
+      <div>
+        <h2 class="aa-card__title">By type</h2>
+        <p class="aa-card__sub">Downloads include every field of each submission received {{ period_label }}</p>
+      </div>
+    </header>
+    <div class="aa-table-wrap">
+      <table class="aa-table">
+        <thead>
+          <tr><th scope="col">Type</th><th scope="col" class="num">Received</th><th scope="col" class="num">New</th><th scope="col" class="num">In progress</th><th scope="col" class="num">Closed</th><th scope="col"><span class="visually-hidden">Download</span></th></tr>
+        </thead>
+        <tbody>
+          {% for t in types %}
+          <tr>
+            <th scope="row"><a class="aa-table__name" href="{{ t.list_url }}"><span class="aa-result__icon">{% include "admin/aaems/icon.html" with name=t.icon %}</span>{{ t.label }}</a></th>
+            <td class="num"><strong>{{ t.received }}</strong></td>
+            <td class="num">{{ t.new }}</td>
+            <td class="num">{{ t.in_progress }}</td>
+            <td class="num">{{ t.closed }}</td>
+            <td class="aa-table__actions">
+              <a class="aa-dl" href="{{ t.xlsx }}" title="Download {{ t.label|lower }} as an Excel file">{% include "admin/aaems/icon.html" with name="sheet" %}Excel</a>
+              <a class="aa-dl" href="{{ t.csv }}" title="Download {{ t.label|lower }} as a CSV file">{% include "admin/aaems/icon.html" with name="download" %}CSV</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        {% if types|length > 1 %}
+        <tfoot>
+          <tr><th scope="row">Total</th><td class="num"><strong>{{ totals.received }}</strong></td><td class="num">{{ totals.new }}</td><td class="num">{{ totals.in_progress }}</td><td class="num">{{ totals.closed }}</td><td></td></tr>
+        </tfoot>
+        {% endif %}
+      </table>
+    </div>
+  </section>
+
+  {# ---------------------------------------------------------------- breakdowns #}
+  {% if breakdowns %}
+  <section class="aa-breakdowns" aria-label="Breakdowns">
+    {% for b in breakdowns %}
+    <div class="aa-card aa-breakdown">
+      <h2 class="aa-card__title aa-breakdown__title"><span class="aa-result__icon">{% include "admin/aaems/icon.html" with name=b.icon %}</span>{{ b.title }}</h2>
+      <ul class="aa-hbars">
+        {% for item in b.items %}
+        <li class="aa-hbar">
+          <span class="aa-hbar__label">{{ item.label }}</span>
+          <span class="aa-hbar__value">{{ item.count }} <span class="aa-hbar__share">· {{ item.share }}%</span></span>
+          <span class="aa-hbar__track" aria-hidden="true"><span class="aa-hbar__fill" style="width: {{ item.share }}%"></span></span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% endif %}
+
+  {# ---------------------------------------------------------------- leads and staff follow-ups #}
+  {% if leads or staff %}
+  <section class="aa-card">
+    <header class="aa-card__head">
+      <div>
+        <h2 class="aa-card__title">Leads and follow-ups</h2>
+        <p class="aa-card__sub">Families the school is talking to, and how often staff followed up, {{ period_label }}</p>
+      </div>
+      <div class="aa-card__downloads">
+        {% for dl in lead_downloads %}
+        <span class="aa-card__dl-group"><span class="aa-card__dl-label">{{ dl.label }}</span>
+          <a class="aa-dl" href="{{ dl.xlsx }}" title="Download {{ dl.label|lower }} as an Excel file">{% include "admin/aaems/icon.html" with name="sheet" %}Excel</a>
+          <a class="aa-dl" href="{{ dl.csv }}" title="Download {{ dl.label|lower }} as a CSV file">{% include "admin/aaems/icon.html" with name="download" %}CSV</a>
+        </span>
+        {% endfor %}
+      </div>
+    </header>
+
+    {% if leads %}
+    <div class="aa-minis">
+      <div class="aa-mini"><span class="aa-mini__value">{{ leads.created }}</span><span class="aa-mini__label">new leads</span></div>
+      <div class="aa-mini"><span class="aa-mini__value">{{ leads.contacts }}</span><span class="aa-mini__label">follow-ups by staff</span></div>
+      <div class="aa-mini"><span class="aa-mini__value">{% firstof leads.first_response "–" %}</span><span class="aa-mini__label">average time to first contact</span></div>
+      <div class="aa-mini{% if leads.not_contacted %} is-warn{% endif %}"><span class="aa-mini__value">{{ leads.not_contacted }}</span><span class="aa-mini__label">not contacted yet</span></div>
+      <div class="aa-mini"><span class="aa-mini__value">{{ leads.admitted }}{% if leads.conversion is not None %} <small>({{ leads.conversion }}%)</small>{% endif %}</span><span class="aa-mini__label">admitted · {{ leads.lost }} not joining</span></div>
+    </div>
+    {% endif %}
+
+    {% if staff %}
+    <h3 class="aa-subhead">Follow-ups by staff</h3>
+    {% if staff.1 %}
+    <div class="aa-table-wrap">
+      <table class="aa-table">
+        <thead>
+          <tr><th scope="col">Staff</th>{% for kind in staff.0 %}<th scope="col" class="num">{{ kind }}</th>{% endfor %}<th scope="col" class="num">Total</th><th scope="col" class="num">Families</th></tr>
+        </thead>
+        <tbody>
+          {% for p in staff.1 %}
+          <tr>
+            <th scope="row"><span class="aa-table__name"><span class="aa-initials aa-initials--sage aa-initials--sm" aria-hidden="true">{{ p.initials }}</span>{{ p.name }}</span></th>
+            {% for n in p.counts %}<td class="num">{% if n %}{{ n }}{% else %}<span class="aa-muted">0</span>{% endif %}</td>{% endfor %}
+            <td class="num"><strong>{{ p.total }}</strong></td>
+            <td class="num">{{ p.families }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="aa-empty"><p>No follow-ups were logged in this period. Staff log calls, WhatsApp messages and meetings on each lead's page.</p></div>
+    {% endif %}
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {# ---------------------------------------------------------------- website content #}
+  {% if content %}
+  <section class="aa-card">
+    <header class="aa-card__head">
+      <div>
+        <h2 class="aa-card__title">Website content</h2>
+        <p class="aa-card__sub">Everything currently in the CMS, whatever the period</p>
+      </div>
+    </header>
+    <ul class="aa-downloads">
+      {% for c in content %}
+      <li class="aa-download">
+        <span class="aa-content__icon">{% include "admin/aaems/icon.html" with name=c.icon %}</span>
+        <span class="aa-download__main"><span class="aa-download__name">{{ c.label }}</span><span class="aa-download__meta">{{ c.count }} item{{ c.count|pluralize }}</span></span>
+        <span class="aa-download__actions">
+          <a class="aa-dl" href="{{ c.xlsx }}" title="Download {{ c.label|lower }} as an Excel file">{% include "admin/aaems/icon.html" with name="sheet" %}Excel</a>
+          <a class="aa-dl" href="{{ c.csv }}" title="Download {{ c.label|lower }} as a CSV file">{% include "admin/aaems/icon.html" with name="download" %}CSV</a>
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <p class="aa-report__note">Excel files open in Excel, Google Sheets and LibreOffice. Résumé files are not included in downloads; open an application to download its résumé.</p>
+</div>
+{% endblock %}

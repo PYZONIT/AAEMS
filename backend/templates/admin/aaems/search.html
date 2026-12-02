@@ -1,0 +1,38 @@
+{% extends "admin/base_site.html" %}
+{% comment %}
+  Results of the top-bar search (config.admin_site.AAEMSAdminSite.search): each section runs that list's own
+  search, and only for lists the signed-in user may view.
+{% endcomment %}
+
+{% block bodyclass %}{{ block.super }} aa-search-page{% endblock %}
+{% block breadcrumbs %}<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> › Search</nav>{% endblock %}
+{% block content_title %}
+<header class="aa-pagehead">
+  <h1>{% if q %}Results for “{{ q }}”{% else %}Search{% endif %}</h1>
+  {% if q %}<p class="aa-pagehead__sub">{{ total }} match{{ total|pluralize:"es" }} across {{ groups|length }} list{{ groups|length|pluralize }}</p>{% endif %}
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="aa-results">
+  {% if not q %}
+  <div class="aa-empty"><span class="aa-empty__icon">{% include "admin/aaems/icon.html" with name="search" %}</span><p>Type a name, email, title or phone number in the search box at the top. Press <kbd>/</kbd> from any page to jump to it.</p></div>
+  {% elif not groups %}
+  <div class="aa-empty"><span class="aa-empty__icon">{% include "admin/aaems/icon.html" with name="search" %}</span><p>Nothing matches “{{ q }}”. Check the spelling, or try part of a name or an email address.</p></div>
+  {% endif %}
+
+  {% for g in groups %}
+  <section class="aa-card aa-result">
+    <header class="aa-card__head">
+      <h2 class="aa-card__title aa-result__title"><span class="aa-result__icon">{% include "admin/aaems/icon.html" with name=g.icon %}</span>{{ g.name }} <span class="aa-count">{{ g.total }}</span></h2>
+      {% if g.total > g.items|length %}<a class="aa-link" href="{{ g.all_url }}">See all {{ g.total }} {% include "admin/aaems/icon.html" with name="arrow-right" %}</a>{% endif %}
+    </header>
+    <ul class="aa-result__list">
+      {% for item in g.items %}
+      <li><a href="{{ item.url }}">{{ item.label }}{% include "admin/aaems/icon.html" with name="arrow-right" class="aa-result__go" %}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

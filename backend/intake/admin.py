@@ -1,21 +1,15 @@
-import csv
-
 from django.contrib import admin
 from django.core.exceptions import PermissionDenied
-from django.http import FileResponse, Http404, HttpResponse
+from django.http import FileResponse, Http404
 from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.html import format_html
 
+from config.reports import csv_response, table, xlsx_response
+
 from .models import ContactMessage, Enquiry, JobApplication, VisitRequest
 
 EDITABLE_FIELDS = ["status", "internal_notes"]
-
-
-def _csv_safe(value):
-    """Stop spreadsheet apps treating user-supplied text as a formula."""
-    text = "" if value is None else str(value)
-    return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") else text
 
 
 class SubmissionAdmin(admin.ModelAdmin):
@@ -25,8 +19,7 @@ class SubmissionAdmin(admin.ModelAdmin):
     date_hierarchy = "created_at"
     ordering = ["-created_at"]
     list_per_page = 50
-    actions = ["export_csv", "mark_in_progress", "mark_closed"]
-    export_exclude = ["resume"]
+    actions = ["export_xlsx", "export_csv", "mark_in_progress", "mark_closed"]
 
     def has_add_permission(self, request):
         return False
@@ -38,24 +31,23 @@ class SubmissionAdmin(admin.ModelAdmin):
         names = [field.name for field in self.model._meta.fields if field.name not in ("id", *EDITABLE_FIELDS)]
         return EDITABLE_FIELDS + names
 
+    @admin.display(description="Status", ordering="status")
+    def status_pill(self, obj):
+        return format_html('<span class="aa-pill aa-pill--{}">{}</span>', obj.status, obj.get_status_display())
+
+    def _export_name(self):
+        return f"aaems-{self.model._meta.model_name}-{timezone.localtime():%Y%m%d-%H%M}"
+
+    @admin.action(description="Export selected to Excel", permissions=["view"])
+    def export_xlsx(self, request, queryset):
+        headers, rows = table(self.model, queryset.order_by("-created_at"))
+        title = self.model._meta.verbose_name_plural.capitalize()
+        return xlsx_response([(title, headers, rows, [])], self._export_name())
+
     @admin.action(description="Export selected to CSV", permissions=["view"])
     def export_csv(self, request, queryset):
-        fields = [field for field in self.model._meta.fields if field.name not in self.export_exclude]
-        response = HttpResponse(content_type="text/csv; charset=utf-8")
-        filename = f"{self.model._meta.model_name}-{timezone.localtime():%Y%m%d-%H%M}.csv"
-        response["Content-Disposition"] = f'attachment; filename="{filename}"'
-        response.write("﻿")  # so Excel reads UTF-8 correctly
-        writer = csv.writer(response)
-        writer.writerow([field.verbose_name for field in fields])
-        for obj in queryset.iterator():
-            row = []
-            for field in fields:
-                value = getattr(obj, field.name)
-                if field.name in ("created_at", "updated_at"):
-                    value = timezone.localtime(value).strftime("%Y-%m-%d %H:%M")
-                row.append(_csv_safe(value))
-            writer.writerow(row)
-        return response
+        headers, rows = table(self.model, queryset.order_by("-created_at"))
+        return csv_response(headers, rows, self._export_name())
 
     @admin.action(description="Mark selected as in progress", permissions=["change"])
     def mark_in_progress(self, request, queryset):
@@ -70,28 +62,28 @@ class SubmissionAdmin(admin.ModelAdmin):
 
 @admin.register(Enquiry)
 class EnquiryAdmin(SubmissionAdmin):
-    list_display = ["name", "email", "phone", "grade", "topic", "status", "created_at"]
+    list_display = ["name", "email", "phone", "grade", "topic", "status_pill", "created_at"]
     list_filter = ["status", "topic", "residency", "created_at"]
     search_fields = ["name", "email", "phone", "message"]
 
 
 @admin.register(VisitRequest)
 class VisitRequestAdmin(SubmissionAdmin):
-    list_display = ["name", "email", "phone", "preferred_date", "preferred_time", "status", "created_at"]
+    list_display = ["name", "email", "phone", "preferred_date", "preferred_time", "status_pill", "created_at"]
     list_filter = ["status", "preferred_time", "preferred_date", "created_at"]
     search_fields = ["name", "email", "phone", "message"]
 
 
 @admin.register(ContactMessage)
 class ContactMessageAdmin(SubmissionAdmin):
-    list_display = ["first_name", "last_name", "email", "enquiry_type", "status", "created_at"]
+    list_display = ["first_name", "last_name", "email", "enquiry_type", "status_pill", "created_at"]
     list_filter = ["status", "enquiry_type", "created_at"]
     search_fields = ["first_name", "last_name", "email", "phone", "message"]
 
 
 @admin.register(JobApplication)
 class JobApplicationAdmin(SubmissionAdmin):
-    list_display = ["name", "email", "role", "status", "created_at", "resume_link"]
+    list_display = ["name", "email", "role", "status_pill", "created_at", "resume_link"]
     list_filter = ["status", "role", "created_at"]
     search_fields = ["name", "email", "phone", "role", "cover_note"]
 
@@ -136,3 +128,6 @@ class JobApplicationAdmin(SubmissionAdmin):
         response["X-Content-Type-Options"] = "nosniff"
         response["Cache-Control"] = "private, no-store"
         return response
+
+
+from . import lead_admin  # noqa: E402,F401  (registers Leads and Follow-up history)
