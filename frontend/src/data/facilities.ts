@@ -51,7 +51,7 @@ export const facilities: Facility[] = [
       "Our smart classrooms are equipped with either a projector and whiteboard or an interactive touch panel, so that teachers and students can explore ideas together.",
     features: ["A projector and whiteboard, or an interactive touch panel", "English medium in every grade", "Co-educational in all grades"],
     pin: { x: 53, y: 27 },
-    images: [photo("classroom"), photo("values-caring"), photo("classroom-3")],
+    images: [photo("classroom-lesson"), photo("values-caring"), photo("media-unit")],
   },
   {
     slug: "library-reading-room",
@@ -93,7 +93,7 @@ export const facilities: Facility[] = [
     description: "Swimming in the school pool — part of sport at AAEMS, alongside archery, boxing and physical education on the open grounds.",
     features: ["Swimming in the school pool"],
     pin: { x: 82, y: 61, approx: true },
-    images: [photo("swimming"), photo("pool-entrance"), photo("drone-pool")],
+    images: [photo("swimming"), photo("pool-entrance")],
   },
   {
     slug: "organic-farm",

@@ -37,7 +37,7 @@ const stages: Stage[] = [
     teacher: ["Spark curiosity with stories, objects and real experiences", "Listen to children’s questions and build lessons from them"],
     skills: ["Thinking", "Communication"],
     water: "Why is water important to us?",
-    photo: "little-girl",
+    photo: "gallery-walk",
     position: "50% 30%",
   },
   {
@@ -49,7 +49,7 @@ const stages: Stage[] = [
     teacher: ["Guide the inquiry with open questions", "Offer resources: the library, the lab and the outdoors"],
     skills: ["Research", "Social", "Thinking"],
     water: "How does water reach our homes?",
-    photo: "primary-years",
+    photo: "newspapers-group",
     position: "50% 35%",
   },
   {
@@ -73,7 +73,7 @@ const stages: Stage[] = [
     teacher: ["Create chances to present and take responsibility", "Help children set their own next goals"],
     skills: ["Communication", "Self-management"],
     water: "Share the plan, and help everyone use less water.",
-    photo: "student-photo1",
+    photo: "newspaper-cutting",
     position: "50% 35%",
   },
 ];
@@ -201,7 +201,7 @@ export default function Journey() {
         <div>
           <p className="eyebrow">The Learning Journey</p>
           <h2 id="journey-title">
-            A Child&rsquo;s Journey <em>with the IB.</em>
+            A Child&rsquo;s <em>Learning Journey.</em>
           </h2>
         </div>
         <div className="jr__head-aside">
@@ -404,7 +404,7 @@ export default function Journey() {
       <div className="container jr__outcome">
         <div className="jr__outcome-head">
           <h3>What Your Child Becomes</h3>
-          <p>An IB education builds more than academic knowledge. It develops lifelong skills and values.</p>
+          <p>Learning through inquiry builds more than academic knowledge.</p>
         </div>
         <ul className="jr__qualities">
           {outcomes.map((o, i) => (

@@ -63,7 +63,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p>
-            © <span data-year>2026</span> {school.name} ({school.short}). All rights reserved.
+            © <span data-year>2026</span> {school.name} ({school.short}). All rights reserved. <a href="/privacy">Privacy</a>
           </p>
           <p className="footer-bottom__motto">{school.motto}</p>
           <p className="footer-credit">

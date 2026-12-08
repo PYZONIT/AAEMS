@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import type { CSSProperties, ReactNode } from "react";
 import { Ast, Cta, Editorial, Faq, SectionHead, delay } from "@/components/Blocks";
 import DocChecklist from "@/components/DocChecklist";
@@ -10,13 +11,7 @@ import { answers, documents, entryIntro, entryNote, entryPoints, fees, process, 
 import { contact, school } from "@/data/site";
 import { getAdmissionsStatus } from "@/lib/cms";
 
-export const metadata: Metadata = {
-  title: "Admissions — Join the AAEMS Family",
-  description:
-    "Admissions at Ali Allana English Medium School, Akkalkuwa — currently closed; process, entrance examination, documents, fees and boarding for Std 6–10.",
-  alternates: { canonical: "/admissions" },
-  openGraph: { url: "/admissions", title: "Admissions — Join the AAEMS Family" },
-};
+export const metadata: Metadata = pageMeta("/admissions", "Admissions", "Admissions at Ali Allana English Medium School, Akkalkuwa: the process, age rules, entrance assessment and documents. Admissions will reopen soon.");
 
 
 const curriculum = {
@@ -178,6 +173,45 @@ export default async function AdmissionsPage() {
         </div>
       </section>
 
+      {/* Age and the entrance examination (Launch Handbook H3): published as written */}
+      <section className="section adx-guide surface-ivory" id="age-and-assessment" aria-labelledby="guide-title">
+        <div className="container adx-guide__inner">
+          <p className="eyebrow" data-reveal>Preparing for Admission</p>
+          <h2 id="guide-title" data-split>
+            Age and the <em>Entrance Examination.</em>
+          </h2>
+          <p className="lead" data-reveal>
+            Admissions for this session are closed and will reopen soon. Admission is granted purely on merit and on the seats available in each class. The guidance below will help families prepare.
+          </p>
+          <div className="adx-guide__cols">
+            <div data-reveal>
+              <h3>Age</h3>
+              <ul>
+                <li>A child entering Grade 1 should have completed six years of age by 31 December of the year of admission, in line with Maharashtra State rules.</li>
+                <li>For Grades 2 to 10, a child is placed in the grade that follows the one completed at the previous school, as shown on the transfer certificate and report card.</li>
+                <li>Boarding is open to students from Grade 6 onwards.</li>
+              </ul>
+              <h3>Documents to bring when admissions open</h3>
+              <p>
+                Student&rsquo;s birth certificate, previous report card, transfer certificate, student&rsquo;s Aadhaar card, parents&rsquo; Aadhaar cards, address proof and four photographs.
+              </p>
+            </div>
+            <div data-reveal>
+              <h3>The entrance examination</h3>
+              <p>Every child seeking admission is assessed, so that we can be sure the school is the right place for the child.</p>
+              <ul>
+                <li><strong>Grades 1 to 5:</strong> a short, friendly assessment of reading, writing and number work at the level of the grade the child has completed. For Grade 1, this is an informal meeting with the child, not a written paper.</li>
+                <li><strong>Grades 6 to 10:</strong> a written paper in English and Mathematics at the level of the grade the child has completed. We look for a sound foundation in reading, writing and arithmetic.</li>
+                <li><strong>Marathi:</strong> Marathi is a compulsory subject in all State schools of Maharashtra. For students coming from outside Maharashtra, we also check their readiness to learn Marathi.</li>
+                <li>No coaching or special preparation is needed. The assessment follows what a child has already been taught.</li>
+                <li>We decide on a child&rsquo;s readiness to learn with us, never on a family&rsquo;s ability to pay.</li>
+                <li>Results are shared with parents within 24 hours.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Grades and entry points: two stage cards */}
       <section className="section surface-ivory" id="entry" aria-labelledby="entry-title">
         <div className="container">
@@ -195,7 +229,7 @@ export default async function AdmissionsPage() {
             {entryPoints.map((row, i) => (
               <article key={row.stage} className={`adx-stage adx-stage--${i === 0 ? "primary" : "secondary"}`} data-reveal style={delay(i * 120)}>
                 <div className="adx-stage__photo">
-                  <Photo name={i === 0 ? "little-girl" : "group-study"} alt="" sizes="(min-width: 900px) 20vw, 40vw" position="50% 35%" />
+                  <Photo name={i === 0 ? "gallery-walk" : "group-study"} alt="" sizes="(min-width: 900px) 20vw, 40vw" position="50% 35%" />
                 </div>
                 <div className="adx-stage__body">
                   <p className="adx-stage__grades">{row.grades}</p>

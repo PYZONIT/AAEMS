@@ -23,7 +23,8 @@ def notify_office(submission, fields):
         EmailMessage(
             subject=subject,
             body="\n".join(lines),
-            to=[settings.NOTIFY_EMAIL],
+            # Applications carry a CV: they go to the recruitment team (A7)
+            to=[settings.CAREERS_EMAIL if hasattr(submission, "resume_original_name") else settings.NOTIFY_EMAIL],
             reply_to=[submission.email],
         ).send()
     except Exception:

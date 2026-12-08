@@ -26,7 +26,7 @@ const stages: Stage[] = [
     ages: "Ages 6–10",
     title: "Primary Years",
     badge: <>IB PYP Candidate School{ast}</>,
-    photo: { src: "/images/opt/boy-reading-book-600.webp", alt: "A primary student reading aloud from a picture book", w: 600, h: 400, position: "62% 40%" },
+    photo: { src: "/images/opt/boy-reading-800.webp", alt: "A primary student reading in the learning space", w: 800, h: 533, position: "45% 40%" },
     text: (
       <>
         AAEMS is a Candidate School{ast} for the IB Primary Years Programme. During candidacy, our primary classrooms are working with its inquiry-based, transdisciplinary framework only on a trial basis, as a candidate school — the programme is not offered under authorized status.

@@ -414,7 +414,6 @@ export function initSite() {
   }));
 
   /* ---- In-page anchors and page-to-page transition --------------------- */
-  const loader = $('[data-loader]');
   const samePage = (url) => norm(url.pathname) === here;
 
   document.addEventListener('click', (e) => {
@@ -434,20 +433,6 @@ export function initSite() {
       window.history.replaceState(null, '', url.hash);
       return;
     }
-
-    if (!motion || !loader) return;
-    e.preventDefault();
-    $('[data-loader-count]', loader).textContent = '';
-    gsap.set(loader, { autoAlpha: 1 });
-    gsap.fromTo(loader, { yPercent: 100 }, {
-      yPercent: 0,
-      duration: 0.7,
-      ease: 'expo.inOut',
-      onComplete: () => { window.location.href = url.href; },
-    });
-  });
-  window.addEventListener('pageshow', (e) => {
-    if (e.persisted && motion && loader) gsap.set(loader, { yPercent: -100 });
   });
 
   /* ---- Footer year ----------------------------------------------------- */
@@ -726,24 +711,23 @@ export function initSite() {
 
   /* ---- Section-specific effects ----------------------------------------- */
   const sectionEffects = {
-    // Opening scene: the name hangs in cloud; scrolling parts the cloud over the wide
-    // aerial, moves in on the campus and brings the headline up.
+    // Opening scene (Launch Handbook D1): the name and the IB logo show in cloud, then the
+    // cloud clears by itself to the photograph and the headline, about 2.5 seconds in all.
+    // It never waits for scrolling, plays once per visit and can be skipped. Reduced motion
+    // never gets here: the page opens on the end state.
     cinema(scope) {
       const stage = $('.cinema__stage', scope);
       const wide = $('[data-cinema-wide]', scope);
       const fog = $('[data-cinema-fog]', scope);
       const name = $('[data-cinema-name]', scope);
       const copy = $('[data-cinema-copy]', scope);
-      const welcome = $('[data-cinema-welcome]', scope);
-      const people = $('[data-cinema-people] img', scope);
-      const hint = $('[data-cinema-scroll]', scope);
+      const skip = $('[data-cinema-skip]', scope);
+      const cloudLayer = $('.cinema__clouds', scope);
       const clouds = $$('[data-cloud]', scope);
       const lines = $$('.cinema__title span', scope);
 
-      // Behind the moving photograph sits a still copy of it (the file the browser already
-      // chose, so nothing more is downloaded). Some screens, interactive boards especially,
-      // now and then fail to paint part of a moving picture in time; where that happens the
-      // visitor sees the campus there instead of a block of background colour.
+      // A still copy of the photograph behind the moving one (the file the browser already
+      // chose): where a screen is late painting part of the moving picture, it shows the campus.
       const wideImg = wide && $('img', wide);
       if (stage && wideImg) {
         const backdrop = () => {
@@ -754,107 +738,78 @@ export function initSite() {
       }
 
       // A lighter scene where the full one is more than the device can paint in time
-      // (ultra-wide and 4K screens, interactive boards, modest graphics): fewer clouds, no
-      // cloud shadows, and the clouds grow less as they part (cinema.css ".cinema.is-lite").
-      // Otherwise the browser skips painting patches of the scene and it flickers.
-      // Screen size counts in real pixels: a 4K board scaled to 150% still paints 4K.
       const dpr = window.devicePixelRatio || 1;
       const screenPixels = window.innerWidth * window.innerHeight * dpr * dpr;
       const modestDevice = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-      let lite = screenPixels > 4.5e6 || window.innerWidth >= 1800 || Boolean(modestDevice);
+      const lite = screenPixels > 4.5e6 || window.innerWidth >= 1800 || Boolean(modestDevice);
       scope.classList.toggle('is-lite', lite);
-      if (!lite) {
-        // ...and a check while the name arrives: if frames keep coming late, go light
-        let frames = 0;
-        let late = 0;
-        let last = performance.now();
-        const sample = (now) => {
-          if (now - last > 34) late++;
-          last = now;
-          frames++;
-          if (frames < 90) requestAnimationFrame(sample);
-          else if (late > 15) {
-            lite = true;
-            scope.classList.add('is-lite');
-            ScrollTrigger.refresh();
-          }
-        };
-        requestAnimationFrame(sample);
-      }
 
-      // Clouds drift a little on their own, so the still frame is alive
-      clouds.forEach((cloud, i) => {
-        gsap.to(cloud, { xPercent: i % 2 ? 3 : -3, yPercent: i % 3 ? -2 : 2, duration: 9 + i * 1.3, ease: 'sine.inOut', repeat: -1, yoyo: true });
-      });
-
-      // Arriving: the name resolves out of the cloud
-      intro
-        .from([...name.children].filter((el) => el.tagName === 'P'), { autoAlpha: 0, y: 34, filter: 'blur(14px)', duration: 1.8, ease: 'power3.out', stagger: 0.16, clearProps: 'filter' }, 0.2)
-        .from(hint, { autoAlpha: 0, duration: 1 }, 1.4);
-
-      // ...then the IB seal: it turns in, a gold ring draws round it, the PYP ribbon
-      // unfurls from behind it and the hairlines run out to either side.
-      const ib = $('[data-ib]', name);
-      if (ib) {
-        intro
-          .from($('[data-ib-seal]', ib), { autoAlpha: 0, scale: 0.35, rotation: -140, duration: 1.3, ease: 'back.out(1.5)' }, 1.0)
-          .fromTo($('[data-ib-trace]', ib), { strokeDasharray: '0 1' }, { strokeDasharray: '1 0', duration: 1.4, ease: 'power2.inOut' }, 1.35)
-          .fromTo($('[data-ib-ribbon] img', ib), { clipPath: 'inset(0% 100% 0% 0%)', x: -24 }, { clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 1.1, ease: 'power3.out', clearProps: 'clipPath' }, 1.7)
-          .from($$('[data-ib-line]', ib), { scaleX: 0, duration: 1.2, ease: 'power3.out' }, 1.9)
-          .from($('[data-ib-note]', ib), { autoAlpha: 0, y: 12, letterSpacing: '0.5em', duration: 1.2, ease: 'power3.out' }, 2.05);
-      }
-
-      const syncHeader = (self) => {
-        // Once the visitor starts scrolling, the "Scroll" cue goes, even if its fade-in is still running
-        scope.classList.toggle('is-moved', self.progress > 0.01);
+      // The header is see-through, with light type, while it sits over the photograph
+      const syncHeader = () => {
         if (!header) return;
-        // See-through only over the clouds and the aerial view, not over the light welcome page
-        const inHero = self.scroll() < self.end - 1 && self.progress < 0.58;
-        header.classList.toggle('is-cinema', inHero);
-        header.classList.toggle('is-cloud', inHero && self.progress < 0.2);
+        header.classList.toggle('is-cinema', scope.getBoundingClientRect().bottom > header.offsetHeight);
       };
-      // Before the trigger is measured: see-through only if the page opens at the top
-      if (header && window.scrollY < 10) header.classList.add('is-cinema', 'is-cloud');
+      syncHeader();
+      window.addEventListener('scroll', syncHeader, { passive: true });
+      window.addEventListener('resize', syncHeader);
 
-      gsap.set(copy, { autoAlpha: 0 });
-      gsap.set(welcome, { clipPath: 'inset(100% 0% 0% 0%)' });
-      gsap.set(lines, { yPercent: 70, autoAlpha: 0 });
-      const tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: scope,
-          start: 'top top',
-          end: () => `+=${window.innerHeight * (window.innerWidth < 700 ? 2 : 2.8)}`,
-          pin: stage,
-          scrub: 0.8,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          // The see-through header belongs to the hero only. Read the real scroll position each
-          // time, so a reload mid-page or a #section link never leaves it switched on below.
-          onUpdate: syncHeader,
-          onToggle: syncHeader,
-          onRefresh: syncHeader,
-        },
+      const drift = [];
+      const clear = () => {
+        drift.forEach((t) => t.kill());
+        gsap.set([fog, name, cloudLayer], { display: 'none' });
+        if (header) header.classList.remove('is-cloud');
+        if (skip) skip.hidden = true;
+        ScrollTrigger.refresh();
+      };
+
+      let seen = false;
+      try {
+        seen = window.sessionStorage.getItem('aaems-opening') === '1';
+        window.sessionStorage.setItem('aaems-opening', '1');
+      } catch { /* storage unavailable: play it */ }
+      if (seen) {
+        gsap.set(copy, { autoAlpha: 1 });
+        clear();
+        return;
+      }
+
+      if (header) header.classList.add('is-cloud');
+      clouds.forEach((cloud, i) => {
+        drift.push(gsap.to(cloud, { xPercent: i % 2 ? 3 : -3, yPercent: i % 3 ? -2 : 2, duration: 9 + i * 1.3, ease: 'sine.inOut', repeat: -1, yoyo: true }));
       });
-      tl.fromTo(wide, { scale: 1.32 }, { scale: 1.06, duration: 0.5, ease: 'power1.out' }, 0)
-        .to(fog, { opacity: 0, duration: 0.3, ease: 'power1.in' }, 0.02)
-        .to(name, { autoAlpha: 0, scale: 1.22, yPercent: -6, duration: 0.22, ease: 'power1.in' }, 0)
-        .to(hint, { autoAlpha: 0, duration: 0.06 }, 0);
+
+      const PART = 1.1; // when the cloud starts to clear: the headline is in by about 2 seconds
+      const tl = gsap.timeline({ defaults: { ease: 'none' }, onComplete: () => { clear(); finish(); } });
+      tl.from([...name.children].filter((el) => el.tagName === 'P'), { autoAlpha: 0, y: 26, duration: 0.6, ease: 'power3.out', stagger: 0.08 }, 0)
+        .from($('[data-ib]', name), { autoAlpha: 0, y: 14, duration: 0.5, ease: 'power3.out' }, 0.25)
+        .to(name, { autoAlpha: 0, scale: 1.12, duration: 0.45, ease: 'power1.in' }, PART)
+        .to(fog, { opacity: 0, duration: 0.6, ease: 'power1.in' }, PART)
+        .call(() => { if (header) header.classList.remove('is-cloud'); }, [], PART + 0.3)
+        .fromTo(wide, { scale: 1.1 }, { scale: 1, duration: 1.3, ease: 'power2.out' }, PART);
       clouds.forEach((cloud, i) => {
         const [dx, dy] = cloud.dataset.cloud.split(',').map(Number);
-        tl.to(cloud, { x: () => dx * window.innerWidth * 0.75, y: () => dy * window.innerHeight * 0.7, scale: () => (lite ? 1.15 : 1.5), duration: 0.42, ease: 'power1.in' }, 0.02 + i * 0.012)
-          .to(cloud, { opacity: 0, duration: 0.2 }, 0.26 + i * 0.012);
+        tl.to(cloud, { x: () => dx * window.innerWidth * 0.75, y: () => dy * window.innerHeight * 0.7, scale: lite ? 1.15 : 1.4, duration: 0.7, ease: 'power1.in' }, PART + i * 0.02)
+          .to(cloud, { opacity: 0, duration: 0.3 }, PART + 0.35 + i * 0.02);
       });
-      // One photograph throughout: once the clouds have gone the view keeps flying in on
-      // the campus (no second photo cross-fading over it, which read as a double exposure)
-      tl.to(wide, { scale: 1.2, duration: 0.2, ease: 'power1.inOut' }, 0.5)
-        // ...then the light welcome page wipes up over it, its photo settling as it comes
-        .to(welcome, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.16, ease: 'power3.inOut' }, 0.54)
-        .fromTo(people, { scale: 1.18 }, { scale: 1, duration: 0.3, ease: 'power2.out' }, 0.54)
-        .to(copy, { autoAlpha: 1, duration: 0.05 }, 0.64)
-        .to(lines, { yPercent: 0, autoAlpha: 1, duration: 0.16, ease: 'power3.out', stagger: 0.04 }, 0.64)
-        .from($$('.eyebrow, .cinema__lead, .cinema__status, .cinema__actions', copy), { autoAlpha: 0, y: 24, duration: 0.12, ease: 'power2.out', stagger: 0.03 }, 0.72)
-        .to({}, { duration: 0.12 });
+      tl.set(copy, { autoAlpha: 1 }, PART + 0.45)
+        .from(lines, { yPercent: 40, autoAlpha: 0, duration: 0.4, ease: 'power3.out', stagger: 0.05 }, PART + 0.45)
+        .from($$('.eyebrow, .cinema__tagline, .cinema__actions, .cinema__status', copy), { autoAlpha: 0, y: 14, duration: 0.3, ease: 'power2.out', stagger: 0.04 }, PART + 0.5);
+
+      // Skip: the button, Escape, or the visitor starting to scroll
+      const finish = () => {
+        if (tl.progress() < 1) tl.progress(1);
+        window.removeEventListener('wheel', finish);
+        window.removeEventListener('touchmove', finish);
+        window.removeEventListener('keydown', onKey);
+      };
+      const onKey = (e) => { if (['Escape', 'ArrowDown', 'PageDown', ' ', 'End'].includes(e.key)) finish(); };
+      if (skip) {
+        skip.hidden = false;
+        skip.addEventListener('click', finish);
+      }
+      window.addEventListener('wheel', finish, { passive: true });
+      window.addEventListener('touchmove', finish, { passive: true });
+      window.addEventListener('keydown', onKey);
     },
 
     // Full-screen chapters: each photograph wipes up over the last
@@ -1105,7 +1060,9 @@ export function initSite() {
     applyEffects(scope);
   });
 
-  /* ---- Loader, then the intro ------------------------------------------- */
+  /* ---- The intro -------------------------------------------------------- */
+  // No loading screen or counter: headline, text and buttons show as soon as the page does
+  // (Launch Handbook D6, E17). Layout is measured again once every image has arrived.
   const reveal = () => {
     root.classList.add('is-loaded');
     intro.play();
@@ -1122,45 +1079,8 @@ export function initSite() {
     }
   };
 
-  // The counted intro plays on the first page of a visit; afterwards a quick curtain
-  let visited = false;
-  try {
-    visited = window.sessionStorage.getItem('aaems-visited') === '1';
-    window.sessionStorage.setItem('aaems-visited', '1');
-  } catch { /* storage unavailable: play the full intro */ }
-
-  if (loader && visited) {
-    $('[data-loader-count]', loader).textContent = '';
-    whenLoaded.then(() => {
-      gsap.timeline()
-        .to(loader, { yPercent: -100, duration: 0.8, ease: 'expo.inOut' }, 0.05)
-        .add(reveal, 0.25);
-    });
-  } else if (loader) {
-    const countEl = $('[data-loader-count]', loader);
-    const state = { v: 0 };
-    const counted = new Promise((resolve) => {
-      gsap.to(state, {
-        v: 100,
-        duration: 1.5,
-        ease: 'power2.inOut',
-        onUpdate: () => {
-          countEl.textContent = `${Math.round(state.v)}%`;
-          loader.style.setProperty('--load', (state.v / 100).toFixed(3));
-        },
-        onComplete: resolve,
-      });
-    });
-    Promise.all([counted, whenLoaded]).then(() => {
-      gsap.timeline()
-        .to(loader.children, { autoAlpha: 0, y: -30, duration: 0.45, stagger: 0.05, ease: 'power2.in' })
-        .to(loader, { yPercent: -100, duration: 1, ease: 'expo.inOut' }, 0.3)
-        .add(reveal, 0.55)
-        .set(loader.children, { autoAlpha: 1, y: 0 });
-    });
-  } else {
-    whenLoaded.then(reveal);
-  }
+  reveal();
+  whenLoaded.then(() => ScrollTrigger.refresh());
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 

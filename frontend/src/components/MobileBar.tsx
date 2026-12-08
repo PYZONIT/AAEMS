@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { contact } from "@/data/site";
 
 /**
- * Phones only: a bar at the foot of the screen with the three things parents most want —
- * call the office, book a visit, send an enquiry. It appears once the visitor has scrolled
+ * Phones only: a bar at the foot of the screen with what parents most want: call the office,
+ * book a visit, WhatsApp the office (Launch Handbook D14), send an email. It appears once the visitor has scrolled
  * past the first screen, and steps aside over forms and the footer, where it would only cover things.
  */
 export default function MobileBar() {
@@ -41,6 +41,10 @@ export default function MobileBar() {
       <a href="/book-a-visit" className="mbar__item mbar__item--main">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /><path d="m9 15 2 2 4-4" /></svg>
         Book a Visit
+      </a>
+      <a href={contact.whatsapp.href} className="mbar__item" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" /></svg>
+        WhatsApp
       </a>
       <a href={`mailto:${contact.email}`} className="mbar__item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></svg>

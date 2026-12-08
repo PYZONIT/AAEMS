@@ -21,7 +21,12 @@ export const contact = {
     { label: "96739 67712", href: "tel:+919673967712" },
     { label: "91256 72991", href: "tel:+919125672991" },
   ],
+  /** Click-to-chat with the school office number (Launch Handbook D14) */
+  whatsapp: { label: "WhatsApp", href: "https://wa.me/919673967712" },
+  officeHours: "Office hours: weekdays 10:00 am to 5:00 pm; Fridays 9:00 am to 12:30 pm.",
   email: "info@aaems.in",
+  /** Job applications and every email link on Careers (Launch Handbook A7) */
+  careersEmail: "careers@aaems.in",
   addressLines: ["Akkalkuwa, Dist. Nandurbar", "Maharashtra — 425415, India"],
   addressShort: "Akkalkuwa, Dist. Nandurbar, Maharashtra — 425415",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ali+Allana+English+Medium+School+Akkalkuwa",

@@ -324,7 +324,7 @@
   border: 2px solid var(--gold-500);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.92);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -333,7 +333,7 @@
 }
 .adx-pass.is-open .adx-pass__stamp { border-color: #2f7a59; color: #2f7a59; }
 .adx-pass__body { display: grid; gap: 0.8rem; padding: 1.4rem 1.5rem 1.2rem; }
-.adx-pass__label { display: flex; align-items: center; gap: 0.55rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-700); }
+.adx-pass__label { display: flex; align-items: center; gap: 0.55rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-700); }
 .adx-pass__dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--gold-500); box-shadow: 0 0 0 4px rgba(214, 188, 133, 0.3); }
 .adx-pass.is-open .adx-pass__dot { background: #2f7a59; box-shadow: 0 0 0 4px rgba(47, 122, 89, 0.2); animation: adm-pulse 1.8s ease-in-out infinite; }
 .adx-pass__text { font-size: 0.92rem; line-height: 1.6; color: var(--ink-2); }
@@ -421,7 +421,7 @@
   box-shadow: 0 0 0 6px var(--forest-900);
 }
 .adx-road__icon svg { width: 1.5rem; height: 1.5rem; }
-.adx-road__count { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-300); }
+.adx-road__count { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-300); }
 .adx-road__count span { opacity: 0.6; }
 .adx-road__step h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--on-dark); }
 .adx-road__step p:not(.adx-road__count) { font-size: 0.9rem; line-height: 1.55; color: var(--on-dark-muted); }
@@ -458,7 +458,7 @@
   border-left: 5px solid var(--accent);
   box-shadow: 0 24px 50px -40px rgba(6, 34, 24, 0.5);
 }
-.adx-stage--secondary { --accent: var(--gold-500); }
+.adx-stage--secondary { --accent: var(--gold-700); }
 .adx-stage__photo { min-height: 13rem; }
 .adx-stage__photo img { width: 100%; height: 100%; object-fit: cover; }
 .adx-stage__body { display: grid; align-content: center; gap: 0.5rem; padding: clamp(1.25rem, 2.4vw, 2rem); }
@@ -499,7 +499,7 @@
 .adx-check__box { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 8px; border: 2px solid var(--line-strong); color: transparent; transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .adx-check__box svg { width: 1rem; height: 1rem; }
 .adx-check__text { font-size: 0.95rem; color: var(--ink); transition: color 0.3s; }
-.adx-check__num { font-size: 0.72rem; font-weight: 700; color: var(--gold-700); }
+.adx-check__num { font-size: 0.75rem; font-weight: 700; color: var(--gold-700); }
 @media (hover: hover) { .adx-check__list label:hover { background: var(--sage-50); } }
 .adx-check__list label.is-done { background: var(--sage-50); border-color: var(--sage-200); }
 .adx-check__list label.is-done .adx-check__box { background: var(--forest-700); border-color: var(--forest-700); color: #fff; transform: scale(1.08); }
@@ -585,3 +585,14 @@
   .adx-pass__rows > div { grid-template-columns: 1fr auto; }
   .adx-pass__rows dd.pill { grid-column: 1 / -1; justify-self: start; }
 }
+
+/* ---- Age and the entrance examination (Launch Handbook H3) ------------------- */
+.adx-guide__inner > h2 { margin-block: 0.6rem 1.1rem; }
+.adx-guide__inner > .lead { max-width: 48rem; }
+.adx-guide__cols { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(1.75rem, 4vw, 2.75rem); }
+.adx-guide__cols h3 { margin-bottom: 0.6rem; font-size: var(--fs-h4); color: var(--forest-800); }
+.adx-guide__cols h3:not(:first-child) { margin-top: 1.75rem; }
+.adx-guide__cols p, .adx-guide__cols li { font-size: 1rem; line-height: 1.6; color: var(--ink-2); }
+.adx-guide__cols ul { display: grid; gap: 0.55rem; padding-left: 1.1rem; list-style: disc; }
+.adx-guide__cols ul + p, .adx-guide__cols p + ul { margin-top: 0.6rem; }
+@media (min-width: 900px) { .adx-guide__cols { grid-template-columns: 1fr 1fr; } }

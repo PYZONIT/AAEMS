@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import type { ReactNode } from "react";
 import { Ast, Editorial, Faq, SectionHead, delay } from "@/components/Blocks";
 import ChapterNav from "@/components/ChapterNav";
@@ -7,20 +8,23 @@ import Icon, { GrowthMark } from "@/components/Icon";
 import Photo from "@/components/Photo";
 import SiteScripts from "@/components/SiteScripts";
 
-export const metadata: Metadata = {
-  title: "Why the IB?",
-  description:
-    "Why Ali Allana English Medium School, a State Board school in the tribal belt of Nandurbar, chose the IB Primary Years Programme — and what it means for your child.",
-  alternates: { canonical: "/why-ib" },
-  openGraph: { url: "/why-ib", title: "Why the IB? — Ali Allana English Medium School" },
-};
+export const metadata: Metadata = pageMeta("/why-ib", "Why the IB?", "Why Ali Allana English Medium School in Akkalkuwa chose to become a Candidate School for the IB Primary Years Programme, and what it means for your child.");
 
-/** The four IB figures. `count` is set only where the value is a plain integer. */
-const figures: { value: string; count?: number; label: string }[] = [
-  { value: "1968", count: 1968, label: "founded, Geneva" },
-  { value: "6,200+", label: "schools in over 160 countries" },
-  { value: "273", count: 273, label: "IB schools in India; 181 offer the PYP" },
-  { value: "1983", count: 1983, label: "Association of Indian Universities first recognised the IB Diploma" },
+/**
+ * The four IB figures (Launch Handbook A8). Each links to the IB page it is copied from: India
+ * figures from ibo.org/country/IN, worldwide figures from the IB's facts and figures. When the
+ * numbers are copied again, update them here, in the FAQ below and in IB_FIGURES_CHECKED.
+ * `count` is set only where the value is a plain integer.
+ */
+const IB_FACTS = "https://www.ibo.org/about-the-ib/facts-and-figures/";
+const IB_INDIA = "https://www.ibo.org/country/IN/";
+const IB_FIGURES_CHECKED = "May 2026";
+const IB_SCHOOLS_IN_INDIA = 273;
+const figures: { value: string; count?: number; label: string; href: string }[] = [
+  { value: "1968", count: 1968, label: "founded, Geneva", href: IB_FACTS },
+  { value: "6,200+", label: "schools in over 160 countries", href: IB_FACTS },
+  { value: String(IB_SCHOOLS_IN_INDIA), count: IB_SCHOOLS_IN_INDIA, label: "IB World Schools in India; 181 offer the PYP", href: IB_INDIA },
+  { value: "1983", count: 1983, label: "Association of Indian Universities first recognised the IB Diploma", href: IB_INDIA },
 ];
 
 const pairings: { title: string; ib: string; quote: string; source: string; icon: ReactNode }[] = [
@@ -68,7 +72,7 @@ const questions: { question: string; answer: ReactNode }[] = [
   {
     question: "Is the IB a foreign curriculum?",
     answer:
-      "The framework was designed in Geneva and is used in over 160 countries, including 273 schools in India since 1976. But the PYP has no fixed content of its own: what children inquire into is decided by the school, in its own context. Our units of inquiry are about Akkalkuwa, Maharashtra and India before they are about anywhere else. The IB supplies the way of learning; the world the children learn about is their own.",
+      `The framework was designed in Geneva and is used in over 160 countries, including ${IB_SCHOOLS_IN_INDIA} IB World Schools in India, where the first opened in 1976. But the PYP has no fixed content of its own: what children inquire into is decided by the school, in its own context. Our units of inquiry are about Akkalkuwa, Maharashtra and India before they are about anywhere else. The IB supplies the way of learning; the world the children learn about is their own.`,
   },
   {
     question: "Is it compatible with a faith-based school?",
@@ -78,7 +82,7 @@ const questions: { question: string; answer: ReactNode }[] = [
   {
     question: "Will my child be ready for the Grade 10 board examination?",
     answer:
-      "Grades 6–10 follow the Maharashtra State Board, and children sit the board examination as before. The PYP years are designed to make them stronger for it: children who have learned to read closely, reason, write clearly and manage their own learning do better in examinations, not worse. The IB’s research on PYP schools in Australia and New Zealand found higher reading and numeracy results than comparable schools.",
+      "Grades 6–10 follow the Maharashtra State Board, and children sit the board examination as before. The PYP years are designed to make them stronger for it: children who have learned to read closely, reason, write clearly and manage their own learning do better in examinations, not worse.",
   },
   {
     question: "Why not simply move to CBSE?",
@@ -140,8 +144,8 @@ export default function WhyIbPage() {
           </>
         }
         lead="Why a school in the tribal belt of Nandurbar chose the Primary Years Programme — and what it means for your child."
-        image="group-study"
-        imagePosition="50% 40%"
+        image="worksheets-group"
+        imagePosition="50% 35%"
         caption="Students learning together"
         actions={[
           { label: "The Questions Parents Ask", href: "#questions" },
@@ -230,12 +234,12 @@ export default function WhyIbPage() {
             {figures.map((f) => (
               <li key={f.value}>
                 <strong data-count={f.count}>{f.value}</strong>
-                <span>{f.label}</span>
+                <span><a href={f.href} target="_blank" rel="noopener">{f.label}</a></span>
               </li>
             ))}
           </ul>
           <p className="ib-stats__note" data-reveal>
-            Figures from the IB (May 2026). The university recognition applies to the IB Diploma Programme, which AAEMS does not offer; it is noted here only to show the standing of the organisation whose primary programme we have adopted.
+            Source: <a href={IB_FACTS} target="_blank" rel="noopener">ibo.org</a>, checked {IB_FIGURES_CHECKED}. The university recognition applies to the IB Diploma Programme, which AAEMS does not offer; it is noted here only to show the standing of the organisation whose primary programme we have adopted.
           </p>
         </div>
       </section>
@@ -298,10 +302,10 @@ export default function WhyIbPage() {
           <div className="ib-access__grid">
             <div className="ib-access__media">
               <div className="ib-access__frame frame" data-reveal="wipe">
-                <Photo name="student-photo1" sizes="(min-width: 900px) 34vw, 92vw" parallax />
+                <Photo name="newspaper-cutting" sizes="(min-width: 900px) 34vw, 92vw" parallax />
               </div>
               <div className="ib-access__inset frame" data-reveal="wipe" style={delay(250)}>
-                <Photo name="little-girl" sizes="(min-width: 900px) 16vw, 40vw" />
+                <Photo name="newspapers-group" sizes="(min-width: 900px) 16vw, 40vw" />
               </div>
             </div>
             <div className="ib-access__text">
@@ -312,7 +316,7 @@ export default function WhyIbPage() {
                 Our commitment is simple: an IB education at a fee a family in Akkalkuwa can afford. We do not get there by cutting what matters — teacher training and teacher pay are protected. We get there the way Jamia Islamia Ishaatul Uloom has always worked: through the support of the Trust and of those who share its purpose, so that what a family pays is not what the education costs.
               </p>
               <p data-reveal>
-                The IB’s own research gives us confidence that this is not a gamble. Studies of PYP schools in Australia and New Zealand — ordinary government schools, not elite ones — found that their students performed at higher levels in reading and numeracy than similar schools, and that the programme supported children’s well-being beyond what other school activities achieved. The PYP works in ordinary places. Akkalkuwa is an ordinary place.
+                The PYP works in ordinary places. Akkalkuwa is an ordinary place.
               </p>
               <p className="ib-access__last" data-reveal>
                 And it gives us something harder to measure: a child from Akkalkuwa who has spent five years as an inquirer, a thinker and a communicator walks into Grade 6 — and into the rest of life — believing that where you are born does not decide what you can become.

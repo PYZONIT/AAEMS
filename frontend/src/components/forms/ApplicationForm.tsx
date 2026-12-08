@@ -106,7 +106,7 @@ export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] })
     }
 
     const emailLink = mailto(
-      contact.email,
+      contact.careersEmail,
       `Application — ${value("role")}`,
       [
         ["Name", value("name")],
@@ -178,7 +178,7 @@ export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] })
         <p className="enquiry__intro">
           {hasApi
             ? "Your application goes straight to the school office, with your CV attached. Fields marked * are required."
-            : `Pressing the button opens your own email app with your application ready to send to ${contact.email}. A file cannot be added from this page, so you will attach your CV to that email yourself. Fields marked * are required.`}
+            : `Pressing the button opens your own email app with your application ready to send to ${contact.careersEmail}. A file cannot be added from this page, so you will attach your CV to that email yourself. Fields marked * are required.`}
         </p>
 
         <div className="enquiry__grid">
@@ -278,6 +278,9 @@ export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] })
           <span>{status === "sending" ? "Sending…" : hasApi ? "Send application" : "Write the email"}</span>
           <Icon name="arrow" />
         </button>
+        <p className="enquiry__privacy">
+          How we use your details: <a href="/privacy">Privacy</a>.
+        </p>
         <p className="enquiry__note">Applications without the note and the lesson or portfolio link will not be considered.</p>
       </div>
 
@@ -302,8 +305,8 @@ export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] })
             </p>
             <p>
               If nothing opened, write to{" "}
-              <a className="text-link" href={`mailto:${contact.email}?subject=Application`}>
-                {contact.email}
+              <a className="text-link" href={`mailto:${contact.careersEmail}?subject=Application`}>
+                {contact.careersEmail}
               </a>{" "}
               with the role in the subject line, and attach your CV, your note and your lesson or portfolio link.
             </p>

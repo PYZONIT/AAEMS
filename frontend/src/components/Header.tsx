@@ -11,10 +11,10 @@ export default function Header() {
     <header className="site-header" data-header>
       <div className="site-header__inner">
         <a className="brand" href="/" aria-label={`${school.name} — home`}>
-          <img className="brand__emblem brand__on-light" src="/images/logo-emblem.svg" alt="" width="47" height="48" />
-          <img className="brand__wordmark brand__on-light" src="/images/logo-wordmark-dark.svg" alt={school.name} width="154" height="30" />
-          <img className="brand__emblem brand__on-dark" src="/images/logo-emblem-light.svg" alt="" width="47" height="48" />
-          <img className="brand__wordmark brand__on-dark" src="/images/logo-wordmark-light.svg" alt="" width="154" height="30" />
+          <img className="brand__emblem brand__on-light" src="/images/logo-emblem.svg" alt="" width="47" height="48" loading="lazy" />
+          <img className="brand__wordmark brand__on-light" src="/images/logo-wordmark-dark.svg" alt={school.name} width="154" height="30" loading="lazy" />
+          <img className="brand__emblem brand__on-dark" src="/images/logo-emblem-light.svg" alt="" width="47" height="48" loading="lazy" />
+          <img className="brand__wordmark brand__on-dark" src="/images/logo-wordmark-light.svg" alt="" width="154" height="30" loading="lazy" />
         </a>
 
         <nav className="primary-nav" id="primary-nav" aria-label="Primary">

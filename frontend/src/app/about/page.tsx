@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import type { CSSProperties, ReactNode } from "react";
 import { Ast, Cta, FactsBand, SectionHead, delay } from "@/components/Blocks";
 import Icon from "@/components/Icon";
@@ -8,13 +9,7 @@ import WelcomeHero from "@/components/WelcomeHero";
 import Philosophy from "@/sections/home/Philosophy";
 import VisionMission from "@/sections/home/VisionMission";
 
-export const metadata: Metadata = {
-  title: "About AAEMS — Our Story & Purpose",
-  description:
-    "Ali Allana English Medium School is part of Jamia Islamia Ishaatul Uloom, Akkalkuwa — an English-medium, co-educational school for Grades 1 to 10, built on faith and a vision of excellence.",
-  alternates: { canonical: "/about" },
-  openGraph: { url: "/about", title: "About AAEMS — Our Story & Purpose" },
-};
+export const metadata: Metadata = pageMeta("/about", "About Us", "About Ali Allana English Medium School, Akkalkuwa: a school of Jamia Islamia Ishaatul Uloom for Grades 1 to 10, rooted in faith and built on character.");
 
 /* Line drawings (24×24) for the cards */
 const icon = {
@@ -98,8 +93,8 @@ export default function AboutPage() {
           </>
         }
         lead="A school built on faith, driven by a vision of excellence — and committed to raising the next generation of principled, globally aware leaders."
-        image="aerial-signboard"
-        imagePosition="50% 45%"
+        image="main-building"
+        imagePosition="45% 50%"
         caption="The main building, Akkalkuwa"
         actions={[
           { label: "Vision & Mission", href: "#vision" },
@@ -137,6 +132,10 @@ export default function AboutPage() {
             <p data-reveal style={delay(160)}>
               The school is part of Jamia Islamia Ishaatul Uloom, Akkalkuwa, a trust that has served education for close to half a century and is now extending that service to quality school education.
             </p>
+            <figure className="story__quote" data-reveal style={delay(180)}>
+              <blockquote>&ldquo;My Lord, increase me in knowledge.&rdquo;</blockquote>
+              <figcaption>The Qur&rsquo;an, 20:114</figcaption>
+            </figure>
             <p data-reveal style={delay(200)}>
               AAEMS is an English-medium, co-educational school for Grades 1 to 10 in Akkalkuwa, Nandurbar district. Our primary grades (1–5) are in candidacy for the IB Primary Years Programme — AAEMS is a Candidate School
               <Ast /> for the Primary Years Programme — and Grades 6–10 follow the Maharashtra State Board.
@@ -158,6 +157,40 @@ export default function AboutPage() {
       </section>
 
       <VisionMission id="vision" link={false} />
+
+      {/* Message from the Director (Launch Handbook H4): published without a photograph for now */}
+      <section className="section director surface-ivory" id="director" aria-labelledby="director-title">
+        <div className="container director__inner">
+          <p className="eyebrow" data-reveal>From the Director</p>
+          <h2 id="director-title" data-split>
+            A message from <em>the Director</em>
+          </h2>
+          <div className="director__text" data-reveal>
+            <p className="lead">Assalamu alaikum (peace be with you), and welcome to Ali Allana English Medium School.</p>
+            <p>
+              For close to half a century, Jamia Islamia Ishaatul Uloom has served the people of Akkalkuwa through education. This school carries that service into the school years, when a child&rsquo;s habits of mind and character are formed.
+            </p>
+            <p>
+              We hold a simple conviction: a child in a small town deserves the same quality of schooling as a child anywhere in the world. Our students learn by asking questions, thinking for themselves and putting what they learn to use. In the primary grades we are working with the inquiry-based framework of the IB Primary Years Programme, as a Candidate School
+              <Ast />. In the senior grades we prepare students thoroughly for the Maharashtra State Board examinations.
+            </p>
+            <p>
+              Knowledge alone is not our aim. Our school is rooted in faith, and we want every student to leave us truthful, responsible and ready to serve: not only capable, but principled.
+            </p>
+            <p>
+              We also believe that quality should not depend on what a family can pay. With the support of the Trust and those who share its purpose, what a family pays here is not what the education costs.
+            </p>
+            <p>
+              A strong nation is built one community at a time, and a community is built in its schools. We are grateful to the parents and teachers who are building this one with us. Come and see the school for yourself. You will be welcome.
+            </p>
+            <p className="director__sign">
+              <strong>Javed Khan</strong>
+              <span>Director, International Schools Division, Jamia Islamia Ishaatul Uloom</span>
+              <span>Head of School, Ali Allana English Medium School</span>
+            </p>
+          </div>
+        </div>
+      </section>
 
       <Philosophy />
 

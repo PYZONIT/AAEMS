@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ChromeBottom, ChromeTop } from "@/components/SiteChrome";
 import { SITE_URL, contact, school } from "@/data/site";
+import { ogImage } from "@/lib/meta";
 
 // Headings: Plus Jakarta Sans. Text: Inter. Both are variable fonts, so every weight is available.
 const display = Plus_Jakarta_Sans({
@@ -20,27 +21,16 @@ const sans = Inter({
   display: "swap",
 });
 
-const description =
-  "Ali Allana English Medium School (AAEMS), Akkalkuwa — an English-medium, co-educational school for Grades 1–10, rooted in faith and character. Candidate School for the IB Primary Years Programme.";
+// Home (Launch Handbook E7–E9). Inner pages set their own through lib/meta.ts.
+const title = "Ali Allana English Medium School, Akkalkuwa";
+const description = "Ali Allana English Medium School, Akkalkuwa: English-medium, co-educational, Grades 1 to 10. A Candidate School for the IB Primary Years Programme.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Ali Allana English Medium School, Akkalkuwa — Where Knowledge Meets Character",
-    template: "%s — Ali Allana English Medium School, Akkalkuwa",
-  },
+  title: { default: title, template: "%s — AAEMS, Akkalkuwa" },
   description,
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    siteName: school.name,
-    title: "Ali Allana English Medium School, Akkalkuwa",
-    description:
-      "An English-medium, co-educational school for Grades 1–10, rooted in faith and character. Candidate School for the IB Primary Years Programme.",
-    url: "/",
-    locale: "en_IN",
-    images: [{ url: "/images/og-image.jpg", alt: "The AAEMS campus, Akkalkuwa" }],
-  },
+  openGraph: { type: "website", siteName: school.name, title, description, url: "/", locale: "en_IN", images: [ogImage] },
   icons: {
     icon: [
       { url: "/images/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -76,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
-        {/* Marks the document as scripted before first paint, so the intro curtain is in place. */}
+        {/* Marks the document as scripted before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>

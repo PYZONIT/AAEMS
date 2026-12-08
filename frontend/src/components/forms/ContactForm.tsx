@@ -184,6 +184,9 @@ export default function ContactForm() {
           <span>{status === "sending" ? "Sending…" : hasApi ? "Send Message" : "Write the Email"}</span>
           <Icon name="arrow" />
         </button>
+        <p className="enquiry__privacy">
+          How we use your details: <a href="/privacy">Privacy</a>.
+        </p>
         <p className="enquiry__note">
           {hasApi ? "Your message goes straight to the school office." : "Your message is sent from your own email account, directly to the school office."}
         </p>
