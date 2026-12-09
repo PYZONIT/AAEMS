@@ -207,8 +207,9 @@ export default function ContactPage() {
           { label: "Admissions", href: "/admissions" },
           { label: "Learn About AAEMS", href: "/about" },
         ]}
-        image="facade-wide"
-        imagePosition="50% 45%"
+        image="entrance-closer"
+        imagePosition="50% 40%"
+        wideArch
       />
       <SiteScripts />
     </>

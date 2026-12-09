@@ -325,6 +325,9 @@
 .cta__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .cta__arch { aspect-ratio: 4 / 5; border-radius: 50vw 50vw 0 0; }
 .cta__arch img { height: 118%; }
+/* A squarer arch for landscape photographs, so more of their width shows */
+.cta__arch--wide { aspect-ratio: 1 / 1; }
+.cta__arch--wide img { height: 110%; }
 .cta__ornament {
   position: absolute;
   right: -8rem; bottom: -10rem;

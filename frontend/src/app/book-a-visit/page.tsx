@@ -151,7 +151,7 @@ export default function BookAVisitPage() {
       <section className="section bv-find surface-ivory-2" aria-labelledby="find-title">
         <div className="container bv-find__grid">
           <figure className="bv-map" data-reveal="wipe">
-            <Photo name="golden-hour" sizes="(min-width: 900px) 55vw, 92vw" position="45% 45%" />
+            <Photo name="entrance-front" sizes="(min-width: 900px) 55vw, 92vw" position="50% 40%" />
             <figcaption>
               <span className="bv-map__pin" aria-hidden="true" />
               <span>

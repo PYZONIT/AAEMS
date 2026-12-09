@@ -431,8 +431,9 @@ export default async function AdmissionsPage() {
           { label: "Get in Touch", href: "/contact" },
           { label: "Explore the Campus", href: "/campus" },
         ]}
-        image="hero-3"
-        imagePosition="70% 50%"
+        image="students-path"
+        imagePosition="35% 50%"
+        wideArch
       />
       <SiteScripts />
     </>

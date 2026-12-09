@@ -16,7 +16,7 @@ const places: { slug: string; label: string; image: ImageKey; position?: string 
   { slug: "smart-classrooms", label: "Classrooms", image: "classroom-lesson" },
   { slug: "library-reading-room", label: "Library", image: "library-reading-room", position: "50% 40%" },
   { slug: "robotics-lab", label: "Robotics Lab", image: "activity-robotics" },
-  { slug: "sports-grounds", label: "Grounds", image: "drone-grounds" },
+  { slug: "sports-grounds", label: "Grounds", image: "sports-field" },
   { slug: "swimming-pool", label: "Pool", image: "pool-entrance" },
   { slug: "organic-farm", label: "Farm", image: "farming" },
 ];
@@ -189,8 +189,9 @@ export default async function CampusPage() {
           { label: "Book a Campus Tour", href: "/book-a-visit" },
           { label: "Admissions", href: "/admissions" },
         ]}
-        image="golden-hour"
-        imagePosition="40% 50%"
+        image="tree-lined-path"
+        imagePosition="58% 50%"
+        wideArch
       />
       <SiteScripts />
     </>

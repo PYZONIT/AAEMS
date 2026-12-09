@@ -83,7 +83,7 @@ export const facilities: Facility[] = [
       "We believe that sport teaches lessons no textbook can — about perseverance, teamwork, grace in defeat, and the discipline that excellence requires. Our archery classes and boxing club are new additions this year.",
     features: ["Archery — precision, patience, and focus", "Boxing club — strength through discipline", "Team sports and physical education on open grounds", "Regular physical training"],
     pin: { x: 62, y: 70 },
-    images: [photo("drone-grounds"), photo("archery"), photo("boxing"), photo("physical-training"), photo("archery-2"), photo("boxing-2")],
+    images: [photo("sports-field"), photo("archery"), photo("boxing"), photo("physical-training"), photo("archery-2"), photo("boxing-2")],
   },
   {
     slug: "swimming-pool",

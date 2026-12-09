@@ -59,10 +59,15 @@ export const images = {
   // Shoots of 3 and 4 December 2026 (Launch Handbook, Part B). Cropped and exported to the
   // Part C standard: WebP, sRGB, no metadata. Originals: "AAEMS Website Images (selected 7 Dec 2026)/"
   "entrance-path": { widths: [800, 1600, 2400], w: 2400, h: 1350, alt: "The flag-lined path to the main entrance of Ali Allana English Medium School" },
+  "entrance-closer": { widths: [800, 1200], w: 1200, h: 1055, alt: "The flag-lined path leading to the main entrance of Ali Allana English Medium School" },
+  "entrance-front": { widths: [800, 1200, 1600], w: 1600, h: 1154, alt: "The main entrance of Ali Allana English Medium School, with its flag-lined path" },
   "main-building": { widths: [800, 1600, 2400], w: 2400, h: 1349, alt: "The main building of Ali Allana English Medium School" },
   "sunrise-fields": { widths: [800, 1200, 1600], w: 1600, h: 900, alt: "Sunrise over the school and the fields around it" },
   "front-evening": { widths: [800, 1600, 2400], w: 2400, h: 1350, alt: "The front of the school in evening light, with farmland behind" },
   "golden-hour": { widths: [800, 1200, 1600], w: 1600, h: 899, alt: "The school building and its tree-lined walk in the late afternoon sun" },
+  "students-path": { widths: [800, 1200, 1600], w: 1600, h: 900, alt: "Students walking in a line along the flag-lined path to the main building" },
+  "sports-field": { widths: [800, 1200, 1600], w: 1600, h: 900, alt: "Drone view of the school playing field, its tree-lined road and the lawns beside it" },
+  "tree-lined-path": { widths: [800, 1200, 1600], w: 1600, h: 1066, alt: "A path lined with frangipani trees, running between the school lawns towards the playing field" },
   "pt-formation": { widths: [600, 800, 1200], w: 1200, h: 675, alt: "Students exercising in formation on the school field" },
   "gallery-walk": { widths: [600, 900], w: 900, h: 1126, alt: "Primary students recording what they find during a gallery walk on media" },
   "newspapers-group": { widths: [600, 900], w: 900, h: 1142, alt: "Primary students comparing newspapers in a group" },
