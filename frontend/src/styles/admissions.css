@@ -248,7 +248,7 @@
   .adm-enquire__info { grid-column: 1 / -1; position: static; }
 }
 
-.adm-contact { padding-block: clamp(3rem, 6vw, 5rem); }
+.adm-strip { padding-block: clamp(3rem, 6vw, 5rem); }
 
 /* ==========================================================================
    Book a Visit

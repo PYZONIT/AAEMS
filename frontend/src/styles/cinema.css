@@ -4,28 +4,36 @@
    stage for the scroll choreography in lib/site.js.
    ========================================================================== */
 
-/* ---- Opening scene (Launch Handbook A1, D1) ----------------------------- */
-/* Default state is the end state: the entrance photograph with the headline over it. With
-   motion, the name and the IB logo first show in cloud, then the cloud clears by itself. */
+/* ---- Opening scene ------------------------------------------------------ */
 .cinema { position: relative; background: var(--forest-950); color: var(--ivory-50); }
-.cinema__stage { position: relative; height: 100vh; height: 100svh; min-height: 34rem; overflow: hidden; isolation: isolate; background: var(--forest-950); }
-/* With motion, lib/site.js puts a still copy of the photograph behind the moving one, so a
-   patch the browser is late to paint shows the campus rather than a block of colour */
-.has-motion .cinema__stage { background-repeat: no-repeat; background-position: 52% 60%; background-size: cover; }
+/* The stage's own colour is the fog's: if the browser is ever late painting part of a moving
+   picture, that patch shows as soft grey rather than a dark block */
+.cinema__stage { position: relative; height: 100vh; height: 100svh; min-height: 38rem; overflow: hidden; isolation: isolate; background: #c4cbc5; }
+/* With motion, lib/site.js puts a still copy of the campus photograph behind the moving one,
+   zoomed about as far as the moving one usually is, so a patch the browser misses shows campus */
+.has-motion .cinema__stage { background-repeat: no-repeat; background-position: 50% 55%; background-size: auto 120%; }
+@media (min-aspect-ratio: 16/9) { .has-motion .cinema__stage { background-size: 120% auto; } }
 
-.cinema__shot { position: absolute; inset: 0; z-index: 0; will-change: transform; }
-.cinema__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 60%; }
+.cinema__shot { position: absolute; inset: 0; z-index: 0; will-change: transform, opacity; }
+.cinema__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.cinema__shot--near img { object-position: 55% 45%; }
+.cinema__shot:not(.cinema__shot--near) { display: none; }
+.has-motion .cinema__shot:not(.cinema__shot--near) { display: block; }
+/* The close-up photo is for the still version only; with motion it is never shown, so it is not
+   kept as a hidden full-screen layer (that cost big screens painting time for nothing) */
+.has-motion .cinema__shot--near { display: none; }
 
-/* Dark-green gradient rising from the bottom, so the white type reads clearly (4.5:1 or more) */
+/* Dusk grade: lifts the type off the photograph */
 .cinema__grade {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(0deg, rgba(6, 34, 24, 0.92) 0%, rgba(6, 34, 24, 0.75) 38%, rgba(6, 34, 24, 0.4) 62%, rgba(6, 34, 24, 0) 85%),
-    linear-gradient(90deg, rgba(6, 34, 24, 0.55) 0%, rgba(6, 34, 24, 0) 60%),
-    linear-gradient(180deg, rgba(6, 34, 24, 0.55) 0%, rgba(6, 34, 24, 0) 20%);
+    linear-gradient(90deg, rgba(6, 34, 24, 0.86) 0%, rgba(6, 34, 24, 0.5) 42%, rgba(6, 34, 24, 0.05) 78%),
+    linear-gradient(0deg, rgba(6, 34, 24, 0.85) 0%, rgba(6, 34, 24, 0) 42%),
+    linear-gradient(180deg, rgba(6, 34, 24, 0.55) 0%, rgba(6, 34, 24, 0) 22%);
 }
+.has-motion .cinema__grade { opacity: 0.35; }
 
 .cinema__fog, .cinema__clouds, .cinema__name { display: none; }
 .has-motion .cinema__fog {
@@ -33,19 +41,24 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(226, 230, 224, 0.97) 0%, rgba(206, 213, 207, 0.94) 55%, rgba(170, 182, 176, 0.92) 100%);
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(226, 230, 224, 0.96) 0%, rgba(206, 213, 207, 0.92) 55%, rgba(170, 182, 176, 0.9) 100%);
 }
 .has-motion .cinema__clouds { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .cinema__clouds img { position: absolute; height: auto; max-width: none; will-change: transform, opacity; filter: drop-shadow(0 2rem 3rem rgba(30, 50, 42, 0.18)); }
-/* Lighter scene for big screens, boards and modest graphics (set by lib/site.js) */
+/* Lighter scene (set by lib/site.js for ultra-wide and 4K screens, interactive boards and modest
+   graphics, or when frames come late): every cloud is wider than the screen and grows while
+   scrolling, so six of them plus their shadows came to more picture than such a device keeps
+   ready, and it skipped painting patches of the scene (flicker). Here the clouds go without
+   their faint shadow and only one of each cloud image is kept; the fog behind them fills the
+   same space. The wide-screen rule also covers the moment before the script runs. */
 .cinema.is-lite .cinema__clouds img { filter: none; }
-.cinema.is-lite .cinema__clouds img:nth-child(n+4) { display: none; }
+.cinema.is-lite .cinema__clouds img:nth-child(n+4) { display: none; } /* one of each cloud image */
 @media (min-width: 1800px) {
   .cinema__clouds img { filter: none; }
   .cinema__clouds img:nth-child(4), .cinema__clouds img:nth-child(5) { display: none; }
 }
 
-/* The school's name and the IB logo, in the cloud */
+/* The school's name, hanging in the cloud */
 .has-motion .cinema__name {
   display: grid;
   position: absolute;
@@ -67,40 +80,75 @@
   line-height: 0.9;
   letter-spacing: 0.01em;
   text-transform: uppercase;
+  /* the lower half of the word dissolves into the cloud, as if seen through it */
   -webkit-mask-image: linear-gradient(180deg, #000 42%, rgba(0, 0, 0, 0.25) 100%);
   mask-image: linear-gradient(180deg, #000 42%, rgba(0, 0, 0, 0.25) 100%);
 }
 .cinema__name-sub { font-family: var(--font-display); font-weight: 500; font-size: clamp(0.95rem, 2.3vw, 2.1rem); letter-spacing: 0.3em; text-transform: uppercase; color: var(--forest-800); }
-/* The IB's combined candidacy logo, unaltered. Clear space: half the height of the IB button
-   (the button is about 90% of the file's height) on every side, so nothing comes nearer. */
-.cinema__ib { --logo-h: clamp(3.4rem, 7vw, 5.5rem); display: grid; justify-items: center; margin-top: clamp(0.5rem, 2vh, 1.5rem); }
-.cinema__ib img { display: block; width: auto; height: var(--logo-h); margin: calc(var(--logo-h) * 0.45); }
-.cinema__ib-note { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest-800); }
+/* The IB logo, per the IB brand guidance: the combined "Candidacy + PYP" artwork used
+   unaltered, on plain white, with clear space of half the IB button (about half the
+   logo height) on every side. No ring, halo, shadow or rules round it. */
+.cinema__ib {
+  --logo-h: clamp(3.4rem, 5.6vw, 4.75rem);
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.7rem, 1.6vh, 1.1rem);
+  margin-top: clamp(1.5rem, 4.5vh, 3rem);
+}
+.cinema__ib-logo {
+  display: block;
+  padding: calc(var(--logo-h) * 0.5);
+  background: #fff;
+  border-radius: 0.75rem;
+}
+.cinema__ib-logo img { display: block; width: auto; height: var(--logo-h); }
 
-/* The welcome: the headline over the photograph, lower left */
-.cinema__welcome { position: absolute; inset: 0; z-index: 6; display: grid; align-items: end; color: var(--ivory-50); pointer-events: none; }
+.cinema__ib-note {
+  font-size: clamp(0.68rem, 0.85vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--forest-800);
+}
+
+@media (max-width: 559px) {
+  .cinema__ib { --logo-h: 2.9rem; }
+  .cinema__ib-note { letter-spacing: 0.12em; }
+}
+
+/* The welcome page: ivory, the headline on the left, students on the right */
+.cinema__welcome {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  background:
+    radial-gradient(ellipse 60% 70% at 10% 100%, rgba(214, 188, 133, 0.18), transparent 70%),
+    var(--ivory-50);
+  color: var(--ink);
+}
 .cinema__copy {
   display: grid;
+  align-content: center;
   justify-items: start;
-  gap: clamp(0.8rem, 2vh, 1.25rem);
-  max-width: calc(52rem + max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter)));
-  padding: calc(var(--header-h) + 1rem) var(--gutter) clamp(2rem, 8vh, 5rem) max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
-  pointer-events: auto;
+  gap: clamp(0.9rem, 2.2vh, 1.4rem);
+  padding: calc(var(--header-h) + 1vh) clamp(2rem, 4vw, 4.5rem) 4vh max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
 }
-.cinema__copy .eyebrow { color: var(--gold-300); }
-.cinema__title { font-size: clamp(2.4rem, min(5vw, 8.5vh), 4.75rem); font-weight: 650; line-height: 1.03; letter-spacing: -0.02em; color: #fff; }
+.cinema__copy .eyebrow { color: var(--gold-700); }
+.cinema__title { font-size: clamp(2.3rem, min(4.4vw, 8.4vh), 4.8rem); font-weight: 650; line-height: 1.04; letter-spacing: -0.02em; color: var(--forest-900); }
 .cinema__title span { display: block; }
-.cinema__title em { color: var(--gold-300); }
-.cinema__tagline { max-width: 34rem; font-family: var(--font-display); font-size: clamp(1rem, 1.4vw, 1.25rem); font-weight: 500; line-height: 1.45; color: rgba(255, 255, 255, 0.92); }
-.cinema__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
+.cinema__title em { color: var(--forest-600); }
+.cinema__lead { max-width: 31rem; font-size: clamp(1rem, 1.2vw, 1.15rem); line-height: 1.6; color: var(--ink-2); }
 .cinema__status {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.4rem 1rem 0.4rem 0.4rem;
+  gap: 0.8rem;
+  padding: 0.45rem 1rem 0.45rem 0.45rem;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.94);
-  font-size: 0.875rem;
+  background: var(--sage-50);
+  border: 1px solid var(--sage-200);
+  font-size: 0.84rem;
   line-height: 1.3;
   color: var(--ink-2);
 }
@@ -108,55 +156,83 @@
 .cinema__status span { display: grid; }
 .cinema__status strong { font-weight: 700; color: var(--forest-800); }
 .cinema__status .ast-link { color: var(--gold-700); }
+.cinema__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
+
+/* Tablets: still side by side, the words sized to the narrower column */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .cinema__copy { padding-inline: var(--gutter) 1.75rem; }
+  .cinema__title { font-size: clamp(2.3rem, 5.6vw, 3.4rem); }
+  .cinema__lead { font-size: 1rem; }
+  .cinema__actions { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 699px) {
+  /* Phones: the photo on top, the words below */
+  /* The words take the height they need; the photo fills whatever is left (never cut off) */
+  .cinema__welcome { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(7rem, 1fr) auto; }
+  .cinema__people img { object-position: 50% 12%; }
+  .cinema__people { order: -1; border-radius: 0 0 0 2.5rem; }
+  .cinema__copy { align-content: start; padding: clamp(1rem, 2.6vh, 1.5rem) var(--gutter) clamp(1.1rem, 3vh, 2rem); gap: clamp(0.5rem, 1.4vh, 0.8rem); }
+  .cinema__title { font-size: clamp(1.85rem, min(8.6vw, 5.4vh), 3rem); }
+  .cinema__lead { font-size: 0.95rem; }
+  .cinema__copy .eyebrow { font-size: 0.68rem; }
+  .cinema__actions .btn { min-height: 0; }
+}
+/* Students: a large photograph with a soft rounded inner corner and a caption */
+.cinema__people {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-bottom-left-radius: clamp(2rem, 6vw, 6rem);
+}
+.cinema__people img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform-origin: 50% 60%; }
+.cinema__people::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(6, 34, 24, 0.55), transparent 35%);
+  pointer-events: none;
+}
+.cinema__people figcaption {
+  position: absolute;
+  z-index: 1;
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: clamp(1.25rem, 3vh, 2rem);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.cinema__people figcaption::before { content: ""; width: 1.6rem; height: 1px; background: var(--gold-300); }
 .has-motion .cinema__copy { visibility: hidden; }
 
-/* "Skip": shown only while the opening plays */
-.cinema__skip {
+.cinema__scroll {
   position: absolute;
-  z-index: 7;
-  right: var(--gutter);
-  bottom: clamp(1.25rem, 4vh, 2rem);
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 1.1rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.85);
-  font: 600 0.8125rem/1 var(--font-sans);
-  letter-spacing: 0.08em;
+  z-index: 5;
+  left: 50%;
+  bottom: 1.5rem;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--forest-900);
-  cursor: pointer;
+  color: var(--forest-800);
 }
-.cinema__skip:focus-visible { outline: 2px solid var(--forest-800); outline-offset: 3px; }
+.cinema__scroll i { width: 1px; height: 2.6rem; background: currentColor; transform-origin: top; animation: cinema-scroll 2.2s var(--ease-in-out) infinite; }
+@keyframes cinema-scroll { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+html:not(.has-motion) .cinema__scroll { display: none; }
+.cinema.is-moved .cinema__scroll { opacity: 0 !important; visibility: hidden !important; transition: opacity 0.3s, visibility 0.3s; }
 
 @media (max-width: 699px) {
-  .cinema__copy { padding-bottom: clamp(1.25rem, 5vh, 2.5rem); gap: 0.7rem; }
-  .cinema__title { font-size: clamp(2rem, min(10vw, 6.5vh), 3rem); }
-  .cinema__tagline { font-size: 0.95rem; }
-  .cinema__actions { flex-direction: column; align-items: stretch; width: 100%; }
-  .cinema__actions .btn { justify-content: space-between; }
-  .cinema__status { font-size: 0.8125rem; }
+  .cinema__status { font-size: 0.76rem; }
+  .cinema__grade { background: linear-gradient(0deg, rgba(6, 34, 24, 0.94) 0%, rgba(6, 34, 24, 0.6) 48%, rgba(6, 34, 24, 0.15) 78%), linear-gradient(180deg, rgba(6, 34, 24, 0.55) 0%, rgba(6, 34, 24, 0) 22%); }
   .cinema__clouds img { width: 190% !important; }
-  .cinema__ib { --logo-h: 2.6rem; }
-  .cinema__ib-note { letter-spacing: 0.12em; }
-}
-/* Short phones: keep the headline and "Book a Campus Visit" on the first screen */
-@media (max-width: 699px) and (max-height: 700px) {
-  .cinema__copy .eyebrow, .cinema__status { display: none; }
-  .cinema__actions .btn + .btn { display: none; }
-}
-/* Phones held sideways and other very short screens */
-@media (max-height: 500px) and (max-width: 999px) {
-  .cinema__stage { min-height: 0; }
-  .cinema__name { gap: 0.3rem; }
-  .cinema__name-big { font-size: clamp(2.2rem, 15vh, 4.5rem); }
-  .cinema__name-sub { font-size: clamp(0.75rem, 3.6vh, 1.1rem); }
-  .cinema__ib { --logo-h: clamp(2rem, 11vh, 3rem); margin-top: 0; }
-  .cinema__copy { gap: 0.5rem; padding-top: calc(var(--header-h-compact) + 0.5rem); padding-bottom: 1rem; }
-  .cinema__copy .eyebrow, .cinema__status, .cinema__tagline { display: none; }
-  .cinema__title { font-size: clamp(1.6rem, 9vh, 2.4rem); }
-  .cinema__actions { flex-direction: row; }
 }
 
 /* ---- Header over the opening scene: clear, with light type ----------------- */
@@ -197,7 +273,7 @@
 .chapter__text { display: grid; gap: clamp(0.8rem, 2vh, 1.4rem); justify-items: start; padding-block: clamp(3rem, 9vh, 6.5rem); }
 .chapter__count { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--on-dark-muted); font-variant-numeric: tabular-nums; }
 .chapter__count .numeral { font-size: 1.7rem; letter-spacing: 0; color: var(--gold-300); }
-.chapter__kicker { margin-left: 0.9rem; padding: 0.25rem 0.8rem; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ivory-50); }
+.chapter__kicker { margin-left: 0.9rem; padding: 0.25rem 0.8rem; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: var(--radius-pill); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ivory-50); }
 .chapter__title { font-family: var(--font-display); font-weight: 650; font-size: clamp(2.8rem, 7.6vw, 7.5rem); line-height: 1; letter-spacing: -0.022em; }
 .chapter__line { max-width: 30rem; font-size: var(--fs-lead); line-height: 1.5; color: rgba(255, 255, 255, 0.86); }
 .chapters__bar { display: none; }
@@ -206,3 +282,46 @@
 .has-motion .chapter { position: absolute; inset: 0; min-height: 0; will-change: clip-path; }
 .has-motion .chapters__bar { display: block; position: absolute; z-index: 5; left: var(--gutter); right: var(--gutter); bottom: 1.5rem; height: 1px; background: rgba(255, 255, 255, 0.25); }
 .has-motion .chapters__bar span { display: block; height: 100%; background: var(--gold-300); transform: scaleX(0); transform-origin: left center; }
+
+/* After the opening scene the homepage uses the same light and evergreen sections,
+   and the same light header, as every other page. */
+/* Short phones: trim what can be trimmed so the buttons always show */
+@media (max-width: 699px) and (max-height: 760px) {
+  .cinema__lead { font-size: 0.88rem; line-height: 1.5; }
+  .cinema__status { padding: 0.3rem 0.8rem 0.3rem 0.3rem; font-size: 0.74rem; }
+  .cinema__status img { width: 2rem; height: 2rem; }
+  .cinema__actions { gap: 0.5rem; }
+  .cinema__actions .btn { padding-block: 0.15rem; font-size: 0.88rem; }
+  .cinema__people figcaption { display: none; }
+}
+@media (max-width: 699px) and (max-height: 660px) {
+  .cinema__copy .eyebrow { display: none; }
+  .cinema__actions .btn { font-size: 0.82rem; }
+}
+
+/* ---- Phones held sideways (and other very short screens) ------------------ */
+@media (max-height: 500px) and (max-width: 999px) {
+  /* The scene is exactly one screen tall here (its usual minimum is taller than a sideways phone) */
+  .cinema__stage { min-height: 0; }
+  /* Cloud intro: everything scaled to the height so the name and the IB seal both show */
+  .cinema__name { gap: 0.3rem; }
+  .cinema__name-big { font-size: clamp(2.2rem, 15vh, 4.5rem); }
+  .cinema__name-sub { font-size: clamp(0.75rem, 3.6vh, 1.1rem); }
+  .cinema__ib { --logo-h: clamp(2.2rem, 9vh, 3.2rem); margin-top: 0.6rem; gap: 0.4rem; }
+  .cinema__ib-note { font-size: 0.62rem; }
+  .cinema__scroll { display: none; }
+  /* Welcome: words and photo side by side, the words compact enough to fit one screen */
+  .cinema__welcome { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); grid-template-rows: none; }
+  .cinema__people { order: 0; border-radius: 0 0 0 2rem; }
+  .cinema__people figcaption { display: none; }
+  .cinema__copy { align-content: center; padding: calc(var(--header-h-compact) + 0.5rem) 1.5rem 1rem var(--gutter); gap: 0.55rem; }
+  .cinema__copy .eyebrow { display: none; }
+  .cinema__title { font-size: clamp(1.5rem, 8vh, 2.2rem); }
+  .cinema__lead { display: none; }
+  .cinema__status { padding: 0.25rem 0.75rem 0.25rem 0.25rem; font-size: 0.72rem; }
+  .cinema__status img { width: 1.9rem; height: 1.9rem; }
+  .cinema__actions { flex-direction: row; flex-wrap: nowrap; gap: 0.5rem; }
+  .cinema__actions .btn { font-size: 0.8rem; white-space: nowrap; }
+  /* "Book a visit" stays one tap away in the quick bar at the bottom of the screen */
+  .cinema__actions .btn + .btn { display: none; }
+}
