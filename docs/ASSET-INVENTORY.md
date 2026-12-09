@@ -73,3 +73,30 @@ These would noticeably lift the site; none of them exists on the current website
    describes a leadership approach but names no one).
 6. **Official social media links**, if any exist (the current site lists none).
 7. **Fee schedule and admission dates** when the school is ready to publish them.
+
+## December 2026 update (Launch Handbook, Parts A, B and C)
+
+New photographs from the 3 and 4 December 2026 shoots, cropped and exported with
+`frontend/scripts/export_photos.py` (WebP, sRGB, metadata stripped). Alt text is in `frontend/src/data/images.ts`.
+
+| Key | Source file | Used on |
+| --- | --- | --- |
+| `entrance-path` | HERO-1 (barrier and fence cropped out) | Home opening scene; social sharing image `og-image.jpg` |
+| `main-building` | HERO-2 (platform clutter cropped out) | About hero |
+| `sunrise-fields` | HERO-3 (pylon cropped out) | Careers hero |
+| `front-evening` | CAMPUS_front-evening-light | Campus hero, gallery |
+| `golden-hour` | CAMPUS_golden-hour_cropped | Campus closing band, Book a Visit |
+| `pt-formation` | PT_students-in-formation 0066 (wing cropped out) | Home Physical Training card, gallery |
+| `gallery-walk` | 20261203_155425 | Home journey "Discover", Admissions primary card |
+| `newspapers-group` | 20261203_160103 (advert cropped out) | Home journey "Explore", Why the IB |
+| `newspaper-cutting` | 20261203_160411 (adult cropped out) | Home journey "Lead", Why the IB |
+| `learning-station` | 20261203_155910 (magazine cropped out) | Home Smart Classrooms card |
+| `boy-reading` | 20261203_161225 | Home Primary Years card |
+| `worksheets-group` | 20261203_155322 | Why the IB hero |
+| `classroom-lesson` | 20261203_155855 (magazine cropped out) | Campus Classrooms tile and explorer |
+| `media-unit` | 20261203_155708 | Campus explorer, gallery |
+
+Removed from the site: `classroom.png` and `classroom-3.png` (computer-generated), `little-girl` and
+`student-photo1` (pre-primary children), and the aerial and exterior photographs that showed bare ground,
+sheds or building materials: `drone-campus`, `drone-pool`, `aerial-plan`, `aerial-fields`,
+`aerial-front-lawn`, `campus-wide`, `building-sky`. The rows above that mention them are historical.

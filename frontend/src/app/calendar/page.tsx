@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import type { CSSProperties } from "react";
 import { Cta, SectionHead, delay } from "@/components/Blocks";
 import NextUp from "@/components/NextUp";
@@ -8,13 +9,7 @@ import SiteScripts from "@/components/SiteScripts";
 import { getEvents } from "@/lib/cms";
 import { academicYear, calendarLinks, categoryLabel, events as localEvents, formatDateRange } from "@/data/calendar";
 
-export const metadata: Metadata = {
-  title: "School Calendar",
-  description:
-    "AAEMS school calendar for the academic year 2026–27 — term dates, examinations, holidays, PTMs and events — with a live calendar you can add to your phone.",
-  alternates: { canonical: "/calendar" },
-  openGraph: { url: "/calendar", title: "School Calendar — AAEMS" },
-};
+export const metadata: Metadata = pageMeta("/calendar", "School Calendar", "The AAEMS school calendar for 2026-27: term dates, examinations, holidays, parent-teacher meetings and events, with a live calendar to add to your phone.");
 
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

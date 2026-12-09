@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import type { CSSProperties } from "react";
 import { Cta, delay } from "@/components/Blocks";
 import CampusExplorer from "@/components/CampusExplorer";
@@ -8,20 +9,14 @@ import SiteScripts from "@/components/SiteScripts";
 import type { ImageKey } from "@/data/images";
 import { getFacilities } from "@/lib/cms";
 
-export const metadata: Metadata = {
-  title: "Explore the Campus",
-  description:
-    "Explore the AAEMS campus in Akkalkuwa: smart classrooms, the library and reading room, the robotics lab, sports grounds, swimming pool, organic farm and hostels.",
-  alternates: { canonical: "/campus" },
-  openGraph: { url: "/campus", title: "Explore the AAEMS Campus" },
-};
+export const metadata: Metadata = pageMeta("/campus", "Explore the Campus", "Explore the AAEMS campus in Akkalkuwa: classrooms, the library and reading room, the robotics lab, sports grounds, the pool, the farm and the hostels.");
 
 /* The hero's strip of places: each opens that place in the explorer below */
 const places: { slug: string; label: string; image: ImageKey; position?: string }[] = [
-  { slug: "smart-classrooms", label: "Classrooms", image: "classroom" },
+  { slug: "smart-classrooms", label: "Classrooms", image: "classroom-lesson" },
   { slug: "library-reading-room", label: "Library", image: "library-reading-room", position: "50% 40%" },
   { slug: "robotics-lab", label: "Robotics Lab", image: "activity-robotics" },
-  { slug: "sports-grounds", label: "Grounds", image: "drone-grounds" },
+  { slug: "sports-grounds", label: "Grounds", image: "sports-field" },
   { slug: "swimming-pool", label: "Pool", image: "pool-entrance" },
   { slug: "organic-farm", label: "Farm", image: "farming" },
 ];
@@ -72,7 +67,7 @@ export default async function CampusPage() {
 
         <div className="container">
           <figure className="cp-map" data-intro-wipe>
-            <Photo name="drone-campus" sizes="(min-width: 1400px) 1300px, 96vw" position="45% 42%" priority />
+            <Photo name="front-evening" sizes="(min-width: 1400px) 1300px, 96vw" position="50% 90%" priority />
             <figcaption className="cp-map__pin">
               <span className="cp-map__dot" aria-hidden="true" />
               <span>
@@ -147,6 +142,41 @@ export default async function CampusPage() {
         </div>
       </section>
 
+      {/* Care and Safety (Launch Handbook H5): published as written */}
+      <section className="section cp-care surface-sage" id="care" aria-labelledby="care-title">
+        <div className="container">
+          <p className="eyebrow" data-reveal>Care and Safety</p>
+          <h2 id="care-title" data-split>
+            Care and <em>Safety.</em>
+          </h2>
+          <p className="lead" data-reveal>Parents trust us with their children. These are the arrangements that honour that trust.</p>
+          <ol className="cp-care__list">
+            <li data-reveal>
+              <h3>Keeping children safe</h3>
+              <p>The campus is under CCTV surveillance.</p>
+            </li>
+            <li data-reveal>
+              <h3>Life in the hostels</h3>
+              <p>
+                Boarding is for students of Std 6 to 10. Boys and girls live in separate hostels, each with its own in-charge, under the school&rsquo;s Head of Pastoral Care. Hostel life follows a structured daily routine of study, prayer, play and rest. The hostels close for the Diwali and summer breaks, when all boarders go home; staying over the Eid-ul-Fitr break is optional.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Health</h3>
+              <p>A hospital run by Jamia Islamia Ishaatul Uloom is close to the campus.</p>
+            </li>
+            <li data-reveal>
+              <h3>Faith and character</h3>
+              <p>The school day and hostel life make room for prayer. Hostel students have a daily Qur&rsquo;an period. Pastoral care is offered to day scholars and boarders alike.</p>
+            </li>
+            <li data-reveal>
+              <h3>Travel to school</h3>
+              <p>The school does not run school buses; parents arrange their child&rsquo;s travel to and from school. The school does not provide airport or railway station pick-up for boarders.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <Cta
         eyebrow="Come and See Us"
         title={
@@ -159,8 +189,9 @@ export default async function CampusPage() {
           { label: "Book a Campus Tour", href: "/book-a-visit" },
           { label: "Admissions", href: "/admissions" },
         ]}
-        image="garden-gate"
-        imagePosition="50% 50%"
+        image="tree-lined-path"
+        imagePosition="58% 50%"
+        wideArch
       />
       <SiteScripts />
     </>

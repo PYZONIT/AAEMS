@@ -260,6 +260,9 @@ export default function EnquiryForm({ defaultMode = "enquiry" }: { defaultMode?:
           <span>{status === "sending" ? "Sending…" : hasApi ? (isVisit ? "Request a visit" : "Send enquiry") : "Write the email"}</span>
           <Icon name="arrow" />
         </button>
+        <p className="enquiry__privacy">
+          How we use your details: <a href="/privacy">Privacy</a>.
+        </p>
         <p className="enquiry__note">
           {hasApi
             ? "Your message goes straight to the school office. Fields marked * are required."

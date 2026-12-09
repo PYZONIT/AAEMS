@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import type { ReactNode } from "react";
 import { Cta, SectionHead, delay } from "@/components/Blocks";
 import Icon from "@/components/Icon";
@@ -8,13 +9,7 @@ import EnquiryForm from "@/components/forms/EnquiryForm";
 import type { ImageKey } from "@/data/images";
 import { contact, school } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Book a Campus Visit",
-  description:
-    "Arrange a visit to Ali Allana English Medium School, Akkalkuwa — meet our teachers, walk the grounds, and see the school first-hand. Visits are by arrangement with the school office.",
-  alternates: { canonical: "/book-a-visit" },
-  openGraph: { url: "/book-a-visit", title: "Book a Campus Visit — AAEMS" },
-};
+export const metadata: Metadata = pageMeta("/book-a-visit", "Book a Campus Visit", "Book a visit to Ali Allana English Medium School in Akkalkuwa: meet our teachers, walk the grounds and see the classrooms, library and hostels yourself.");
 
 /* Line drawings, 24×24 */
 const I = {
@@ -156,7 +151,7 @@ export default function BookAVisitPage() {
       <section className="section bv-find surface-ivory-2" aria-labelledby="find-title">
         <div className="container bv-find__grid">
           <figure className="bv-map" data-reveal="wipe">
-            <Photo name="drone-campus" sizes="(min-width: 900px) 55vw, 92vw" position="45% 45%" />
+            <Photo name="entrance-front" sizes="(min-width: 900px) 55vw, 92vw" position="50% 40%" />
             <figcaption>
               <span className="bv-map__pin" aria-hidden="true" />
               <span>

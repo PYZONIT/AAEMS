@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import type { CSSProperties, ReactNode } from "react";
 import { Cta, SectionHead, delay } from "@/components/Blocks";
 import Gallery from "@/components/Gallery";
@@ -8,13 +9,7 @@ import SiteScripts from "@/components/SiteScripts";
 import type { ImageKey } from "@/data/images";
 import { getGallery } from "@/lib/cms";
 
-export const metadata: Metadata = {
-  title: "Campus Life — Learning Beyond the Classroom",
-  description:
-    "Student life at AAEMS, Akkalkuwa: archery, boxing, swimming, robotics, an organic farm, physical training, and boarding for Std 6–10 with separate hostels for boys and girls.",
-  alternates: { canonical: "/campus-life" },
-  openGraph: { url: "/campus-life", title: "Campus Life at AAEMS" },
-};
+export const metadata: Metadata = pageMeta("/campus-life", "Campus Life", "Campus life at AAEMS, Akkalkuwa: archery, boxing, swimming, robotics, the organic farm, physical training, and boarding for Std 6 to 10 in two hostels.");
 
 /* Line drawings, 24×24 */
 const I = {

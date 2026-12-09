@@ -240,7 +240,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.8rem;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -282,11 +282,11 @@
 .hero__caption span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 559px) {
   .hero__actions .btn { flex: 1 1 100%; justify-content: space-between; }
-  .hero__eyebrow { align-items: flex-start; font-size: 0.7rem; letter-spacing: 0.12em; line-height: 1.5; }
+  .hero__eyebrow { align-items: flex-start; font-size: 0.75rem; letter-spacing: 0.12em; line-height: 1.5; }
   .hero__eyebrow::before { margin-top: 0.2rem; }
   .hero__sep { display: none; }
   .hero__place { display: block; color: var(--ink-2); }
-  .hero__motto-sub { font-size: 0.7rem; letter-spacing: 0.14em; }
+  .hero__motto-sub { font-size: 0.75rem; letter-spacing: 0.14em; }
   .hero__badge { top: -1.75rem; }
 }
 /* Tablets in portrait: keep the stacked hero from becoming a wall of photo */
@@ -381,7 +381,7 @@
 }
 .lp__hint::before { content: ""; width: 1.6rem; height: 1px; background: var(--gold-300); }
 .lp__hint-tap { display: none; }
-@media (hover: none) {
+@media (hover: none), (pointer: coarse) {
   .lp__hint-hover { display: none; }
   .lp__hint-tap { display: inline; }
 }
@@ -426,7 +426,7 @@
   left: 50%;
   top: 1.1rem;
   transform: translateX(-50%);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--gold-300);
@@ -512,7 +512,7 @@
 .lp__item.is-open .lp__ghost { opacity: 1; transform: none; transition-delay: 0.25s; }
 .lp__item.is-open .lp__body { opacity: 1; transform: none; transition: opacity 0.5s ease 0.35s, transform 0.6s var(--ease-out) 0.35s; }
 
-.lp__credit { margin-top: clamp(1.75rem, 3vw, 2.5rem); font-size: 0.72rem; color: var(--on-dark-muted); }
+.lp__credit { margin-top: clamp(1.75rem, 3vw, 2.5rem); font-size: 0.75rem; color: var(--on-dark-muted); }
 
 /* Entrance: the strips rise in, one after another */
 .lp.will-animate .lp__item { visibility: hidden; }
@@ -990,7 +990,7 @@ ol.thread::after {
   box-shadow: 0 24px 50px -40px rgba(6, 34, 24, 0.5);
   transition: box-shadow 0.5s var(--ease-out), transform 0.5s var(--ease-out);
 }
-.ac-stage--secondary { --accent: var(--gold-500); --accent-soft: rgba(161, 126, 58, 0.12); }
+.ac-stage--secondary { --accent: var(--gold-700); --accent-soft: rgba(161, 126, 58, 0.12); }
 @media (hover: hover) {
   .ac-stage:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgba(6, 34, 24, 0.55); }
   .ac-stage:hover .ac-stage__media img { transform: scale(1.05); }
@@ -1032,7 +1032,7 @@ ol.thread::after {
 .ac-stage__badge svg { width: 1rem; height: 1rem; color: var(--accent); }
 .ac-stage__badge .ast-link { color: inherit; }
 .ac-stage__text { font-size: 0.95rem; line-height: 1.65; color: var(--text-muted); }
-.ac-stage__list-title { margin-top: 0.25rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-700); }
+.ac-stage__list-title { margin-top: 0.25rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-700); }
 .ac-stage__list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem 1rem; }
 .ac-stage__list li { position: relative; padding-left: 1.55rem; font-size: 0.9rem; font-weight: 500; line-height: 1.4; color: var(--ink); }
 .ac-stage__list li::before {
@@ -1060,7 +1060,7 @@ ol.thread::after {
 }
 .ac-boarding__icon { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--ivory-50); color: var(--forest-700); box-shadow: 0 6px 16px -10px rgba(6, 34, 24, 0.4); }
 .ac-boarding__icon svg { width: 1.5rem; height: 1.5rem; }
-.ac-boarding__meta { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-700); }
+.ac-boarding__meta { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-700); }
 .ac-boarding h3 { margin-top: 0.2rem; font-family: var(--font-display); font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 700; color: var(--forest-800); }
 .ac-boarding__text { font-size: 0.95rem; color: var(--text-muted); }
 .ac-boarding__links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; justify-content: flex-end; }
@@ -1087,9 +1087,9 @@ ol.thread::after {
 @media (max-width: 639px) {
   .gpath__labels { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
   .gpath__label strong { font-size: 0.92rem; }
-  .gpath__label span { font-size: 0.7rem; }
+  .gpath__label span { font-size: 0.75rem; }
   .gpath__label--secondary { padding-left: 0.6rem; }
-  .gpath__grades span { width: 1.7rem; height: 1.7rem; font-size: 0.72rem; border-width: 1.5px !important; }
+  .gpath__grades span { width: 1.7rem; height: 1.7rem; font-size: 0.75rem; border-width: 1.5px !important; }
   .gpath__join { display: none; }
   .ac-stage__list { grid-template-columns: 1fr; }
 }
@@ -1164,7 +1164,7 @@ ol.thread::after {
   padding: 0.3rem 0.65rem;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.9);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--forest-800);
@@ -1218,7 +1218,7 @@ ol.thread::after {
   align-items: center;
   gap: 0.6rem;
   margin: 1.5rem var(--gutter) 0;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1238,7 +1238,7 @@ ol.thread::after {
 .hscroll__count strong { font-family: var(--font-display); font-size: 1.15rem; color: var(--gold-300); }
 .hscroll__bar { flex: 1; height: 2px; background: var(--line-light); }
 .hscroll__bar span { display: block; height: 100%; background: var(--gold-300); transform: scaleX(0); transform-origin: left center; }
-.hscroll__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dark-muted); }
+.hscroll__label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dark-muted); }
 
 /* With motion on a large screen: the section pins and scroll drives the row.
    Every size here is tied to the window height, so heading + row always fit below the
@@ -1388,7 +1388,7 @@ ol.thread::after {
 }
 .g-item__cap small {
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-style: normal;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -1471,7 +1471,7 @@ ol.thread::after {
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-pill);
   background: rgba(214, 188, 133, 0.14);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1538,7 +1538,7 @@ ol.thread::after {
   box-shadow: inset 0 0 0 1.5px rgba(214, 188, 133, 0.6), 0 0 0 5px var(--forest-900);
 }
 .adm-steps__icon svg { width: 1.25rem; height: 1.25rem; }
-.adm-steps__num { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-300); }
+.adm-steps__num { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-300); }
 .adm-steps h4 { margin-top: 0.15rem; font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; }
 .adm-steps li p:last-child { margin-top: 0.25rem; font-size: 0.9rem; line-height: 1.55; color: var(--on-dark-muted); }
 
@@ -1563,7 +1563,7 @@ ol.thread::after {
   display: block;
   margin-bottom: 0.1rem;
   font-family: var(--font-sans);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1719,7 +1719,7 @@ ol.thread::after {
   height: 1.5rem;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   transition: background 0.35s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
 }
 .jr__tabs button.is-active .jr__tab-num { background: var(--forest-800); border-color: var(--forest-800); color: var(--gold-300); }
@@ -1766,7 +1766,7 @@ ol.thread::after {
 }
 .jr__points-label {
   margin-bottom: 0.55rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1835,7 +1835,7 @@ ol.thread::after {
 .jr__water span { display: grid; gap: 0.1rem; }
 .jr__water small {
   font-family: var(--font-sans);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1930,14 +1930,14 @@ ol.thread::after {
   border-radius: 50%;
   background: var(--forest-800);
   color: var(--gold-300);
-  font-size: clamp(0.55rem, 1.3cqw, 0.7rem);
+  font-size: 0.75rem;
   font-weight: 700;
   transition: background 0.4s var(--ease-out);
 }
-.jr__card.is-active .jr__card-num { background: var(--gold-500); color: #fff; }
+.jr__card.is-active .jr__card-num { background: var(--gold-700); color: #fff; }
 .jr__card-body { display: grid; gap: 0.15rem; }
-.jr__card-body strong { font-family: var(--font-display); font-size: clamp(0.72rem, 2cqw, 1rem); color: var(--forest-800); line-height: 1.2; }
-.jr__card-body span { font-size: clamp(0.6rem, 1.45cqw, 0.78rem); line-height: 1.4; color: var(--text-muted); }
+.jr__card-body strong { font-family: var(--font-display); font-size: clamp(0.75rem, 2cqw, 1rem); color: var(--forest-800); line-height: 1.2; }
+.jr__card-body span { font-size: clamp(0.75rem, 1.45cqw, 0.78rem); line-height: 1.4; color: var(--text-muted); }
 .jr__card-arrow { position: absolute; right: 0.6rem; top: 0.65rem; width: 0.8rem; height: 0.8rem; color: var(--gold-500); }
 
 /* ---- What your child becomes -------------------------------------------- */
@@ -2060,7 +2060,7 @@ ol.thread::after {
   .jr__scene { margin-inline: calc(var(--gutter) * -1 + 0.25rem); }
 
   /* Academics: the two stage cards side by side, swiped */
-  .ac-swipe { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-700); }
+  .ac-swipe { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-700); }
   .ac-swipe .i { width: 0.9rem; height: 0.9rem; animation: nudge 1.6s var(--ease-in-out) infinite; }
   .ac-stages {
     display: flex;
@@ -2144,16 +2144,16 @@ ol.thread::after {
 @media (max-width: 400px) {
   /* Ten grade circles always fit inside the card: each takes its share of the track */
   .gpath { padding: 0.9rem 0.75rem; }
-  .gpath__grades span { width: min(1.65rem, calc(100% - 3px)); height: auto; aspect-ratio: 1; font-size: 0.66rem; border-width: 1.5px !important; }
+  .gpath__grades span { width: min(1.65rem, calc(100% - 3px)); height: auto; aspect-ratio: 1; font-size: 0.75rem; border-width: 1.5px !important; }
   .gpath__label strong { font-size: 0.86rem; line-height: 1.25; }
-  .gpath__label span { font-size: 0.66rem; letter-spacing: 0.02em; }
-  .gpath__foot { font-size: 0.7rem; }
+  .gpath__label span { font-size: 0.75rem; letter-spacing: 0.02em; }
+  .gpath__foot { font-size: 0.75rem; }
 
   /* Stage cards: wider, calmer type; the badge wraps as one phrase with its asterisk */
   .ac-stage { flex-basis: 90%; }
   .ac-stage__body { padding: 1.15rem 1.1rem 1.3rem; gap: 0.6rem; }
   .ac-stage__title { font-size: 1.45rem; }
-  .ac-stage__meta { font-size: 0.7rem; }
+  .ac-stage__meta { font-size: 0.75rem; }
   .ac-stage__badge { display: block; font-size: 0.78rem; line-height: 1.4; }
   .ac-stage__badge svg { display: inline-block; margin-right: 0.35rem; vertical-align: -0.15em; }
   .ac-stage__text { font-size: 0.86rem; line-height: 1.6; }
@@ -2174,3 +2174,6 @@ ol.thread::after {
   .story__text p:not(.lead):not(.eyebrow) { font-size: 0.93rem; }
   .vm__media { aspect-ratio: 16 / 10; }
 }
+/* The privacy link under every form's submit button (Launch Handbook A11) */
+.enquiry__privacy { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--ink-3); }
+.enquiry__privacy a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

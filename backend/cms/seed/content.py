@@ -42,9 +42,9 @@ FACILITIES = [
         ],
         "pin": (53, 27),
         "images": [
-            ("classroom.png", "An AAEMS classroom with an interactive touch panel and whiteboard"),
+            ("opt/classroom-lesson-800.webp", "A primary classroom during a lesson"),
             ("values-caring.jpg", "A teacher leading primary students in a session at a classroom touch panel"),
-            ("classroom-3.png", "An AAEMS classroom with an interactive display"),
+            ("opt/media-unit-1600.webp", "Primary students reading and recording what they find during a lesson on media"),
         ],
     },
     {
@@ -127,7 +127,6 @@ FACILITIES = [
         "images": [
             ("swimming.jpg", "Students in the school swimming pool"),
             ("opt/pool-entrance-1600.webp", "The entrance to the school swimming pool"),
-            ("opt/drone-pool-1600.webp", "Drone view of the swimming pool building beside the school"),
         ],
     },
     {
@@ -178,23 +177,20 @@ FACILITIES = [
 # (file name, category, caption, alt) — same photographs and order as frontend/src/data/gallery.ts.
 # Paths are relative to frontend/public/images; "opt/…" are the resized WebP copies (no larger original kept).
 GALLERY = [
-    ('opt/drone-campus-2000.webp', 'aerial', 'The campus from the air', 'Drone view of the AAEMS building, its lawns and playing fields'),
+    ('opt/front-evening-1600.webp', 'aerial', 'The school in evening light', 'The front of the school in evening light, with farmland behind'),
     ('hero-aerial.jpg', 'aerial', 'The campus, seen from above', 'Aerial view of the AAEMS campus and its lawns'),
     ('opt/aerial-building-2400.webp', 'aerial', 'The school from the air', 'Aerial view of the AAEMS building, its lawn and flag-lined paths'),
     ('primary-years.jpg', 'learning', 'Reading together in the primary years', 'A primary student reading at a table'),
     ('opt/aerial-signboard-1600.webp', 'aerial', 'The main entrance from the air', "Aerial view of the main entrance, with the school's name above the porch"),
     ('opt/garden-gate-1600.webp', 'campus', 'Through the garden gates', 'White garden gates opening onto a stone path and lawn'),
     ('archery.jpg', 'sport', 'Archery on the grounds', 'Students watching an archer aim at a target'),
-    ('opt/aerial-front-lawn-1600.webp', 'aerial', 'The front lawn and approach', 'Aerial view of the school, its front lawn and the playing fields beside it'),
     ('opt/drone-grounds-1600.webp', 'aerial', 'The playing fields', 'Drone view of the lawn, tree-lined walk and playing fields'),
     ('activity-robotics.jpg', 'innovation', 'Building a robotics project', 'Students building a robotics project together'),
     ('opt/aerial-wing-lawn-1600.webp', 'aerial', 'The fenced lawn', 'Aerial view of a school wing and its fenced lawn'),
     ('opt/campus-courtyard-1600.webp', 'campus', 'Gardens between the wings', 'The school wings and gardens, seen from an upper floor'),
     ('hero-entrance.jpg', 'campus', 'The school entrance', 'The entrance of Ali Allana English Medium School'),
-    ('opt/aerial-plan-1600.webp', 'aerial', 'The campus from directly above', 'Top-down drone view of the school buildings, lawns and grounds'),
     ('opt/facade-sunlit-1600.webp', 'campus', 'Morning at the main building', 'The front of the main school building on a sunny morning'),
     ('seeding.jpg', 'farm', 'Sowing on the school farm', 'A student planting on the school farm'),
-    ('opt/aerial-fields-1600.webp', 'aerial', 'A school among the fields', 'Aerial view of the school building with farmland around it'),
     ('opt/pool-entrance-1600.webp', 'sport', 'The swimming pool', 'The entrance to the school swimming pool'),
     ('library-reading-room.jpg', 'learning', 'The library and reading room', 'Students choosing books in the school library'),
     ('opt/aerial-facade-1600.webp', 'aerial', 'The front porch', 'The front porch and balcony of the main building, seen from a drone'),
@@ -213,7 +209,6 @@ GALLERY = [
     ('swimming.jpg', 'sport', 'Swimming in the school pool', 'Students in the school swimming pool'),
     ('farming.jpg', 'farm', 'Preparing the beds on the organic farm', 'Students working the soil on the school farm'),
     ('ali-allana.jpg', 'campus', 'The main building', 'The main school building with flags along the approach'),
-    ('opt/building-sky-1600.webp', 'campus', 'The single-storey wing', 'A two-storey wing of the school with its covered walkway'),
     ('group-study.jpg', 'learning', 'Studying together', 'Students studying together in a circle'),
     ('physical-training.jpg', 'sport', 'Physical training', 'Students exercising on the school grounds'),
     ('opt/red-flag-walk-1600.webp', 'campus', 'Flags along the walk', 'Coloured flags along a walk lined with young trees'),
@@ -224,11 +219,11 @@ GALLERY = [
     ('boy-reading-book.jpg', 'learning', 'A love of books', 'A student reading a picture book'),
     ('opt/garden-upper-1600.webp', 'campus', 'The main building and garden', 'The main building and its garden, seen from an upper floor'),
     ('boxing-2.jpg', 'sport', 'Boxing training', 'Boxing training on campus'),
-    ('campus-wide.jpg', 'aerial', 'The campus and the fields around it', 'Aerial view of the campus and surrounding fields'),
     ('opt/path-upper-1600.webp', 'campus', 'Paths through the garden', 'Garden paths and frangipani trees, seen from an upper floor'),
-    ('classroom-3.png', 'learning', 'A smart classroom', 'An AAEMS classroom with an interactive display'),
     ('opt/facade-wide-1600.webp', 'campus', 'Arriving at school', 'The flag-lined drive leading to the main building'),
     ('opt/corridor-1600.webp', 'learning', 'A classroom corridor', 'An open corridor running past the classrooms'),
+    ('opt/pt-formation-1200.webp', 'sport', 'Morning physical training', 'Students exercising in formation on the school field'),
+    ('opt/media-unit-1600.webp', 'learning', 'A unit of inquiry on media', 'Primary students reading and recording what they find during a lesson on media'),
 ]
 
 # (title, section, posts) — the "Open Roles" table on the careers page, in page order.
@@ -236,13 +231,13 @@ VACANCIES = [
     ("PYP homeroom teacher", "primary", 5),
     ("PSPE teacher (personal, social and physical education)", "primary", 1),
     ("Arts teacher", "primary", 1),
-    ("Teacher librarian", "primary", 1),
+    ("Teacher librarian (Primary)", "primary", 1),
     ("Head of Department, English", "secondary", 1),
     ("English teacher", "secondary", 1),
     ("Humanities teacher", "secondary", 1),
     ("Mathematics teacher and Head of Department", "secondary", 1),
     ("Computer Science teacher", "secondary", 1),
-    ("Teacher librarian", "secondary", 1),
+    ("Teacher librarian (Secondary)", "secondary", 1),
     ("IT administrator (servers, network, security)", "operations", 1),
     ("HR officer", "operations", 1),
     ("Accountant", "operations", 1),
@@ -294,8 +289,8 @@ FAQS = [
     (
         "why-ib",
         "Is the IB a foreign curriculum?",
-        "The framework was designed in Geneva and is used in over 160 countries, including 273 schools in "
-        "India since 1976. But the PYP has no fixed content of its own: what children inquire into is "
+        "The framework was designed in Geneva and is used in over 160 countries, including 273 IB World Schools "
+        "in India, where the first opened in 1976. But the PYP has no fixed content of its own: what children inquire into is "
         "decided by the school, in its own context. Our units of inquiry are about Akkalkuwa, Maharashtra "
         "and India before they are about anywhere else. The IB supplies the way of learning; the world "
         "the children learn about is their own.",
@@ -316,8 +311,7 @@ FAQS = [
         "Grades 6–10 follow the Maharashtra State Board, and children sit the board examination as "
         "before. The PYP years are designed to make them stronger for it: children who have learned to "
         "read closely, reason, write clearly and manage their own learning do better in examinations, not "
-        "worse. The IB’s research on PYP schools in Australia and New Zealand found higher reading and "
-        "numeracy results than comparable schools.",
+        "worse.",
     ),
     (
         "why-ib",

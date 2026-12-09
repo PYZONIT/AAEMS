@@ -325,6 +325,9 @@
 .cta__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .cta__arch { aspect-ratio: 4 / 5; border-radius: 50vw 50vw 0 0; }
 .cta__arch img { height: 118%; }
+/* A squarer arch for landscape photographs, so more of their width shows */
+.cta__arch--wide { aspect-ratio: 1 / 1; }
+.cta__arch--wide img { height: 110%; }
 .cta__ornament {
   position: absolute;
   right: -8rem; bottom: -10rem;
@@ -507,7 +510,7 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -768,7 +771,7 @@
   /* Places become a swipeable row */
   ul.cp-places { display: flex; gap: 0.6rem; margin-inline: calc(var(--gutter) * -1); padding: 0.5rem var(--gutter) 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
   .cp-places li { flex: 0 0 9rem; scroll-snap-align: start; }
-  .cp-map__pin { padding: 0.5rem 0.8rem 0.5rem 0.6rem; font-size: 0.7rem; }
+  .cp-map__pin { padding: 0.5rem 0.8rem 0.5rem 0.6rem; font-size: 0.75rem; }
   .cp-map__pin strong { font-size: 0.82rem; }
   .cp-map__pin > span:last-child { max-width: 13rem; }
 }
@@ -815,7 +818,7 @@
 .bv-invite__card::before { content: ""; position: absolute; inset: 0.45rem; border: 1px solid rgba(161, 126, 58, 0.35); border-radius: 13px; pointer-events: none; }
 @media (hover: hover) { .bv-invite:hover .bv-invite__card { transform: rotate(0deg) translateY(-6px); } }
 .bv-invite__emblem { width: 2.4rem; height: auto; }
-.bv-invite__kicker { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-700); }
+.bv-invite__kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-700); }
 .bv-invite__title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.3; color: var(--forest-800); }
 .bv-invite__rows { display: grid; gap: 0.3rem; margin: 0.25rem 0; padding-top: 0.6rem; border-top: 1px dashed var(--line-strong); }
 .bv-invite__rows > div { display: grid; grid-template-columns: 3.6rem 1fr; gap: 0.5rem; font-size: 0.85rem; }
@@ -839,7 +842,7 @@
 .bv-steps li { position: relative; display: grid; grid-template-columns: 3.1rem 1fr; gap: 1rem; align-items: start; padding: 0.8rem 0; }
 .bv-steps__icon { position: relative; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 50%; background: linear-gradient(145deg, var(--gold-300), var(--gold-500)); color: var(--forest-900); box-shadow: 0 0 0 5px var(--forest-900); }
 .bv-steps__icon svg { width: 1.45rem; height: 1.45rem; }
-.bv-steps__num { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-300); }
+.bv-steps__num { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-300); }
 .bv-steps h3 { margin-top: 0.15rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--on-dark); }
 .bv-steps li p:last-child { margin-top: 0.2rem; font-size: 0.93rem; line-height: 1.55; color: var(--on-dark-muted); }
 .bv-book__status { display: flex; gap: 0.8rem; align-items: flex-start; padding: 1rem 1.15rem; border-radius: 14px; background: rgba(214, 188, 133, 0.1); box-shadow: inset 0 0 0 1px rgba(214, 188, 133, 0.3); font-size: 0.92rem; line-height: 1.55; color: var(--on-dark-muted); }
@@ -898,7 +901,7 @@
 .bv-contacts { display: grid; gap: 0.6rem; width: 100%; font-style: normal; }
 .bv-contacts a { display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem; border-radius: 14px; background: var(--ivory-50); border: 1px solid var(--line); font-family: var(--font-display); font-weight: 650; color: var(--forest-800); transition: border-color 0.3s, transform 0.35s var(--ease-out); }
 .bv-contacts a > span:last-child { display: grid; }
-.bv-contacts small { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.bv-contacts small { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
 .bv-contacts__icon { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--sage-100); color: var(--forest-700); }
 .bv-contacts__icon .i { width: 1.1rem; height: 1.1rem; }
 @media (hover: hover) { .bv-contacts a:hover { border-color: var(--gold-500); transform: translateX(4px); } }
@@ -1036,11 +1039,11 @@
 
   /* Map and contacts */
   .bv-map { aspect-ratio: 4 / 3.2; border-radius: 20px; }
-  .bv-map figcaption { left: 0.6rem; right: 0.6rem; bottom: 0.6rem; padding: 0.6rem 0.7rem; gap: 0.6rem; font-size: 0.74rem; }
+  .bv-map figcaption { left: 0.6rem; right: 0.6rem; bottom: 0.6rem; padding: 0.6rem 0.7rem; gap: 0.6rem; font-size: 0.75rem; }
   .bv-map figcaption strong { font-size: 0.86rem; }
   .bv-map__go { padding: 0.45rem 0.75rem; font-size: 0.8rem; }
   .bv-contacts a { padding: 0.7rem 0.85rem; font-size: 0.92rem; }
-  .bv-contacts small { font-size: 0.64rem; }
+  .bv-contacts small { font-size: 0.75rem; }
 }
 /* Tablets: words beside the invitation; the form beside the steps */
 @media (min-width: 700px) and (max-width: 899px) {
@@ -1054,3 +1057,26 @@
   .bv-invite__rows > div { font-size: 0.78rem; }
   .bv-find__grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 }
+
+/* ---- About: quotation in Our Story (Launch Handbook A14) ------------------- */
+.story__quote { margin: 0.4rem 0 0.2rem; padding-left: 1.1rem; border-left: 2px solid var(--gold-500); }
+.story__quote blockquote { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: 600; line-height: 1.35; color: var(--forest-800); }
+.story__quote figcaption { margin-top: 0.35rem; font-size: 0.875rem; color: var(--ink-2); }
+
+/* ---- About: message from the Director (H4) ---------------------------------- */
+.director__inner { max-width: 46rem; }
+.director__inner h2 { margin-block: 0.6rem 1.6rem; }
+.director__text { display: grid; gap: 1rem; font-size: 1rem; line-height: 1.6; color: var(--ink-2); }
+.director__text .lead { color: var(--ink); }
+.director__sign { display: grid; gap: 0.15rem; margin-top: 0.8rem; padding-top: 1.1rem; border-top: 1px solid var(--line, rgba(0, 0, 0, 0.1)); font-size: 0.875rem; }
+.director__sign strong { font-size: 1.05rem; color: var(--forest-800); }
+
+/* ---- Privacy and other plain text pages --------------------------------------- */
+.legal { padding-top: calc(var(--header-h) + clamp(2rem, 6vh, 4rem)); }
+.legal__inner { max-width: 46rem; }
+.legal h1 { margin-block: 1rem 1.25rem; font-size: var(--fs-h1); }
+.legal h2 { margin-top: 2.25rem; margin-bottom: 0.6rem; font-size: var(--fs-h3); }
+.legal p, .legal li { font-size: 1rem; line-height: 1.6; color: var(--ink-2); }
+.legal .lead { font-size: var(--fs-lead); color: var(--ink); }
+.legal ul { display: grid; gap: 0.6rem; padding-left: 1.2rem; list-style: disc; }
+.legal a { color: var(--forest-700); text-decoration: underline; text-underline-offset: 2px; }

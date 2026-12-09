@@ -1,7 +1,7 @@
 /* ==========================================================================
    AAEMS — Shared components
    Buttons · links · header & navigation · footer · form fields · lightbox ·
-   cursor · loader. Used by every page.
+   cursor. Used by every page.
    ========================================================================== */
 
 /* ---- Icons ------------------------------------------------------------ */
@@ -135,7 +135,7 @@
   background: linear-gradient(currentColor, currentColor) left 100% / 100% 1px no-repeat;
   transition: color 0.3s;
 }
-@media (hover: hover) { .text-link:hover { color: var(--gold-500); } }
+@media (hover: hover) { .text-link:hover { color: var(--gold-700); } }
 
 /* ---- Scroll progress -------------------------------------------------- */
 .scroll-progress {
@@ -460,7 +460,7 @@
   margin-top: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--line-light);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.7;
   letter-spacing: 0.14em;
@@ -506,7 +506,7 @@
   border-top: 1px solid var(--line-light);
   font-size: 0.8rem;
 }
-.footer-bottom__motto { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.7rem; color: var(--gold-300); }
+.footer-bottom__motto { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; color: var(--gold-300); }
 /* Who designed and built the site: quiet, so it never competes with the school */
 .footer-credit { color: var(--on-dark-muted); }
 .footer-credit a { color: var(--ivory-50); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 3px; transition: color 0.2s, text-decoration-color 0.2s; }
@@ -529,7 +529,7 @@
 .field { display: grid; gap: 0.35rem; align-content: start; }
 .field label,
 .field__label {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -624,7 +624,7 @@
 .select__group-label {
   display: block;
   padding: 0.45rem 0.7rem 0.25rem;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -735,7 +735,7 @@
   border-radius: 50%;
   background: var(--gold-500);
   color: transparent;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -747,87 +747,6 @@
 .cursor.is-hidden .cursor__inner { transform: scale(0); }
 @media (hover: hover) and (pointer: fine) {
   .has-motion .cursor { display: block; }
-}
-
-/* ---- Loader (intro + page-to-page transition) -------------------------- */
-.loader {
-  --load: 0;
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-curtain);
-  display: none;
-  place-items: center;
-  background:
-    radial-gradient(circle at 50% 45%, rgba(31, 107, 81, 0.55), transparent 55%),
-    var(--forest-900);
-  color: var(--ivory-50);
-  overflow: hidden;
-}
-/* Everything fades and rises in once, in order */
-.loader__center { display: grid; justify-items: center; gap: 0.9rem; text-align: center; padding-inline: var(--gutter); }
-.loader__center > * { animation: loader-in 0.9s var(--ease-out) both; }
-.loader__name { animation-delay: 0.25s !important; }
-.loader__motto { animation-delay: 0.4s !important; }
-.loader__progress { animation-delay: 0.55s !important; }
-@keyframes loader-in { from { opacity: 0; transform: translateY(14px); } }
-
-.loader__emblem {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: clamp(7.5rem, 14vw, 9.5rem);
-  aspect-ratio: 1;
-  margin-bottom: 0.6rem;
-}
-.loader__emblem img { position: relative; width: 82%; height: auto; }
-/* A soft gold glow that breathes behind the emblem */
-.loader__halo {
-  position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(214, 188, 133, 0.28), transparent 70%);
-  animation: loader-breathe 2.4s var(--ease-in-out) infinite alternate;
-}
-@keyframes loader-breathe { from { transform: scale(0.85); opacity: 0.6; } to { transform: scale(1.1); opacity: 1; } }
-
-.loader__name {
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--on-dark);
-}
-.loader__motto {
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold-300);
-}
-.loader__progress { display: flex; align-items: center; gap: 0.85rem; margin-top: 1.4rem; }
-.loader__bar { position: relative; width: clamp(9rem, 18vw, 13rem); height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
-.loader__bar span { position: absolute; inset: 0; background: linear-gradient(90deg, var(--gold-500), var(--gold-300)); transform: scaleX(var(--load)); transform-origin: left center; }
-.loader__count {
-  min-width: 2.6rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-align: left;
-  color: var(--on-dark-muted);
-}
-/* On a page-to-page curtain the count is blank: hide the progress row */
-.loader__count:empty { display: none; }
-.loader__progress:has(.loader__count:empty) { visibility: hidden; }
-.js .loader {
-  display: grid;
-  /* Failsafe: never trap the page behind the loader if scripts stall */
-  animation: loader-failsafe 0.8s var(--ease-in-out) 5s forwards;
-}
-.js.is-loaded:not(.has-motion) .loader { display: none; }
-.js.has-motion .loader { animation: none; }
-@keyframes loader-failsafe { to { transform: translate3d(0, -101%, 0); visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) {
-  .js .loader { display: none; }
 }
 
 /* ==========================================================================
@@ -844,7 +763,7 @@
     bottom: calc(0.75rem + env(safe-area-inset-bottom));
     z-index: calc(var(--z-header) - 1);
     display: grid;
-    grid-template-columns: 1fr 1.5fr 1fr;
+    grid-template-columns: 1fr 1.6fr 1fr 1fr;
     gap: 0.35rem;
     padding: 0.35rem;
     border-radius: 20px;
@@ -862,12 +781,12 @@
     gap: 0.15rem;
     padding: 0.5rem 0.25rem;
     border-radius: 15px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: var(--on-dark);
   }
   .mbar__item svg { width: 1.3rem; height: 1.3rem; color: var(--gold-300); }
-  .mbar__item--main { grid-auto-flow: column; align-items: center; gap: 0.5rem; background: var(--gold-300); color: var(--forest-900); font-size: 0.88rem; }
+  .mbar__item--main { grid-auto-flow: column; align-items: center; gap: 0.5rem; background: var(--gold-300); color: var(--forest-900); font-size: 0.8125rem; }
   .mbar__item--main svg { color: var(--forest-900); }
   .mbar__item:active { transform: scale(0.96); }
   /* Keep the last of the footer clear of the bar */
@@ -894,7 +813,7 @@
   .primary-nav__quick a { display: flex; align-items: center; gap: 0.6rem; min-width: 0; padding: 0.75rem 0.8rem; border-radius: 14px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px var(--line-light); color: var(--ivory-50); }
   .primary-nav__quick .i { flex: none; width: 1.1rem; height: 1.1rem; color: var(--gold-300); }
   .primary-nav__quick span { display: grid; min-width: 0; font-size: 0.85rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .primary-nav__quick small { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-muted); }
+  .primary-nav__quick small { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-muted); }
   .primary-nav__foot { gap: 0.75rem; margin-top: 1.75rem; padding-top: 0; }
 }
 @media (max-width: 599px) {
@@ -913,13 +832,13 @@
   .footer-brand p { margin-top: 0; font-size: 0.86rem; line-height: 1.55; }
   .footer-motto { margin-top: 0; font-size: 1rem; }
   .footer-tagline { grid-column: 1 / -1; margin-top: 0.5rem; }
-  .footer-col h2 { margin-bottom: 0.6rem; font-size: 0.68rem; }
+  .footer-col h2 { margin-bottom: 0.6rem; font-size: 0.75rem; }
   .footer-col ul { gap: 0; }
   .footer-col a { font-size: 0.9rem; padding-block: 0.4rem; }
   /* Get in touch sits beside Admissions, so no column is left empty */
   .footer-contact { grid-column: auto; font-size: 0.84rem; line-height: 1.55; }
   .footer-contact address { gap: 0.6rem; }
-  .footer-brand .footer-tagline { font-size: 0.64rem; line-height: 1.7; letter-spacing: 0.12em; }
+  .footer-brand .footer-tagline { font-size: 0.75rem; line-height: 1.7; letter-spacing: 0.12em; }
   .footer-brand .footer-motto { font-size: 1rem; }
   .footer-ib { grid-template-columns: auto 1fr; gap: 1rem; align-items: start; padding-block: 1.5rem; font-size: 0.78rem; line-height: 1.6; }
   .footer-ib img { width: 3.5rem; }

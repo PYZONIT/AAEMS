@@ -13,13 +13,13 @@ export const galleryCategories: { id: GalleryCategory; label: string }[] = [
 
 export const gallery: GalleryItem[] = [
   {
-    "full": "/images/opt/drone-campus-2000.webp",
-    "thumb": "/images/opt/drone-campus-800.webp",
+    "full": "/images/opt/front-evening-1600.webp",
+    "thumb": "/images/opt/front-evening-800.webp",
     "category": "aerial",
-    "caption": "The campus from the air",
-    "alt": "Drone view of the AAEMS building, its lawns and playing fields",
-    "width": 2000,
-    "height": 1500
+    "caption": "The school in evening light",
+    "alt": "The front of the school in evening light, with farmland behind",
+    "width": 1600,
+    "height": 900
   },
   {
     "full": "/images/opt/hero-aerial-1500.webp",
@@ -76,15 +76,6 @@ export const gallery: GalleryItem[] = [
     "height": 400
   },
   {
-    "full": "/images/opt/aerial-front-lawn-1600.webp",
-    "thumb": "/images/opt/aerial-front-lawn-800.webp",
-    "category": "aerial",
-    "caption": "The front lawn and approach",
-    "alt": "Aerial view of the school, its front lawn and the playing fields beside it",
-    "width": 1600,
-    "height": 900
-  },
-  {
     "full": "/images/opt/drone-grounds-1600.webp",
     "thumb": "/images/opt/drone-grounds-800.webp",
     "category": "aerial",
@@ -130,15 +121,6 @@ export const gallery: GalleryItem[] = [
     "height": 1000
   },
   {
-    "full": "/images/opt/aerial-plan-1600.webp",
-    "thumb": "/images/opt/aerial-plan-800.webp",
-    "category": "aerial",
-    "caption": "The campus from directly above",
-    "alt": "Top-down drone view of the school buildings, lawns and grounds",
-    "width": 1600,
-    "height": 900
-  },
-  {
     "full": "/images/opt/facade-sunlit-1600.webp",
     "thumb": "/images/opt/facade-sunlit-800.webp",
     "category": "campus",
@@ -155,15 +137,6 @@ export const gallery: GalleryItem[] = [
     "alt": "A student planting on the school farm",
     "width": 600,
     "height": 400
-  },
-  {
-    "full": "/images/opt/aerial-fields-1600.webp",
-    "thumb": "/images/opt/aerial-fields-800.webp",
-    "category": "aerial",
-    "caption": "A school among the fields",
-    "alt": "Aerial view of the school building with farmland around it",
-    "width": 1600,
-    "height": 900
   },
   {
     "full": "/images/opt/pool-entrance-1600.webp",
@@ -328,15 +301,6 @@ export const gallery: GalleryItem[] = [
     "height": 974
   },
   {
-    "full": "/images/opt/building-sky-1600.webp",
-    "thumb": "/images/opt/building-sky-800.webp",
-    "category": "campus",
-    "caption": "The single-storey wing",
-    "alt": "A two-storey wing of the school with its covered walkway",
-    "width": 1600,
-    "height": 1204
-  },
-  {
     "full": "/images/opt/group-study-600.webp",
     "thumb": "/images/opt/group-study-600.webp",
     "category": "learning",
@@ -427,15 +391,6 @@ export const gallery: GalleryItem[] = [
     "height": 400
   },
   {
-    "full": "/images/opt/campus-wide-1536.webp",
-    "thumb": "/images/opt/campus-wide-800.webp",
-    "category": "aerial",
-    "caption": "The campus and the fields around it",
-    "alt": "Aerial view of the campus and surrounding fields",
-    "width": 1536,
-    "height": 531
-  },
-  {
     "full": "/images/opt/path-upper-1600.webp",
     "thumb": "/images/opt/path-upper-800.webp",
     "category": "campus",
@@ -443,15 +398,6 @@ export const gallery: GalleryItem[] = [
     "alt": "Garden paths and frangipani trees, seen from an upper floor",
     "width": 1600,
     "height": 1067
-  },
-  {
-    "full": "/images/opt/classroom-3-500.webp",
-    "thumb": "/images/opt/classroom-3-500.webp",
-    "category": "learning",
-    "caption": "A smart classroom",
-    "alt": "An AAEMS classroom with an interactive display",
-    "width": 500,
-    "height": 325
   },
   {
     "full": "/images/opt/facade-wide-1600.webp",
@@ -470,5 +416,23 @@ export const gallery: GalleryItem[] = [
     "alt": "An open corridor running past the classrooms",
     "width": 1600,
     "height": 1067
+  },
+  {
+    "full": "/images/opt/pt-formation-1200.webp",
+    "thumb": "/images/opt/pt-formation-600.webp",
+    "category": "sport",
+    "caption": "Morning physical training",
+    "alt": "Students exercising in formation on the school field",
+    "width": 1200,
+    "height": 675
+  },
+  {
+    "full": "/images/opt/media-unit-1600.webp",
+    "thumb": "/images/opt/media-unit-600.webp",
+    "category": "learning",
+    "caption": "A unit of inquiry on media",
+    "alt": "Primary students reading and recording what they find during a lesson on media",
+    "width": 1600,
+    "height": 1201
   }
 ];

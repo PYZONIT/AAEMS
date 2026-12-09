@@ -61,6 +61,7 @@ APPLICATION = {
     MEDIA_ROOT=TEMP_ROOT / "media",
     PRIVATE_MEDIA_ROOT=TEMP_ROOT / "private",
     NOTIFY_EMAIL="office@example.com",
+    CAREERS_EMAIL="careers@example.com",
 )
 class IntakeTestCase(TestCase):
     def setUp(self):
@@ -189,6 +190,8 @@ class JobApplicationTests(IntakeTestCase):
         self.assertEqual(application.resume_original_name, "My CV.pdf")
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].attachments, [])
+        # Applications go to the recruitment address, not the office
+        self.assertEqual(mail.outbox[0].to, ["careers@example.com"])
 
     def test_resume_is_stored_privately_under_a_random_name(self):
         self.apply(SimpleUploadedFile("My CV.pdf", PDF_BYTES, PDF_TYPE))

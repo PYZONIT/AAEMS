@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import type { ReactNode } from "react";
 import { Ast, Editorial, SectionHead, delay } from "@/components/Blocks";
 import FitCheck from "@/components/careers/FitCheck";
@@ -11,13 +12,7 @@ import { recruitingYear, vacancies as localVacancies, vacancySections } from "@/
 import { contact } from "@/data/site";
 import { getVacancies } from "@/lib/cms";
 
-export const metadata: Metadata = {
-  title: "Careers — Build the Impossible",
-  description:
-    "Careers at Ali Allana English Medium School, Akkalkuwa. Build the impossible. Become the exceptional. Teaching and operations roles for educators who would rather build a school than inherit one.",
-  alternates: { canonical: "/careers" },
-  openGraph: { url: "/careers", title: "Careers — Build the Impossible. Become the Exceptional." },
-};
+export const metadata: Metadata = pageMeta("/careers", "Careers", "Teaching and operations posts at Ali Allana English Medium School, Akkalkuwa, for people who would rather build a school than inherit one. See the roles.");
 
 /* Line drawings, 24×24 */
 const I = {
@@ -86,7 +81,7 @@ const tests = [
   "You would rather build something than inherit it.",
 ];
 
-const applyEmail = `mailto:${contact.email}?subject=Application`;
+const applyEmail = `mailto:${contact.careersEmail}?subject=Application`;
 
 export default async function CareersPage() {
   // Open roles come from the CMS when it is connected; otherwise the list published on the official site
@@ -110,7 +105,7 @@ export default async function CareersPage() {
               Build the impossible. <em>Become the exceptional.</em>
             </h1>
             <p className="cr-hero__lead" data-intro>
-              We are building a world-class school in a small town in the tribal belt of Maharashtra. We are looking for a few people who would rather build a school than inherit one.
+              We are building a school of real quality in Akkalkuwa, a small town in the tribal belt of Maharashtra. We are looking for a few people who would rather build a school than inherit one.
             </p>
             <div className="cr-hero__actions" data-intro>
               <a className="btn" href="#roles" data-magnetic>Open Roles <Icon name="arrow" /></a>
@@ -125,7 +120,7 @@ export default async function CareersPage() {
 
           <figure className="cr-card" data-intro>
             <div className="cr-card__photo">
-              <Photo name="hero-aerial" alt="The AAEMS campus from the air" sizes="(min-width: 900px) 40vw, 92vw" position="50% 55%" priority />
+              <Photo name="sunrise-fields" sizes="(min-width: 900px) 40vw, 92vw" position="40% 50%" priority />
               <span className="cr-card__stamp" aria-hidden="true">
                 <GrowthMark />
                 <small>AAEMS</small>
@@ -211,7 +206,7 @@ export default async function CareersPage() {
               We would rather you decide against us now than leave in a year.
             </p>
             <ul className="cr-facts" data-reveal style={delay(160)}>
-              <li><strong>~4 hours</strong> to the nearest airport</li>
+              <li><strong>~3 hours</strong> to the nearest airport</li>
               <li><strong>~₹1,000</strong> a month, what most families pay</li>
               <li><strong>Grades 1–5</strong> moving to the IB PYP, as a Candidate School<Ast /></li>
             </ul>
@@ -351,7 +346,7 @@ export default async function CareersPage() {
               <p>
                 Email{" "}
                 <a className="text-link" href={applyEmail}>
-                  {contact.email}
+                  {contact.careersEmail}
                 </a>{" "}
                 with the role in the subject line and three things: your CV; a clear note explaining why you want to work with us — this school, in this place, at this moment; and a link to a recorded demonstration lesson in your area of expertise. For Arts and PSPE roles, send a link to your portfolio instead of a lesson.
               </p>

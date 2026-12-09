@@ -236,7 +236,7 @@ class SeedContentTests(ApiTestCase):
         self.assertEqual(
             self.counts(),
             {
-                "SiteSettings": 1, "Facility": 7, "FacilityImage": 23, "GalleryImage": 51,
+                "SiteSettings": 1, "Facility": 7, "FacilityImage": 22, "GalleryImage": 47,
                 "Vacancy": 13, "Event": 101, "FAQ": 12, "ContentBlock": 0,
             },
         )
@@ -279,12 +279,12 @@ class SeedContentTests(ApiTestCase):
             [image["image"].rsplit("/", 1)[-1] for image in data["sports-grounds"]["images"]],
             ["drone-grounds-1600.webp", "archery.jpg", "boxing.jpg", "physical-training.jpg", "archery-2.jpg", "boxing-2.jpg"],
         )
-        self.assertEqual([len(item["images"]) for item in data.values()], [3, 3, 3, 6, 3, 2, 3])
+        self.assertEqual([len(item["images"]) for item in data.values()], [3, 3, 3, 6, 2, 2, 3])
 
     def test_gallery_is_seeded_in_order(self):
         self.seed()
         data = self.get("gallery/").json()
-        self.assertEqual(len(data), 51)
+        self.assertEqual(len(data), 47)
         self.assertEqual(
             [(item["image"].rsplit("/", 1)[-1], item["category"], item["caption"], item["alt"]) for item in data],
             [(name.rsplit("/", 1)[-1], *rest) for name, *rest in GALLERY],
@@ -298,7 +298,7 @@ class SeedContentTests(ApiTestCase):
         counts = self.counts()
         files = sorted(path.name for path in (TEMP_ROOT / "media" / "facilities").iterdir())
         second = self.seed()
-        self.assertIn("208 created", first)
+        self.assertIn("203 created", first)
         self.assertIn("0 created, 0 updated", second)
         self.assertEqual(self.counts(), counts)
         self.assertEqual(sorted(path.name for path in (TEMP_ROOT / "media" / "facilities").iterdir()), files)

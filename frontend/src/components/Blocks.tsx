@@ -229,7 +229,7 @@ export function Faq({ items }: { items: { question: string; answer: ReactNode }[
 }
 
 /* ---- Closing call to action ------------------------------------------------- */
-export function Cta({ eyebrow, title, text, actions, image, imagePosition }: { eyebrow: string; title: ReactNode; text: ReactNode; actions: Action[]; image?: ImageKey; imagePosition?: string }) {
+export function Cta({ eyebrow, title, text, actions, image, imagePosition, wideArch }: { eyebrow: string; title: ReactNode; text: ReactNode; actions: Action[]; image?: ImageKey; imagePosition?: string; wideArch?: boolean }) {
   return (
     <section className="section cta surface-forest">
       <GrowthMark className="cta__ornament" ring />
@@ -249,7 +249,7 @@ export function Cta({ eyebrow, title, text, actions, image, imagePosition }: { e
           </div>
         </div>
         {image ? (
-          <div className="cta__arch frame" data-reveal="wipe">
+          <div className={`cta__arch frame${wideArch ? " cta__arch--wide" : ""}`} data-reveal="wipe">
             <Photo name={image} position={imagePosition} sizes="(min-width: 860px) 30vw, 0px" parallax />
           </div>
         ) : null}

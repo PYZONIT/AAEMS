@@ -362,7 +362,7 @@
 
 /* ---- The PYP as a cycle ---------------------------------------------------- */
 .acx-cycle { margin-top: clamp(3rem, 6vw, 5rem); }
-.acx-cycle__label { margin-bottom: 1.25rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-300); }
+.acx-cycle__label { margin-bottom: 1.25rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-300); }
 .acx-cycle__list { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.9rem, 1.6vw, 1.4rem); padding: 0; list-style: none; }
 .acx-cycle__step {
   position: relative;
@@ -417,7 +417,7 @@
   box-shadow: 0 20px 44px -36px rgba(6, 34, 24, 0.5);
   transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
 }
-.acx-theme--sand { --tone: #a17e3a; --tone-bg: #f6efdc; }
+.acx-theme--sand { --tone: #85662a; --tone-bg: #f6efdc; }
 .acx-theme--lilac { --tone: #6b5aa3; --tone-bg: #eeebf7; }
 .acx-theme--sky { --tone: #3c6f9e; --tone-bg: #e6eff8; }
 .acx-theme--peach { --tone: #b86a3c; --tone-bg: #f9ece3; }
@@ -442,7 +442,7 @@
   font-weight: 600;
   color: var(--forest-800);
 }
-.acx-theme__ask span { font-family: var(--font-sans); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tone); }
+.acx-theme__ask span { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tone); }
 @media (max-width: 999px) { .acx-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 599px) { .acx-themes { grid-template-columns: 1fr; } }
 
@@ -635,7 +635,7 @@
 }
 /* A swipe hint for the themes on phones */
 .acx-themes-hint { display: none; }
-@media (max-width: 599px) { .acx-themes-hint { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-700); } .acx-themes-hint .i { width: 0.9rem; height: 0.9rem; animation: nudge 1.6s var(--ease-in-out) infinite; } }
+@media (max-width: 599px) { .acx-themes-hint { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-700); } .acx-themes-hint .i { width: 0.9rem; height: 0.9rem; animation: nudge 1.6s var(--ease-in-out) infinite; } }
 
 /* Tablets */
 @media (min-width: 600px) and (max-width: 899px) {

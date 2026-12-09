@@ -122,6 +122,8 @@ CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
 
 # --- Email ---
 NOTIFY_EMAIL = env_str("NOTIFY_EMAIL", "info@aaems.in")
+# Job applications go to the recruitment address, not the office (Launch Handbook A7)
+CAREERS_EMAIL = env_str("CAREERS_EMAIL", "careers@aaems.in")
 DEFAULT_FROM_EMAIL = env_str("DEFAULT_FROM_EMAIL", "AAEMS website <no-reply@aaems.in>")
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 EMAIL_HOST = env_str("EMAIL_HOST")

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import type { ReactNode } from "react";
 import { Cta, SectionHead, delay } from "@/components/Blocks";
 import CopyButton from "@/components/CopyButton";
@@ -8,12 +9,7 @@ import SiteScripts from "@/components/SiteScripts";
 import ContactForm from "@/components/forms/ContactForm";
 import { contact, school } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Contact Ali Allana English Medium School, Akkalkuwa, Dist. Nandurbar, Maharashtra — phone, email and how to arrange a visit.",
-  alternates: { canonical: "/contact" },
-  openGraph: { url: "/contact", title: "Contact Us — AAEMS" },
-};
+export const metadata: Metadata = pageMeta("/contact", "Contact Us", "Contact Ali Allana English Medium School in Akkalkuwa, Nandurbar district, Maharashtra: phone, WhatsApp, email, office hours and how to reach the school.");
 
 /* Line drawings, 24×24 */
 const I = {
@@ -71,6 +67,10 @@ export default function ContactPage() {
                   <CopyButton value={p.label.replace(/\s/g, "")} label="phone number" />
                 </p>
               ))}
+              <p className="ctx-way__note">{contact.officeHours}</p>
+              <a className="btn btn--sm ctx-way__wa" href={contact.whatsapp.href} target="_blank" rel="noopener">
+                Chat on WhatsApp <Icon name="arrow" />
+              </a>
             </div>
             <div className="ctx-way" data-intro>
               <span className="ctx-way__icon"><Icon name="mail" /></span>
@@ -157,6 +157,7 @@ export default function ContactPage() {
             }
             lead="AAEMS is in Akkalkuwa, in the Nandurbar district of Maharashtra — a quiet, green setting for focused learning."
           />
+          <div className="ctx-map__grid">
           <div className="ctx-map__frame" data-reveal>
             <iframe
               src={contact.mapsEmbed}
@@ -176,6 +177,21 @@ export default function ContactPage() {
               </a>
             </div>
           </div>
+          {/* Launch Handbook H6 */}
+          <div className="ctx-reach" data-reveal>
+            <h3>How to reach us</h3>
+            <p>The school is in Akkalkuwa, in Nandurbar district of Maharashtra, close to the Gujarat border.</p>
+            <ul>
+              <li><strong>By road from Gujarat:</strong> Akkalkuwa is about 120 km from Ankleshwar, a drive of about two hours.</li>
+              <li><strong>By train:</strong> the nearest railway station is Nandurbar, on the Surat-Bhusawal line. From there the school is about 55 km, roughly an hour and a half by taxi or bus.</li>
+              <li><strong>By bus:</strong> State transport buses of Maharashtra and Gujarat stop at Akkalkuwa bus stand, with services from Nandurbar and Surat.</li>
+              <li><strong>By air:</strong> the nearest airport is Surat, about three hours by road.</li>
+            </ul>
+            <p>
+              Please call the school office before you set out, so that someone is ready to receive you: <a href={contact.phones[0].href}>{contact.phones[0].label}</a>.
+            </p>
+          </div>
+          </div>
         </div>
       </section>
 
@@ -191,8 +207,9 @@ export default function ContactPage() {
           { label: "Admissions", href: "/admissions" },
           { label: "Learn About AAEMS", href: "/about" },
         ]}
-        image="facade-wide"
-        imagePosition="50% 45%"
+        image="entrance-closer"
+        imagePosition="50% 40%"
+        wideArch
       />
       <SiteScripts />
     </>

@@ -1,7 +1,6 @@
 import Icon from "./Icon";
-import { school } from "@/data/site";
 
-/** Icon sprite, intro/transition curtain and scroll progress bar. Sits before the header. */
+/** Icon sprite and scroll progress bar. Sits before the header. */
 export function ChromeTop() {
   return (
     <>
@@ -16,20 +15,6 @@ export function ChromeTop() {
         <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1" /><path d="M3.5 10h17M8 3v4M16 3v4" /></symbol>
       </svg>
 
-      <div className="loader" aria-hidden="true" data-loader>
-        <div className="loader__center">
-          <div className="loader__emblem">
-            <span className="loader__halo" />
-            <img src="/images/logo-emblem-light.svg" alt="" width="96" height="98" />
-          </div>
-          <p className="loader__name">{school.name}</p>
-          <p className="loader__motto">Where Knowledge Meets Character</p>
-          <div className="loader__progress">
-            <span className="loader__bar"><span /></span>
-            <span className="loader__count" data-loader-count>0</span>
-          </div>
-        </div>
-      </div>
       <div className="scroll-progress" aria-hidden="true" data-progress></div>
     </>
   );

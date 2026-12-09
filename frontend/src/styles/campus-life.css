@@ -129,7 +129,7 @@
   transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
 }
 .clx-area--blue { --tone: #3c6f9e; --tone-bg: #e6eff8; }
-.clx-area--gold { --tone: #a17e3a; --tone-bg: #f6efdc; }
+.clx-area--gold { --tone: #85662a; --tone-bg: #f6efdc; }
 .clx-area--teal { --tone: #1f7d7a; --tone-bg: #dff1ef; }
 @media (hover: hover) {
   .clx-area:hover { transform: translateY(-5px); box-shadow: 0 30px 60px -36px rgba(6, 34, 24, 0.55); }
@@ -140,7 +140,7 @@
 .clx-area__badge { position: absolute; left: 1.25rem; bottom: 1.25rem; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 16px; background: var(--tone); color: #fff; border: 3px solid var(--ivory-50); box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.5); }
 .clx-area__badge svg { width: 1.5rem; height: 1.5rem; }
 .clx-area__body { display: flex; flex-direction: column; gap: 0.75rem; flex: 1; padding: 1.5rem clamp(1.3rem, 2.4vw, 2rem) clamp(1.4rem, 2.4vw, 2rem); }
-.clx-area__eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tone); }
+.clx-area__eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tone); }
 .clx-area h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 700; line-height: 1.15; color: var(--forest-800); }
 .clx-area h3 em { color: var(--tone); }
 .clx-area__text { font-size: 0.95rem; line-height: 1.65; color: var(--text-muted); }
@@ -169,7 +169,7 @@
 .clx-spaces a { display: grid; gap: 0.6rem; height: 100%; padding: 0.6rem 0.6rem 1.25rem; border-radius: 22px; background: var(--ivory-50); border: 1px solid var(--line); transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out); }
 .clx-spaces__photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; }
 .clx-spaces__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-out); }
-.clx-spaces__tag { position: absolute; left: 0.8rem; top: 0.8rem; padding: 0.25rem 0.7rem; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.92); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-700); }
+.clx-spaces__tag { position: absolute; left: 0.8rem; top: 0.8rem; padding: 0.25rem 0.7rem; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.92); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-700); }
 .clx-spaces__name { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0.6rem 0; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--forest-800); }
 .clx-spaces__name .i { flex: none; width: 2rem; height: 2rem; padding: 0.5rem; border-radius: 50%; background: var(--sage-100); color: var(--forest-700); transition: background 0.3s, color 0.3s, transform 0.4s var(--ease-out); }
 .clx-spaces__text { padding: 0 0.6rem; font-size: 0.92rem; line-height: 1.6; color: var(--text-muted); }
@@ -192,7 +192,7 @@
   .clx-hero .clx-mosaic { order: -1; gap: 0.5rem; margin-bottom: 1.5rem; }
   .clx-mosaic__tile { aspect-ratio: 4 / 3; border-radius: 16px; }
   .clx-mosaic__tile:nth-child(2), .clx-mosaic__tile:nth-child(4) { transform: none; }
-  .clx-mosaic__tile figcaption { left: 0.6rem; bottom: 0.55rem; padding: 0.2rem 0.6rem; font-size: 0.74rem; }
+  .clx-mosaic__tile figcaption { left: 0.6rem; bottom: 0.55rem; padding: 0.2rem 0.6rem; font-size: 0.75rem; }
   .clx-hero__grid { gap: 1.25rem; }
 
   /* Activity cards: shorter photos, smaller type */

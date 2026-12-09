@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import type { CSSProperties, ReactNode } from "react";
 import { Ast, Cta, SectionHead, delay } from "@/components/Blocks";
 import Icon, { GrowthMark } from "@/components/Icon";
@@ -8,13 +9,7 @@ import { attributes, glyphs } from "@/data/learnerProfile";
 import type { ImageKey } from "@/data/images";
 import GradePath from "@/sections/home/GradePath";
 
-export const metadata: Metadata = {
-  title: "Academics",
-  description:
-    "Academics at AAEMS: Grades 1–5 in candidacy for the IB Primary Years Programme; Grades 6–10 following the Maharashtra State Board.",
-  alternates: { canonical: "/academics" },
-  openGraph: { url: "/academics", title: "Academics — Ali Allana English Medium School" },
-};
+export const metadata: Metadata = pageMeta("/academics", "Academics", "Academics at AAEMS, Akkalkuwa: Grades 1 to 5 are in candidacy for the IB Primary Years Programme, and Grades 6 to 10 follow the Maharashtra State Board.");
 
 /* Line drawings, 24×24 */
 const I = {
