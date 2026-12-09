@@ -380,7 +380,7 @@ export default async function AdmissionsPage() {
       </section>
 
       {/* Contact strip */}
-      <section className="section adm-contact surface-ivory" aria-label="Contact the school office">
+      <section className="section adm-strip surface-ivory" aria-label="Contact the school office">
         <div className="container">
           <h2 className="visually-hidden">Contact the school office</h2>
           <address className="tiles" data-stagger>

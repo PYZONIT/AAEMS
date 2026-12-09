@@ -711,23 +711,24 @@ export function initSite() {
 
   /* ---- Section-specific effects ----------------------------------------- */
   const sectionEffects = {
-    // Opening scene (Launch Handbook D1): the name and the IB logo show in cloud, then the
-    // cloud clears by itself to the photograph and the headline, about 2.5 seconds in all.
-    // It never waits for scrolling, plays once per visit and can be skipped. Reduced motion
-    // never gets here: the page opens on the end state.
+    // Opening scene: the name hangs in cloud; scrolling parts the cloud over the wide
+    // aerial, moves in on the campus and brings the headline up.
     cinema(scope) {
       const stage = $('.cinema__stage', scope);
       const wide = $('[data-cinema-wide]', scope);
       const fog = $('[data-cinema-fog]', scope);
       const name = $('[data-cinema-name]', scope);
       const copy = $('[data-cinema-copy]', scope);
-      const skip = $('[data-cinema-skip]', scope);
-      const cloudLayer = $('.cinema__clouds', scope);
+      const welcome = $('[data-cinema-welcome]', scope);
+      const people = $('[data-cinema-people] img', scope);
+      const hint = $('[data-cinema-scroll]', scope);
       const clouds = $$('[data-cloud]', scope);
       const lines = $$('.cinema__title span', scope);
 
-      // A still copy of the photograph behind the moving one (the file the browser already
-      // chose): where a screen is late painting part of the moving picture, it shows the campus.
+      // Behind the moving photograph sits a still copy of it (the file the browser already
+      // chose, so nothing more is downloaded). Some screens, interactive boards especially,
+      // now and then fail to paint part of a moving picture in time; where that happens the
+      // visitor sees the campus there instead of a block of background colour.
       const wideImg = wide && $('img', wide);
       if (stage && wideImg) {
         const backdrop = () => {
@@ -738,78 +739,103 @@ export function initSite() {
       }
 
       // A lighter scene where the full one is more than the device can paint in time
+      // (ultra-wide and 4K screens, interactive boards, modest graphics): fewer clouds, no
+      // cloud shadows, and the clouds grow less as they part (cinema.css ".cinema.is-lite").
+      // Otherwise the browser skips painting patches of the scene and it flickers.
+      // Screen size counts in real pixels: a 4K board scaled to 150% still paints 4K.
       const dpr = window.devicePixelRatio || 1;
       const screenPixels = window.innerWidth * window.innerHeight * dpr * dpr;
       const modestDevice = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-      const lite = screenPixels > 4.5e6 || window.innerWidth >= 1800 || Boolean(modestDevice);
+      let lite = screenPixels > 4.5e6 || window.innerWidth >= 1800 || Boolean(modestDevice);
       scope.classList.toggle('is-lite', lite);
-
-      // The header is see-through, with light type, while it sits over the photograph
-      const syncHeader = () => {
-        if (!header) return;
-        header.classList.toggle('is-cinema', scope.getBoundingClientRect().bottom > header.offsetHeight);
-      };
-      syncHeader();
-      window.addEventListener('scroll', syncHeader, { passive: true });
-      window.addEventListener('resize', syncHeader);
-
-      const drift = [];
-      const clear = () => {
-        drift.forEach((t) => t.kill());
-        gsap.set([fog, name, cloudLayer], { display: 'none' });
-        if (header) header.classList.remove('is-cloud');
-        if (skip) skip.hidden = true;
-        ScrollTrigger.refresh();
-      };
-
-      let seen = false;
-      try {
-        seen = window.sessionStorage.getItem('aaems-opening') === '1';
-        window.sessionStorage.setItem('aaems-opening', '1');
-      } catch { /* storage unavailable: play it */ }
-      if (seen) {
-        gsap.set(copy, { autoAlpha: 1 });
-        clear();
-        return;
+      if (!lite) {
+        // ...and a check while the name arrives: if frames keep coming late, go light
+        let frames = 0;
+        let late = 0;
+        let last = performance.now();
+        const sample = (now) => {
+          if (now - last > 34) late++;
+          last = now;
+          frames++;
+          if (frames < 90) requestAnimationFrame(sample);
+          else if (late > 15) {
+            lite = true;
+            scope.classList.add('is-lite');
+            ScrollTrigger.refresh();
+          }
+        };
+        requestAnimationFrame(sample);
       }
 
-      if (header) header.classList.add('is-cloud');
+      // Clouds drift a little on their own, so the still frame is alive
       clouds.forEach((cloud, i) => {
-        drift.push(gsap.to(cloud, { xPercent: i % 2 ? 3 : -3, yPercent: i % 3 ? -2 : 2, duration: 9 + i * 1.3, ease: 'sine.inOut', repeat: -1, yoyo: true }));
+        gsap.to(cloud, { xPercent: i % 2 ? 3 : -3, yPercent: i % 3 ? -2 : 2, duration: 9 + i * 1.3, ease: 'sine.inOut', repeat: -1, yoyo: true });
       });
 
-      const PART = 1.1; // when the cloud starts to clear: the headline is in by about 2 seconds
-      const tl = gsap.timeline({ defaults: { ease: 'none' }, onComplete: () => { clear(); finish(); } });
-      tl.from([...name.children].filter((el) => el.tagName === 'P'), { autoAlpha: 0, y: 26, duration: 0.6, ease: 'power3.out', stagger: 0.08 }, 0)
-        .from($('[data-ib]', name), { autoAlpha: 0, y: 14, duration: 0.5, ease: 'power3.out' }, 0.25)
-        .to(name, { autoAlpha: 0, scale: 1.12, duration: 0.45, ease: 'power1.in' }, PART)
-        .to(fog, { opacity: 0, duration: 0.6, ease: 'power1.in' }, PART)
-        .call(() => { if (header) header.classList.remove('is-cloud'); }, [], PART + 0.3)
-        .fromTo(wide, { scale: 1.1 }, { scale: 1, duration: 1.3, ease: 'power2.out' }, PART);
+      // Arriving: the name resolves out of the cloud
+      intro
+        .from([...name.children].filter((el) => el.tagName === 'P'), { autoAlpha: 0, y: 34, filter: 'blur(14px)', duration: 1.8, ease: 'power3.out', stagger: 0.16, clearProps: 'filter' }, 0.2)
+        .from(hint, { autoAlpha: 0, duration: 1 }, 1.4);
+
+      // ...then the IB logo fades in, unaltered (IB brand guidance: no spin, ring or effects)
+      const ib = $('[data-ib]', name);
+      if (ib) {
+        intro
+          .from($('[data-ib-logo]', ib), { autoAlpha: 0, y: 16, duration: 1.2, ease: 'power3.out' }, 1.0)
+          .from($('[data-ib-note]', ib), { autoAlpha: 0, y: 12, duration: 1.2, ease: 'power3.out' }, 1.3);
+      }
+
+      const syncHeader = (self) => {
+        // Once the visitor starts scrolling, the "Scroll" cue goes, even if its fade-in is still running
+        scope.classList.toggle('is-moved', self.progress > 0.01);
+        if (!header) return;
+        // See-through only over the clouds and the aerial view, not over the light welcome page
+        const inHero = self.scroll() < self.end - 1 && self.progress < 0.58;
+        header.classList.toggle('is-cinema', inHero);
+        header.classList.toggle('is-cloud', inHero && self.progress < 0.2);
+      };
+      // Before the trigger is measured: see-through only if the page opens at the top
+      if (header && window.scrollY < 10) header.classList.add('is-cinema', 'is-cloud');
+
+      gsap.set(copy, { autoAlpha: 0 });
+      gsap.set(welcome, { clipPath: 'inset(100% 0% 0% 0%)' });
+      gsap.set(lines, { yPercent: 70, autoAlpha: 0 });
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: scope,
+          start: 'top top',
+          end: () => `+=${window.innerHeight * (window.innerWidth < 700 ? 2 : 2.8)}`,
+          pin: stage,
+          scrub: 0.8,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          // The see-through header belongs to the hero only. Read the real scroll position each
+          // time, so a reload mid-page or a #section link never leaves it switched on below.
+          onUpdate: syncHeader,
+          onToggle: syncHeader,
+          onRefresh: syncHeader,
+        },
+      });
+      tl.fromTo(wide, { scale: 1.32 }, { scale: 1.06, duration: 0.5, ease: 'power1.out' }, 0)
+        .to(fog, { opacity: 0, duration: 0.3, ease: 'power1.in' }, 0.02)
+        .to(name, { autoAlpha: 0, scale: 1.22, yPercent: -6, duration: 0.22, ease: 'power1.in' }, 0)
+        .to(hint, { autoAlpha: 0, duration: 0.06 }, 0);
       clouds.forEach((cloud, i) => {
         const [dx, dy] = cloud.dataset.cloud.split(',').map(Number);
-        tl.to(cloud, { x: () => dx * window.innerWidth * 0.75, y: () => dy * window.innerHeight * 0.7, scale: lite ? 1.15 : 1.4, duration: 0.7, ease: 'power1.in' }, PART + i * 0.02)
-          .to(cloud, { opacity: 0, duration: 0.3 }, PART + 0.35 + i * 0.02);
+        tl.to(cloud, { x: () => dx * window.innerWidth * 0.75, y: () => dy * window.innerHeight * 0.7, scale: () => (lite ? 1.15 : 1.5), duration: 0.42, ease: 'power1.in' }, 0.02 + i * 0.012)
+          .to(cloud, { opacity: 0, duration: 0.2 }, 0.26 + i * 0.012);
       });
-      tl.set(copy, { autoAlpha: 1 }, PART + 0.45)
-        .from(lines, { yPercent: 40, autoAlpha: 0, duration: 0.4, ease: 'power3.out', stagger: 0.05 }, PART + 0.45)
-        .from($$('.eyebrow, .cinema__tagline, .cinema__actions, .cinema__status', copy), { autoAlpha: 0, y: 14, duration: 0.3, ease: 'power2.out', stagger: 0.04 }, PART + 0.5);
-
-      // Skip: the button, Escape, or the visitor starting to scroll
-      const finish = () => {
-        if (tl.progress() < 1) tl.progress(1);
-        window.removeEventListener('wheel', finish);
-        window.removeEventListener('touchmove', finish);
-        window.removeEventListener('keydown', onKey);
-      };
-      const onKey = (e) => { if (['Escape', 'ArrowDown', 'PageDown', ' ', 'End'].includes(e.key)) finish(); };
-      if (skip) {
-        skip.hidden = false;
-        skip.addEventListener('click', finish);
-      }
-      window.addEventListener('wheel', finish, { passive: true });
-      window.addEventListener('touchmove', finish, { passive: true });
-      window.addEventListener('keydown', onKey);
+      // One photograph throughout: once the clouds have gone the view keeps flying in on
+      // the campus (no second photo cross-fading over it, which read as a double exposure)
+      tl.to(wide, { scale: 1.2, duration: 0.2, ease: 'power1.inOut' }, 0.5)
+        // ...then the light welcome page wipes up over it, its photo settling as it comes
+        .to(welcome, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.16, ease: 'power3.inOut' }, 0.54)
+        .fromTo(people, { scale: 1.18 }, { scale: 1, duration: 0.3, ease: 'power2.out' }, 0.54)
+        .to(copy, { autoAlpha: 1, duration: 0.05 }, 0.64)
+        .to(lines, { yPercent: 0, autoAlpha: 1, duration: 0.16, ease: 'power3.out', stagger: 0.04 }, 0.64)
+        .from($$('.eyebrow, .cinema__lead, .cinema__status, .cinema__actions', copy), { autoAlpha: 0, y: 24, duration: 0.12, ease: 'power2.out', stagger: 0.03 }, 0.72)
+        .to({}, { duration: 0.12 });
     },
 
     // Full-screen chapters: each photograph wipes up over the last
