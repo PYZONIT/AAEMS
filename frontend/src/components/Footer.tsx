@@ -11,7 +11,6 @@ export default function Footer() {
             </a>
             <p>{school.blurb}</p>
             <p className="footer-motto">{school.pillars}</p>
-            <p className="footer-tagline">{school.motto}</p>
           </div>
 
           {footerNav.map((col) => (
@@ -65,7 +64,6 @@ export default function Footer() {
           <p>
             © <span data-year>2026</span> {school.name} ({school.short}). All rights reserved. <a href="/privacy">Privacy</a>
           </p>
-          <p className="footer-bottom__motto">{school.motto}</p>
           <p className="footer-credit">
             Designed &amp; built by{" "}
             <a href="https://pyzon.in/?utm_source=aaems.in&utm_medium=referral&utm_campaign=website_footer" target="_blank" rel="noopener" aria-label="Pyzon IT Solutions Pvt Ltd (opens in a new tab)">
