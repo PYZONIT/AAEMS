@@ -22,6 +22,7 @@ jobs = {
   "students-path":     ("02 Campus and drone/STUDENTS_walking-to-main-block_drone_WhatsApp-8Dec.jpeg", (0, 0, 1, 1), [1600, 1200, 800]),
   "sports-field":      ("02 Campus and drone/SPORTS_grounds-aerial_drone_WhatsApp-8Dec.jpeg", (0, 0, 1, 1), [1600, 1200, 800]),
   "tree-lined-path":    ("02 Campus and drone/CAMPUS_tree-lined-path-from-above_WhatsApp-8Dec.jpeg", (0, 0, 1, 1), [1600, 1200, 800]),
+  "flag-walk":         ("01 Home hero/HERO-1b_closer-version_video-frame-3Dec-clip0070.jpg", (0.18, 0.0, 0.82, 1.0), [1600, 1200, 800]),
   "pt-formation":      ("02 Campus and drone/PT_students-in-formation_NEEDS-CROP_DJI_20261204094351_0066_D.JPG", (0.17, 0.28, 0.89, 1.0), [1200, 800, 600]),
   "gallery-walk":      ("03 Classroom - top picks/20261203_155425.jpg", (0.11, 0.0, 0.56, 1.0), [900, 600]),
   "newspapers-group":  ("03 Classroom - top picks/20261203_160103.jpg", (0.605, 0.05, 1.0, 0.94), [900, 600]),
