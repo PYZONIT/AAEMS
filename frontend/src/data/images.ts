@@ -9,6 +9,7 @@ export const images = {
   "hero-aerial": { widths: [800, 1200, 1500], w: 1500, h: 765, alt: "Aerial view of the AAEMS campus and its lawns" },
   "hero-entrance": { widths: [800, 1200, 1500], w: 1500, h: 1000, alt: "The main entrance of Ali Allana English Medium School" },
   "ali-allana": { widths: [800, 1200, 1500], w: 1500, h: 974, alt: "The main school building, its approach lined with flags" },
+  "flag-walk": { widths: [800, 1200, 1600], w: 1600, h: 1406, alt: "The main school building, its walk lined with flags and frangipani trees" },
   "hero-1": { widths: [800, 1200, 1600], w: 1600, h: 750, alt: "The school lawns and tree-lined walk, seen from an upper floor" },
   "hero-2": { widths: [800, 1200, 1600], w: 1600, h: 750, alt: "The open school grounds" },
   "hero-3": { widths: [800, 1200, 1600], w: 1600, h: 750, alt: "A tree-lined walk beside the school lawn" },

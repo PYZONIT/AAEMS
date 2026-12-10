@@ -55,7 +55,7 @@ export default function VisionMission({ id = "vision-mission", link = true }: { 
 
           <div className="vm__panel vm__panel--mission" data-vm-panel>
             <div className="vm__media" data-vm-media>
-              <Photo name="ali-allana" position="58% 50%" sizes="(min-width: 960px) 40vw, 100vw" />
+              <Photo name="flag-walk" position="54% 50%" sizes="(min-width: 960px) 90vh, 100vw" />
               <span className="vm__num" aria-hidden="true">02</span>
             </div>
             <div className="vm__copy" data-vm-copy>
