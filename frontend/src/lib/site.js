@@ -890,7 +890,7 @@ export function initSite() {
 
       const mm = gsap.matchMedia();
 
-      mm.add('(min-width: 960px) and (min-height: 700px)', () => {
+      mm.add('(min-width: 960px) and (min-height: 600px)', () => {
         // Set before any trigger below is measured, so they see the pinned layout
         scope.classList.add('is-pinned');
 
@@ -940,7 +940,7 @@ export function initSite() {
         };
       });
 
-      mm.add('(max-width: 959px), (max-height: 699px)', () => {
+      mm.add('(max-width: 959px), (max-height: 599px)', () => {
         panels.forEach((panel, i) => {
           const tl = gsap.timeline({ scrollTrigger: { trigger: panel, start: 'top 78%', once: true } });
           tl.fromTo(media[i], { clipPath: 'inset(100% 0% 0% 0% round 1.75rem)' },
