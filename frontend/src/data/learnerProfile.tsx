@@ -14,17 +14,4 @@ export const glyphs: Record<string, ReactNode> = {
   Reflective: <><path d="M20 12a8 8 0 1 1-2.3-5.6" /><path d="M20 4.5v4h-4" /><path d="M12 8.5V12l2.5 1.5" /></>,
 };
 
-/** The ten IB learner profile attributes, in the IB's own order, each with a plain-language line. */
-export const attributes: [string, string][] = [
-  ["Inquirers", "Curious about the world, asking questions and finding things out."],
-  ["Knowledgeable", "Exploring ideas that matter, locally and across the world."],
-  ["Thinkers", "Thinking critically and creatively to solve problems."],
-  ["Communicators", "Expressing ideas confidently, in more than one way and language."],
-  ["Principled", "Acting with honesty, fairness and respect for others."],
-  ["Open-minded", "Valuing their own culture while learning from others."],
-  ["Caring", "Showing kindness and making a difference to others."],
-  ["Risk-takers", "Facing new challenges with courage and resilience."],
-  ["Balanced", "Caring for mind, body and well-being alike."],
-  ["Reflective", "Looking back on their learning to grow and improve."],
-];
 

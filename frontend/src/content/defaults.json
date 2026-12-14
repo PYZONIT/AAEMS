@@ -1,0 +1,3080 @@
+{
+ "site": {
+  "school": {
+   "name": "Ali Allana English Medium School",
+   "short": "AAEMS"
+  },
+  "announcement": {
+   "visible": false,
+   "text": "Admissions for the next academic year will be announced on the Admissions page.",
+   "link": {
+    "label": "Find out more",
+    "href": "/admissions"
+   }
+  },
+  "contact": {
+   "phone_1": "96739 67712",
+   "phone_2": "91256 72991",
+   "whatsapp": "96739 67712",
+   "email": "info@aaems.in",
+   "careers_email": "careers@aaems.in",
+   "office_hours": "Office hours: weekdays 10:00 am to 5:00 pm; Fridays 9:00 am to 12:30 pm.",
+   "address_1": "Akkalkuwa, Dist. Nandurbar",
+   "address_2": "Maharashtra — 425415, India",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Ali+Allana+English+Medium+School+Akkalkuwa"
+  },
+  "facts": {
+   "items": [
+    {
+     "title": "IB PYP Candidate School[*]",
+     "detail": "Primary Years · Grades 1–5"
+    },
+    {
+     "title": "Grades 1–10",
+     "detail": "English medium of instruction"
+    },
+    {
+     "title": "Co-educational",
+     "detail": "In all grades"
+    },
+    {
+     "title": "Boarding",
+     "detail": "Std 6–10 · Boys & girls"
+    }
+   ]
+  },
+  "candidacy": {
+   "title": "Candidate School[*]",
+   "detail": "IB Primary Years Programme · Grades 1–5"
+  },
+  "grades": {
+   "primary": "Primary Years",
+   "primary_detail": "IB PYP · Candidate School*",
+   "secondary": "Secondary Years",
+   "secondary_detail": "Maharashtra State Board",
+   "start": "Grade 1 · Age 6",
+   "join": "One school, from first grade to the Std 10 board examination",
+   "end": "Std 10 · Age 16",
+   "spoken": "Grades 1 to 5, ages 6 to 10: Primary Years, IB PYP, Candidate School. Grades 6 to 10, ages 11 to 16: Secondary Years, Maharashtra State Board."
+  },
+  "footer": {
+   "blurb": "A school of Jamia Islamia Ishaatul Uloom, Akkalkuwa — committed to developing young people of strong values, deep knowledge, and principled character.",
+   "motto": "Rooted in Faith · Driven by Excellence · Committed to Justice"
+  },
+  "ib_statement": {
+   "body": "Ali Allana English Medium School is a Candidate School* for the Primary Years Programme. This school is pursuing authorization as an IB World School. These are schools that share a common philosophy—a commitment to high quality, challenging, international education that Ali Allana English Medium School believes is important for our students.",
+   "footnote": "*Only schools authorized by the IB Organization can offer any of its four academic programmes: the Primary Years Programme (PYP), the Middle Years Programme (MYP), the Diploma Programme, or the Career-related Programme (CP). Candidate status gives no guarantee that authorization will be granted. For further information about the IB and its programmes, visit [www.ibo.org](https://www.ibo.org)."
+  }
+ },
+ "menu": {
+  "menu": {
+   "items": [
+    {
+     "label": "About AAEMS",
+     "href": "/about",
+     "children": [
+      {
+       "title": "Our Story",
+       "desc": "A school of Jamia Islamia Ishaatul Uloom",
+       "href": "/about"
+      },
+      {
+       "title": "Vision & Mission",
+       "desc": "What we believe and promise",
+       "href": "/about#vision"
+      },
+      {
+       "title": "How We Lead",
+       "desc": "Three commitments to our students",
+       "href": "/about#leadership"
+      }
+     ]
+    },
+    {
+     "label": "Why the IB?",
+     "href": "/why-ib",
+     "children": []
+    },
+    {
+     "label": "Academics",
+     "href": "/academics",
+     "children": [
+      {
+       "title": "Academics Overview",
+       "desc": "Two stages, one school",
+       "href": "/academics"
+      },
+      {
+       "title": "Primary Years",
+       "desc": "Grades 1–5 · IB PYP Candidate School*",
+       "href": "/academics#primary"
+      },
+      {
+       "title": "Secondary Years",
+       "desc": "Grades 6–10 · Maharashtra State Board",
+       "href": "/academics#secondary"
+      },
+      {
+       "title": "School Calendar",
+       "desc": "Term dates, examinations and events",
+       "href": "/calendar"
+      }
+     ]
+    },
+    {
+     "label": "Campus",
+     "href": "/campus",
+     "children": [
+      {
+       "title": "Explore the Campus",
+       "desc": "Walk through our spaces, one by one",
+       "href": "/campus"
+      },
+      {
+       "title": "Campus Life",
+       "desc": "Archery, robotics, swimming, farming",
+       "href": "/campus-life"
+      },
+      {
+       "title": "Boarding & Hostel",
+       "desc": "Std 6–10 · Boys & girls",
+       "href": "/campus-life#boarding"
+      },
+      {
+       "title": "Gallery",
+       "desc": "Life at AAEMS in photographs",
+       "href": "/campus-life#gallery"
+      }
+     ]
+    },
+    {
+     "label": "Admissions",
+     "href": "/admissions",
+     "children": [
+      {
+       "title": "Admissions",
+       "desc": "Process, entry points and FAQs",
+       "href": "/admissions"
+      },
+      {
+       "title": "Fees & Boarding",
+       "desc": "Day scholars and boarders",
+       "href": "/admissions#fees"
+      },
+      {
+       "title": "Book a Campus Visit",
+       "desc": "See the school for yourself",
+       "href": "/book-a-visit"
+      }
+     ]
+    },
+    {
+     "label": "Careers",
+     "href": "/careers",
+     "children": []
+    },
+    {
+     "label": "Contact",
+     "href": "/contact",
+     "children": []
+    }
+   ],
+   "button": {
+    "label": "Book a Visit",
+    "href": "/book-a-visit"
+   },
+   "call_label": "Call the office",
+   "email_label": "Email"
+  },
+  "footer": {
+   "columns": [
+    {
+     "title": "Quick Links",
+     "links": [
+      {
+       "label": "About AAEMS",
+       "href": "/about"
+      },
+      {
+       "label": "Why the IB?",
+       "href": "/why-ib"
+      },
+      {
+       "label": "Explore the Campus",
+       "href": "/campus"
+      },
+      {
+       "label": "Campus Life",
+       "href": "/campus-life"
+      },
+      {
+       "label": "Careers",
+       "href": "/careers"
+      },
+      {
+       "label": "Contact Us",
+       "href": "/contact"
+      }
+     ]
+    },
+    {
+     "title": "Academics",
+     "links": [
+      {
+       "label": "Academics Overview",
+       "href": "/academics"
+      },
+      {
+       "label": "Primary Years (Grades 1–5)",
+       "href": "/academics#primary"
+      },
+      {
+       "label": "Secondary Years (Grades 6–10)",
+       "href": "/academics#secondary"
+      },
+      {
+       "label": "School Calendar",
+       "href": "/calendar"
+      }
+     ]
+    },
+    {
+     "title": "Admissions",
+     "links": [
+      {
+       "label": "Admissions",
+       "href": "/admissions"
+      },
+      {
+       "label": "Fees & Boarding",
+       "href": "/admissions#fees"
+      },
+      {
+       "label": "Boarding & Hostel",
+       "href": "/campus-life#boarding"
+      },
+      {
+       "label": "Book a Campus Visit",
+       "href": "/book-a-visit"
+      }
+     ]
+    }
+   ],
+   "contact_title": "Get in Touch",
+   "rights": "All rights reserved.",
+   "privacy_label": "Privacy"
+  },
+  "phone_bar": {
+   "call": "Call",
+   "visit": "Book a Visit",
+   "whatsapp": "WhatsApp",
+   "email": "Email"
+  },
+  "crumbs": {
+   "home": "Home"
+  }
+ },
+ "forms": {
+  "shared": {
+   "privacy": "How we use your details: [Privacy](/privacy).",
+   "sending": "Sending…"
+  },
+  "enquiry": {
+   "mode_question": "What would you like to do?",
+   "mode_enquiry": "Make an enquiry",
+   "mode_visit": "Book a campus visit",
+   "enquiry_title": "Send us an enquiry",
+   "enquiry_intro": "Tell us a little about your child and what you would like to know. The school office will reply as soon as it can.",
+   "visit_title": "Book a campus visit",
+   "visit_intro": "The best way to understand AAEMS is to see it. Tell us when you would like to come — the office will confirm a time and someone to show you around.",
+   "name_label": "Parent / guardian name",
+   "phone_label": "Mobile number",
+   "email_label": "Email address",
+   "grade_label": "Grade sought",
+   "grade_prompt": "Select a grade…",
+   "grade_primary": "Primary Years",
+   "grade_secondary": "Secondary Years",
+   "topic_label": "Enquiry about",
+   "topic_admissions": "Admissions",
+   "topic_academics": "Academics & Curriculum",
+   "topic_fees": "Fees",
+   "topic_boarding": "Boarding & Residential",
+   "topic_general": "General Enquiry",
+   "residency_label": "Day scholar or boarder",
+   "residency_prompt": "Not sure yet",
+   "residency_day": "Day scholar",
+   "residency_boarder": "Boarder (Std 6–10)",
+   "date_label": "Preferred date",
+   "time_label": "Preferred time",
+   "time_morning": "Morning",
+   "time_afternoon": "Afternoon",
+   "time_none": "No preference",
+   "message_label": "Message",
+   "message_placeholder": "Tell us how we can help you…",
+   "submit_enquiry": "Send enquiry",
+   "submit_visit": "Request a visit",
+   "submit_email": "Write the email",
+   "note": "Your message goes straight to the school office. Fields marked * are required.",
+   "note_email": "Pressing the button opens your own email app with the message ready to send to {email}. Fields marked * are required.",
+   "sent_title": "Thank you",
+   "sent_enquiry": "Your enquiry has reached the school office. We will reply as soon as we can. For anything urgent, call {phone}.",
+   "sent_visit": "Your visit request has reached the school office. We will reply as soon as we can. For anything urgent, call {phone}.",
+   "visit_after": "Visits are by arrangement — the office will confirm a time and someone to show you around.",
+   "again": "Send another message",
+   "emailed_title": "Almost done",
+   "emailed_text": "Your email app should now be open with your message ready — please press **Send** there to deliver it. If nothing opened, write to us at {email} or call {phone}.",
+   "edit": "Edit the message"
+  },
+  "contact": {
+   "title": "Send Us a Message",
+   "intro": "Fill in the form and press the button — your message goes straight to the school office. Fields marked * are required.",
+   "intro_email": "Fill in the form and press the button — your own email app will open with the message ready to send to {email}. Fields marked * are required.",
+   "first_name_label": "First Name",
+   "first_name_placeholder": "Your first name",
+   "last_name_label": "Last Name",
+   "last_name_placeholder": "Your last name",
+   "email_label": "Email Address",
+   "email_placeholder": "your@email.com",
+   "phone_label": "Phone Number",
+   "phone_placeholder": "Your mobile number",
+   "topic_label": "Enquiry Type",
+   "topic_prompt": "Select a topic…",
+   "topic_admissions": "Admissions & Enrolment",
+   "topic_visit": "Campus Visit / Tour",
+   "topic_academics": "Academics & Curriculum",
+   "topic_fees": "Fees",
+   "topic_boarding": "Boarding & Residential",
+   "topic_general": "General Enquiry",
+   "child_label": "Child's Age / Grade (if applicable)",
+   "child_placeholder": "e.g. 8 years old / Grade 3",
+   "message_label": "Message",
+   "message_placeholder": "Tell us how we can help you…",
+   "submit": "Send Message",
+   "submit_email": "Write the Email",
+   "note": "Your message goes straight to the school office.",
+   "note_email": "Your message is sent from your own email account, directly to the school office.",
+   "sent_title": "Thank You",
+   "sent_text": "Your message has reached the school office. We will reply as soon as we can. For anything urgent, call {phone}.",
+   "again": "Send another message",
+   "emailed_title": "Almost Done",
+   "emailed_text": "Your email app should now be open with your message ready — please press **Send** there to deliver it. If nothing opened, write to us at {email} or call {phone}.",
+   "edit": "Edit the message"
+  },
+  "application": {
+   "title": "Send an Application",
+   "intro": "Your application goes straight to the school office, with your CV attached. Fields marked * are required.",
+   "intro_email": "Pressing the button opens your own email app with your application ready to send to {email}. A file cannot be added from this page, so you will attach your CV to that email yourself. Fields marked * are required.",
+   "name_label": "Full name",
+   "email_label": "Email address",
+   "phone_label": "Phone number",
+   "role_label": "Role",
+   "role_prompt": "Select a role…",
+   "role_general": "Other / general application",
+   "cover_label": "Why you want to work with us",
+   "cover_hint": "A clear note: this school, in this place, at this moment.",
+   "lesson_label": "Link to a demonstration lesson or portfolio",
+   "lesson_hint": "A recorded demonstration lesson in your area of expertise — or your portfolio, for Arts and PSPE roles.",
+   "resume_label": "Your CV",
+   "resume_hint": "PDF, DOC or DOCX, up to 5 MB.",
+   "submit": "Send application",
+   "submit_email": "Write the email",
+   "note": "Applications without the note and the lesson or portfolio link will not be considered.",
+   "sent_title": "Thank you",
+   "sent_text": "Your application and CV have reached the school office. We watch the lesson or portfolio first, then talk online. For anything urgent, call {phone}.",
+   "again": "Send another application",
+   "emailed_title": "One more step",
+   "emailed_text": "Your email app should now be open with your application ready. **Please attach your CV{file} to that email**, then press **Send** — a file cannot be added from this page.\n\nIf nothing opened, write to {email} with the role in the subject line, and attach your CV, your note and your lesson or portfolio link.",
+   "edit": "Edit the application"
+  }
+ },
+ "home": {
+  "opening": {
+   "place": "Akkalkuwa · Maharashtra",
+   "name": "Ali Allana",
+   "name_sub": "English Medium School",
+   "aerial": {
+    "alt": "",
+    "position": "50% 55%",
+    "asset": "aerial-building"
+   },
+   "eyebrow": "Ali Allana English Medium School · Akkalkuwa",
+   "title": "Where Knowledge",
+   "title_2": "Meets *Character.*",
+   "lead": "An education that nurtures curious minds, builds strong character and prepares young people to contribute meaningfully to the world.",
+   "actions": [
+    {
+     "label": "Explore the Campus",
+     "href": "/campus#explorer"
+    },
+    {
+     "label": "Book a Campus Visit",
+     "href": "/book-a-visit"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "50% 40%",
+    "asset": "library-reading-room"
+   },
+   "caption": "Students in the library and reading room",
+   "ib_note": "Candidate School* · IB Primary Years Programme",
+   "scroll_label": "Scroll"
+  },
+  "journey": {
+   "visible": true,
+   "eyebrow": "The Learning Journey",
+   "title": "A Child’s *Learning Journey.*",
+   "sub": "From curiosity to confidence. From learning to leading.",
+   "note": "AAEMS is a Candidate School[*] for the IB Primary Years Programme, Grades 1–5.",
+   "link": {
+    "label": "Why we chose the IB",
+    "href": "/why-ib"
+   },
+   "child_label": "Your child will",
+   "teacher_label": "Teachers will",
+   "skills_label": "Skills built",
+   "example_label": "In a lesson about water",
+   "steps": [
+    {
+     "word": "Discover",
+     "card": "A curious start to a lifelong journey.",
+     "title": "Every child begins with curiosity.",
+     "text": "Learning starts with the questions children already ask. We give those questions room, and help children notice, wonder and ask more.",
+     "child": [
+      "Ask questions about the world around them",
+      "Share what they already know and think",
+      "Notice, wonder and make connections"
+     ],
+     "teacher": [
+      "Spark curiosity with stories, objects and real experiences",
+      "Listen to children’s questions and build lessons from them"
+     ],
+     "skills": [
+      "Thinking",
+      "Communication"
+     ],
+     "water": "Why is water important to us?",
+     "image": {
+      "asset": "gallery-walk",
+      "alt": "",
+      "position": "50% 30%"
+     }
+    },
+    {
+     "word": "Explore",
+     "card": "Investigate, inquire and build understanding.",
+     "title": "Learning how to learn.",
+     "text": "Children investigate their questions by reading, observing, discussing and testing ideas, with the teacher guiding the inquiry.",
+     "child": [
+      "Investigate by reading, observing and simple experiments",
+      "Discuss ideas with partners and in groups",
+      "Connect learning across different subjects"
+     ],
+     "teacher": [
+      "Guide the inquiry with open questions",
+      "Offer resources: the library, the lab and the outdoors"
+     ],
+     "skills": [
+      "Research",
+      "Social",
+      "Thinking"
+     ],
+     "water": "How does water reach our homes?",
+     "image": {
+      "asset": "newspapers-group",
+      "alt": "",
+      "position": "50% 35%"
+     }
+    },
+    {
+     "word": "Create",
+     "card": "Turn ideas into projects and solutions.",
+     "title": "Putting ideas to work.",
+     "text": "Knowledge becomes something children can use. They plan, build and solve problems, often working together on a project.",
+     "child": [
+      "Plan and build a project or solution",
+      "Work in a team and share the roles",
+      "Try, test and improve their ideas"
+     ],
+     "teacher": [
+      "Set real problems worth solving",
+      "Give feedback at every stage"
+     ],
+     "skills": [
+      "Thinking",
+      "Social",
+      "Self-management"
+     ],
+     "water": "Design a plan to save water at school.",
+     "image": {
+      "asset": "activity-robotics",
+      "alt": "",
+      "position": "45% 50%"
+     }
+    },
+    {
+     "word": "Lead",
+     "card": "Share, reflect and take action.",
+     "title": "Ready to contribute.",
+     "text": "Children share what they have learned, reflect on it and take action, growing into confident, responsible young people.",
+     "child": [
+      "Present their learning with confidence",
+      "Reflect on what went well and what comes next",
+      "Take action at school or in the community"
+     ],
+     "teacher": [
+      "Create chances to present and take responsibility",
+      "Help children set their own next goals"
+     ],
+     "skills": [
+      "Communication",
+      "Self-management"
+     ],
+     "water": "Share the plan, and help everyone use less water.",
+     "image": {
+      "asset": "newspaper-cutting",
+      "alt": "",
+      "position": "50% 35%"
+     }
+    }
+   ],
+   "outcome_title": "What Your Child Becomes",
+   "outcome_text": "Learning through inquiry builds more than academic knowledge.",
+   "qualities": [
+    {
+     "title": "The Curious Explorer",
+     "text": "Asks questions and discovers new things.",
+     "icon": "explorer"
+    },
+    {
+     "title": "The Critical Thinker",
+     "text": "Analyses ideas and finds solutions.",
+     "icon": "thinker"
+    },
+    {
+     "title": "The Confident Communicator",
+     "text": "Expresses ideas and collaborates with others.",
+     "icon": "communicator"
+    },
+    {
+     "title": "The Global Citizen",
+     "text": "Understands different perspectives and contributes to the world.",
+     "icon": "global"
+    }
+   ],
+   "outcome_aside": "The IB learner profile helps every student grow into a knowledgeable, caring and internationally minded individual.",
+   "outcome_link": {
+    "label": "The ten attributes",
+    "href": "#profile-band-title"
+   },
+   "hint": "Tap a step to explore",
+   "more_label": "More details: teachers & skills",
+   "less_label": "Fewer details"
+  },
+  "profile": {
+   "visible": true,
+   "eyebrow": "The IB Learner Profile",
+   "title": "IB learners *strive to be…*",
+   "text": "Ten attributes valued by IB World Schools. As a Candidate School[*] for the PYP, we are working with these attributes in our primary grades.",
+   "link": {
+    "label": "The learner profile at AAEMS",
+    "href": "/academics#learner-profile"
+   },
+   "attributes": [
+    {
+     "word": "Inquirers",
+     "line": "Curious about the world, asking questions and finding things out.",
+     "icon": "Inquirers"
+    },
+    {
+     "word": "Knowledgeable",
+     "line": "Exploring ideas that matter, locally and across the world.",
+     "icon": "Knowledgeable"
+    },
+    {
+     "word": "Thinkers",
+     "line": "Thinking critically and creatively to solve problems.",
+     "icon": "Thinkers"
+    },
+    {
+     "word": "Communicators",
+     "line": "Expressing ideas confidently, in more than one way and language.",
+     "icon": "Communicators"
+    },
+    {
+     "word": "Principled",
+     "line": "Acting with honesty, fairness and respect for others.",
+     "icon": "Principled"
+    },
+    {
+     "word": "Open-minded",
+     "line": "Valuing their own culture while learning from others.",
+     "icon": "Open-minded"
+    },
+    {
+     "word": "Caring",
+     "line": "Showing kindness and making a difference to others.",
+     "icon": "Caring"
+    },
+    {
+     "word": "Risk-takers",
+     "line": "Facing new challenges with courage and resilience.",
+     "icon": "Risk-takers"
+    },
+    {
+     "word": "Balanced",
+     "line": "Caring for mind, body and well-being alike.",
+     "icon": "Balanced"
+    },
+    {
+     "word": "Reflective",
+     "line": "Looking back on their learning to grow and improve.",
+     "icon": "Reflective"
+    }
+   ],
+   "hint_hover": "Hover over an attribute to open it",
+   "hint_tap": "Tap an attribute to open it"
+  },
+  "academics": {
+   "visible": true,
+   "eyebrow": "Academic Programmes",
+   "title": "Two Stages, *One School.*",
+   "lead": "A child can join AAEMS in Grade 1 and stay through Std 10 — learning through inquiry in the primary years, and preparing for the Maharashtra State Board examinations in the secondary years.",
+   "stages": [
+    {
+     "grades": "Grades 1–5",
+     "ages": "Ages 6–10",
+     "title": "Primary Years",
+     "badge": "IB PYP Candidate School[*]",
+     "image": {
+      "asset": "boy-reading",
+      "alt": "",
+      "position": "45% 40%"
+     },
+     "text": "AAEMS is a Candidate School[*] for the IB Primary Years Programme. During candidacy, our primary classrooms are working with its inquiry-based, transdisciplinary framework only on a trial basis, as a candidate school — the programme is not offered under authorized status.",
+     "list_title": "How children learn",
+     "list": [
+      "Inquiry-based learning",
+      "Conceptual understanding",
+      "Transdisciplinary learning",
+      "Student agency",
+      "Critical thinking"
+     ],
+     "link": {
+      "label": "Explore the Primary Years",
+      "href": "/academics#primary"
+     }
+    },
+    {
+     "grades": "Grades 6–10",
+     "ages": "Ages 11–16",
+     "title": "Secondary Years",
+     "badge": "Maharashtra State Board",
+     "image": {
+      "asset": "group-study",
+      "alt": "Secondary students studying together in a circle",
+      "position": "50% 50%"
+     },
+     "text": "A strong academic foundation leading to the Std 10 board examination — taught with the same attention to understanding, character, and responsibility.",
+     "list_title": "What the years build",
+     "list": [
+      "Strong academic foundations",
+      "Subject knowledge",
+      "Board examination preparation",
+      "Personal development"
+     ],
+     "link": {
+      "label": "Explore the Secondary Years",
+      "href": "/academics#secondary"
+     }
+    }
+   ],
+   "boarding_meta": "Std 6–10 · Boys & Girls",
+   "boarding_title": "Boarding",
+   "boarding_text": "Separate hostels for boys and girls, with structured routines and pastoral care — for families who live beyond daily travelling distance.",
+   "boarding_links": [
+    {
+     "label": "Boarding & Hostel",
+     "href": "/campus-life#boarding"
+    },
+    {
+     "label": "Fees & Boarding",
+     "href": "/admissions#fees"
+    }
+   ],
+   "note": "* Ali Allana English Medium School is a Candidate School for the Primary Years Programme and is pursuing authorization as an IB World School. Candidate status gives no guarantee that authorization will be granted. [Read the full IB candidacy statement](#ib-status).",
+   "swipe_hint": "Swipe to see both stages"
+  },
+  "campus": {
+   "visible": true,
+   "eyebrow": "Campus Life",
+   "title": "Learning Beyond *the Classroom.*",
+   "lead": "From archery to robotics, swimming to farming — student life at AAEMS stretches beyond the walls of the classroom.",
+   "ghost": "Beyond the classroom",
+   "activities": [
+    {
+     "title": "Archery",
+     "tag": "Focus & Discipline",
+     "topic": "sport",
+     "text": "Precision, patience, and focus — archery classes are a new addition on our open grounds this year.",
+     "image": {
+      "asset": "archery",
+      "alt": "Students seated on the field watching an archer draw a bow towards a target",
+      "position": "50% 50%"
+     },
+     "wide": false
+    },
+    {
+     "title": "Swimming",
+     "tag": "In the Pool",
+     "topic": "sport",
+     "text": "Lessons in the school's own swimming pool, on campus.",
+     "image": {
+      "asset": "swimming-crop",
+      "alt": "Students learning to swim in the school pool",
+      "position": "30% 50%"
+     },
+     "wide": true
+    },
+    {
+     "title": "Boxing",
+     "tag": "Strength & Discipline",
+     "topic": "sport",
+     "text": "The boxing club — strength through discipline, and a new addition this year.",
+     "image": {
+      "asset": "boxing",
+      "alt": "A coach holding pads for a young boxer in headgear",
+      "position": "50% 50%"
+     },
+     "wide": false
+    },
+    {
+     "title": "Robotics",
+     "tag": "STEM & Innovation",
+     "topic": "stem",
+     "text": "In our robotics lab, students design, build, and test — learning to think like engineers by making things that work.",
+     "image": {
+      "asset": "activity-robotics",
+      "alt": "Students assembling a wheeled robot from a kit",
+      "position": "50% 50%"
+     },
+     "wide": false
+    },
+    {
+     "title": "Organic Farming",
+     "tag": "Hands-On Learning",
+     "topic": "life",
+     "text": "On our small organic farm, students sow, tend, and harvest — and come to understand where food comes from.",
+     "image": {
+      "asset": "farming",
+      "alt": "Students preparing soil beds on the school farm",
+      "position": "50% 50%"
+     },
+     "wide": true
+    },
+    {
+     "title": "Reading & Literacy",
+     "tag": "Love of Books",
+     "topic": "literacy",
+     "text": "A library and reading room for quiet reading and independent study — and for building the habit of reading for its own sake.",
+     "image": {
+      "asset": "library-reading-room",
+      "alt": "Students choosing books from the shelves of the library and reading room",
+      "position": "50% 50%"
+     },
+     "wide": false
+    },
+    {
+     "title": "Physical Training",
+     "tag": "Fitness & Movement",
+     "topic": "wellbeing",
+     "text": "Regular physical training on open grounds — part of how we look after the wellbeing of every student.",
+     "image": {
+      "asset": "pt-formation",
+      "alt": "",
+      "position": "50% 50%"
+     },
+     "wide": true
+    },
+    {
+     "title": "Smart Classrooms",
+     "tag": "Technology in Teaching",
+     "topic": "tech",
+     "text": "Our primary classrooms are equipped with a projector and computer, so that teachers and students can explore ideas together.",
+     "image": {
+      "asset": "learning-station",
+      "alt": "",
+      "position": "50% 50%"
+     },
+     "wide": false
+    }
+   ],
+   "end_text": "We choose our activities deliberately — not as entertainment, but as education. Each one builds something essential in the student.",
+   "end_button": {
+    "label": "Explore the campus",
+    "href": "/campus"
+   },
+   "end_link": {
+    "label": "All activities",
+    "href": "/campus-life#activities"
+   },
+   "topic_sport": "Sport",
+   "topic_stem": "STEM",
+   "topic_life": "Life skills",
+   "topic_literacy": "Literacy",
+   "topic_wellbeing": "Wellbeing",
+   "topic_tech": "Technology",
+   "swipe_hint": "Swipe to explore",
+   "scroll_hint": "Keep scrolling to explore"
+  },
+  "admissions": {
+   "eyebrow": "Admissions",
+   "title": "Begin Your Child's Journey *at AAEMS.*",
+   "open_label": "Admissions open",
+   "closed_label": "Admissions closed",
+   "closed_text": "**Admissions are closed for now.** Please keep checking our website for the next academic year. You are welcome to visit the campus and meet our teachers in the meantime.",
+   "visit_label": "Book a campus visit",
+   "process_title": "How admission works",
+   "process_text": "Admission to Grades 1–10 is by entrance examination. When admissions open, the process follows four steps.",
+   "steps": [
+    {
+     "title": "Enquire & Visit",
+     "text": "Call or email the school office. We encourage every family to visit the campus with their child before applying.",
+     "icon": "enquire"
+    },
+    {
+     "title": "Register",
+     "text": "Complete the registration form and pay the registration fee.",
+     "icon": "register"
+    },
+    {
+     "title": "Entrance Examination",
+     "text": "Your child sits the entrance examination on the announced date.",
+     "icon": "exam"
+    },
+    {
+     "title": "Admission & Documents",
+     "text": "If a place is offered, submit the required documents and complete the fee formalities.",
+     "icon": "documents"
+    }
+   ],
+   "process_link": {
+    "label": "Admissions in full",
+    "href": "/admissions"
+   },
+   "call_label": "Call the school office",
+   "email_label": "Email",
+   "visit_place_label": "Visit",
+   "image": {
+    "alt": "",
+    "position": "50% 50%",
+    "asset": "facade-wide"
+   },
+   "step_label": "Step",
+   "or_word": "or"
+  },
+  "seo": {
+   "title": "Ali Allana English Medium School, Akkalkuwa",
+   "description": "Ali Allana English Medium School, Akkalkuwa: English-medium, co-educational, Grades 1 to 10. A Candidate School for the IB Primary Years Programme.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%"
+   }
+  }
+ },
+ "about": {
+  "hero": {
+   "crumb": "About Us",
+   "eyebrow": "About AAEMS",
+   "title": "Our Story *& Purpose.*",
+   "lead": "A school built on faith, driven by a vision of excellence — and committed to raising the next generation of principled, globally aware leaders.",
+   "actions": [
+    {
+     "label": "Vision & Mission",
+     "href": "#vision"
+    },
+    {
+     "label": "Book a Campus Visit",
+     "href": "/book-a-visit"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "45% 50%",
+    "asset": "main-building"
+   },
+   "caption": "The main building, Akkalkuwa"
+  },
+  "story": {
+   "eyebrow": "Who We Are",
+   "title": "A Legacy of Learning, *A Vision for Tomorrow.*",
+   "lead": "Ali Allana English Medium School (AAEMS) was founded on the conviction that the highest ideals of faith and the highest standards of education are not in conflict — they are, in fact, inseparable.",
+   "body": "The school is part of Jamia Islamia Ishaatul Uloom, Akkalkuwa, a trust that has served education for close to half a century and is now extending that service to quality school education.",
+   "quote": "“My Lord, increase me in knowledge.”",
+   "quote_source": "The Qur’an, 20:114",
+   "body_after": "AAEMS is an English-medium, co-educational school for Grades 1 to 10 in Akkalkuwa, Nandurbar district. Our primary grades (1–5) are in candidacy for the IB Primary Years Programme — AAEMS is a Candidate School[*] for the Primary Years Programme — and Grades 6–10 follow the Maharashtra State Board.",
+   "chips": [
+    "IB PYP Candidate School[*]",
+    "Grades 1–10",
+    "Co-Ed School",
+    "Akkalkuwa, Nandurbar"
+   ],
+   "link": {
+    "label": "Why we chose the IB",
+    "href": "/why-ib"
+   },
+   "image": {
+    "alt": "",
+    "position": "50% 50%",
+    "asset": "facade-sunlit"
+   },
+   "inset": {
+    "alt": "A student reading",
+    "position": "62% 40%",
+    "asset": "boy-reading-book"
+   },
+   "badge_small": "A school of",
+   "badge": "Jamia Islamia Ishaatul Uloom, Akkalkuwa"
+  },
+  "vision": {
+   "eyebrow": "Vision & Mission",
+   "vision_label": "Our Vision",
+   "vision_title": "Responsible, Ethical & *Globally Aware* Individuals.",
+   "vision_text": "To develop responsible, ethical, and globally aware individuals who inquire deeply, think critically, and act purposefully — equipped with knowledge, guided by values, and committed to making a positive impact in the world.",
+   "vision_tags": [
+    "Deep Inquiry",
+    "Critical Thinking",
+    "Purposeful Action",
+    "Global Awareness",
+    "Values-Guided"
+   ],
+   "vision_image": {
+    "alt": "",
+    "position": "50% 30%",
+    "asset": "primary-years"
+   },
+   "mission_label": "Our Mission",
+   "mission_title": "Our Promise to *Every Student.*",
+   "mission_text": "Ali Allana English Medium School nurtures the intellectual, ethical, social, and spiritual growth of every student through rigorous, values-integrated education and intentional character building rooted in faith. We cultivate active inquirers who pursue meaningful questions, creative thinkers who imagine new possibilities, resilient learners who grow through challenges, and compassionate agents who contribute responsibly to their communities and the world.",
+   "mission_promise": "Above all, we prepare students to leave us not only capable, but principled — ready to act with conscience and purpose wherever they go.",
+   "mission_tags": [
+    "Active Inquirers",
+    "Creative Thinkers",
+    "Resilient Learners",
+    "Compassionate Agents"
+   ],
+   "mission_image": {
+    "alt": "",
+    "position": "54% 50%",
+    "asset": "flag-walk"
+   }
+  },
+  "director": {
+   "visible": true,
+   "eyebrow": "From the Director",
+   "title": "A message from *the Director*",
+   "lead": "Assalamu alaikum (peace be with you), and welcome to Ali Allana English Medium School.",
+   "body": "For close to half a century, Jamia Islamia Ishaatul Uloom has served the people of Akkalkuwa through education. This school carries that service into the school years, when a child’s habits of mind and character are formed.\n\nWe hold a simple conviction: a child in a small town deserves the same quality of schooling as a child anywhere in the world. Our students learn by asking questions, thinking for themselves and putting what they learn to use. In the primary grades we are working with the inquiry-based framework of the IB Primary Years Programme, as a Candidate School[*]. In the senior grades we prepare students thoroughly for the Maharashtra State Board examinations.\n\nKnowledge alone is not our aim. Our school is rooted in faith, and we want every student to leave us truthful, responsible and ready to serve: not only capable, but principled.\n\nWe also believe that quality should not depend on what a family can pay. With the support of the Trust and those who share its purpose, what a family pays here is not what the education costs.\n\nA strong nation is built one community at a time, and a community is built in its schools. We are grateful to the parents and teachers who are building this one with us. Come and see the school for yourself. You will be welcome.",
+   "name": "Javed Khan",
+   "roles": [
+    "Director, International Schools Division, Jamia Islamia Ishaatul Uloom",
+    "Head of School, Ali Allana English Medium School"
+   ]
+  },
+  "philosophy": {
+   "eyebrow": "Our Philosophy",
+   "title": "Education Beyond *the Classroom.*",
+   "lead": "An education that builds intellect and conscience together — developing the whole person, not just the academic.",
+   "panels": [
+    {
+     "name": "Character",
+     "text": "Building moral integrity, ethical grounding and intellectual rigour.",
+     "link": {
+      "label": "Our values",
+      "href": "#beliefs"
+     },
+     "image": {
+      "asset": "values-caring",
+      "alt": "A teacher leading primary students in a session on caring",
+      "position": "55% 35%"
+     }
+    },
+    {
+     "name": "Knowledge",
+     "text": "Encouraging inquiry, critical thinking and deep understanding.",
+     "link": {
+      "label": "Academics",
+      "href": "/academics"
+     },
+     "image": {
+      "asset": "primary-years",
+      "alt": "A primary student reading at a table in the library",
+      "position": "50% 24%"
+     }
+    },
+    {
+     "name": "Service",
+     "text": "Inspiring students to contribute to their communities with compassion and purpose.",
+     "link": {
+      "label": "Campus life",
+      "href": "/campus-life"
+     },
+     "image": {
+      "asset": "seeding",
+      "alt": "A student sowing on the school's organic farm",
+      "position": "58% 50%"
+     }
+    }
+   ]
+  },
+  "beliefs": {
+   "eyebrow": "Character Development",
+   "title": "What We *Believe In.*",
+   "lead": "Our approach to education is built on four interconnected pillars — each reinforcing the others, each essential to the whole person we aim to develop.",
+   "cards": [
+    {
+     "title": "Moral Integrity",
+     "icon": "integrity",
+     "text": "We believe education without ethics is incomplete. Every programme, every interaction is designed to strengthen a student's moral compass and sense of responsibility to others."
+    },
+    {
+     "title": "Wisdom & Reflection",
+     "icon": "wisdom",
+     "text": "Knowledge is only the beginning. We teach students to sit with difficult questions, to think across disciplines, and to develop the wisdom that comes from deep reflection."
+    },
+    {
+     "title": "Global Responsibility",
+     "icon": "global",
+     "text": "Our students are citizens of both their community and the world. A globally minded curriculum gives them the perspective to understand and engage with complex global issues."
+    },
+    {
+     "title": "Compassionate Action",
+     "icon": "compassion",
+     "text": "Service is not an add-on — it is a core outcome. We cultivate in students the habit of looking outward, contributing to their communities with both skill and heart."
+    }
+   ]
+  },
+  "convictions": {
+   "visible": true,
+   "items": [
+    {
+     "title": "Faith & Knowledge",
+     "text": "We hold that rigorous academics and deep spiritual grounding are not opposing forces — they are complementary paths to wisdom."
+    },
+    {
+     "title": "Inquiry-Led Learning",
+     "text": "Through inquiry-led teaching, we cultivate students who ask meaningful questions — not just students who produce correct answers."
+    },
+    {
+     "title": "Principled Action",
+     "text": "Above all, we measure our success by the quality of character our students carry into the world — not only by grades or accolades."
+    }
+   ]
+  },
+  "leadership": {
+   "eyebrow": "Leadership Approach",
+   "title": "How We Lead *the Learning.*",
+   "lead": "Every decision at AAEMS — from how we structure classrooms to how we schedule the day — flows from our three-part commitment to our students.",
+   "items": [
+    {
+     "title": "Student at the Centre",
+     "icon": "student",
+     "text": "Every policy, every programme, every hire is evaluated against one question: does this serve our students' holistic development? The student is not the recipient of education — they are its agent."
+    },
+    {
+     "title": "Excellence Without Exception",
+     "icon": "excellence",
+     "text": "We do not accept the idea that values-based education means lower academic standards. We hold ourselves to demanding standards, in the classroom and beyond it — because our students deserve that."
+    },
+    {
+     "title": "Community as Classroom",
+     "icon": "community",
+     "text": "AAEMS does not exist in isolation. We want learning to reach beyond the school gate, into the life of the community — because we believe the most powerful learning happens at the intersection of knowledge and real life."
+    }
+   ]
+  },
+  "cta": {
+   "eyebrow": "Join Our Community",
+   "title": "Come and See It *for Yourself.*",
+   "text": "The best way to understand AAEMS is to walk through its gates, meet its people, and feel the energy of its campus. We welcome you.",
+   "actions": [
+    {
+     "label": "Admissions",
+     "href": "/admissions"
+    },
+    {
+     "label": "Schedule a Visit",
+     "href": "/book-a-visit"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "50% 50%",
+    "asset": "flag-avenue"
+   }
+  },
+  "seo": {
+   "title": "About Us",
+   "description": "About Ali Allana English Medium School, Akkalkuwa: a school of Jamia Islamia Ishaatul Uloom for Grades 1 to 10, rooted in faith and built on character.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%"
+   }
+  }
+ },
+ "why-ib": {
+  "hero": {
+   "crumb": "Why the IB?",
+   "eyebrow": "Primary Years Programme · Grades 1–5",
+   "title": "Why *the IB?*",
+   "lead": "Why a school in the tribal belt of Nandurbar chose the Primary Years Programme — and what it means for your child.",
+   "actions": [
+    {
+     "label": "The Questions Parents Ask",
+     "href": "#questions"
+    },
+    {
+     "label": "Book a Campus Visit",
+     "href": "/book-a-visit"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "50% 35%",
+    "asset": "worksheets-group"
+   },
+   "caption": "Students learning together",
+   "chapters_label": "On this page"
+  },
+  "fair": {
+   "menu_label": "A Fair Question",
+   "eyebrow": "A Fair Question",
+   "title": "Why Would a School Like Ours *Choose This?*",
+   "lead": "We are a State Board school in Akkalkuwa. Most of our families pay about a thousand rupees a month. Most of our teachers had never heard of the International Baccalaureate two years ago. And we have chosen to take our primary years through the most demanding primary curriculum in the world.",
+   "body": "People ask us why, and they are right to. The honest answer is not that the IB is prestigious, though it is. It is that when we looked carefully at what we wanted for our children — minds that ask, character that holds, and a sense of belonging to the whole human family — we found that the IB had written it down more clearly than any other curriculum we could find. This page explains that answer properly.",
+   "callout": "Ali Allana English Medium School is a Candidate School[*] for the Primary Years Programme (PYP), Grades 1–5. We do not offer the Middle Years Programme or the Diploma Programme; Grades 6–10 follow the Maharashtra State Board."
+  },
+  "what": {
+   "visible": true,
+   "menu_label": "In Brief",
+   "eyebrow": "In Brief",
+   "title": "What *the IB Is.*",
+   "lead": "A non-profit educational foundation, started in Geneva in 1968, whose programmes are now taught in schools across the world.",
+   "body": "The International Baccalaureate (IB) is not a textbook or a syllabus. It is a framework for how children learn: through inquiry rather than dictation, around big ideas rather than isolated facts, with a clear picture of the kind of person the school is trying to help a child become. That picture is the IB learner profile — ten attributes, from inquirer and thinker to caring, principled and open-minded.\n\nIn the Primary Years Programme, a Grade 2 class does not simply cover \"water\" in the science chapter. It spends weeks inquiring into how water shapes the lives of people — including their own town — asking questions, investigating, and taking some action with what they learn. Reading, writing and mathematics are taught rigorously, but inside that inquiry, so that children understand why they are learning them.",
+   "mission": "“The International Baccalaureate aims to develop inquiring, knowledgeable and caring young people who help to create a better and more peaceful world through intercultural understanding and respect.”",
+   "mission_source": "IB mission statement"
+  },
+  "figures": {
+   "visible": true,
+   "items": [
+    {
+     "value": "1968",
+     "label": "founded, Geneva",
+     "href": "https://www.ibo.org/about-the-ib/facts-and-figures/"
+    },
+    {
+     "value": "6,200+",
+     "label": "schools in over 160 countries",
+     "href": "https://www.ibo.org/about-the-ib/facts-and-figures/"
+    },
+    {
+     "value": "273",
+     "label": "IB World Schools in India; 181 offer the PYP",
+     "href": "https://www.ibo.org/country/IN/"
+    },
+    {
+     "value": "1983",
+     "label": "Association of Indian Universities first recognised the IB Diploma",
+     "href": "https://www.ibo.org/country/IN/"
+    }
+   ],
+   "note": "Source: [ibo.org](https://www.ibo.org/about-the-ib/facts-and-figures/), checked May 2026. The university recognition applies to the IB Diploma Programme, which AAEMS does not offer; it is noted here only to show the standing of the organisation whose primary programme we have adopted."
+  },
+  "fits": {
+   "visible": true,
+   "menu_label": "Why It Fits",
+   "eyebrow": "The Heart of It",
+   "title": "Why It Fits What We *Already Believe.*",
+   "lead": "The IB names ten attributes of a learner. Our tradition named them first. When we read the IB’s aims beside the sources that shape this school, we did not find a foreign idea we would have to adapt to — we found our own convictions, stated in a language the world shares.",
+   "ib_label": "The IB says",
+   "ours_label": "Our tradition says",
+   "pairs": [
+    {
+     "title": "International-mindedness",
+     "icon": "globe",
+     "ib": "The IB asks schools to develop “internationally minded people who, recognising their common humanity and shared guardianship of the planet, help to create a better and more peaceful world.” It wants children to understand that other people, with their differences, can also be right.",
+     "quote": "“O mankind, We created you from a male and a female and made you peoples and tribes so that you may come to know one another. Truly the most noble of you in the sight of God is the most righteous of you.”",
+     "source": "The Qur’an, 49:13"
+    },
+    {
+     "title": "Inquiry",
+     "icon": "inquiry",
+     "ib": "The PYP is built on inquiry: children learn by asking, investigating and constructing understanding, not by receiving it. The IB learner is an inquirer first — someone who never stops asking.",
+     "quote": "“My Lord, increase me in knowledge.”",
+     "source": "The Qur’an, 20:114"
+    },
+    {
+     "title": "Character",
+     "icon": "character",
+     "ib": "Of the ten learner-profile attributes, more than half are about character rather than intellect: principled, caring, open-minded, balanced, reflective, courageous. The IB measures a school by the people it produces, not only the marks.",
+     "quote": "“I was sent only to perfect good character.”",
+     "source": "The Prophet Muhammad, peace be upon him · Hadith (Musnad Aḥmad)"
+    }
+   ],
+   "closing": "We are a school rooted in faith. The Primary Years Programme is the framework through which our children learn; the values in which they learn are ours, and every family is welcome here. That is the combination we were looking for, and we did not find it anywhere else."
+  },
+  "access": {
+   "visible": true,
+   "menu_label": "Access",
+   "eyebrow": "Access",
+   "title": "Why for *These Children.*",
+   "lead": "The best education in the world is mostly reserved for those who can pay for it. We think that is a failure of imagination, not of economics.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%",
+    "asset": "newspaper-cutting"
+   },
+   "inset": {
+    "alt": "",
+    "position": "50% 50%",
+    "asset": "newspapers-group"
+   },
+   "intro": "In India the IB is almost entirely a programme for the wealthy, in the big cities. We intend to show that it does not have to be.",
+   "body": "Our commitment is simple: an IB education at a fee a family in Akkalkuwa can afford. We do not get there by cutting what matters — teacher training and teacher pay are protected. We get there the way Jamia Islamia Ishaatul Uloom has always worked: through the support of the Trust and of those who share its purpose, so that what a family pays is not what the education costs.\n\nThe PYP works in ordinary places. Akkalkuwa is an ordinary place.",
+   "last": "And it gives us something harder to measure: a child from Akkalkuwa who has spent five years as an inquirer, a thinker and a communicator walks into Grade 6 — and into the rest of life — believing that where you are born does not decide what you can become."
+  },
+  "practice": {
+   "visible": true,
+   "menu_label": "In Practice",
+   "eyebrow": "In Practice",
+   "title": "What It Means for *Your Child.*",
+   "lead": "The PYP is being offered in Grades 1–5 on a trial basis during candidacy. Here is what changes in the classroom, and what does not.",
+   "changes_title": "What *changes*",
+   "changes": [
+    "Lessons are organised around units of inquiry — big questions that bring subjects together — rather than one textbook chapter at a time.",
+    "Children are expected to ask, investigate, explain and reflect, not only to answer. Classrooms are busier and more talkative.",
+    "Assessment looks at understanding and skills over time, through work the children actually do, not only through term examinations.",
+    "The learner profile is used openly: children know what it means to be principled or open-minded, and are noticed when they are.",
+    "Every PYP teacher receives sustained professional development and is supported by an experienced leadership team."
+   ],
+   "stays_title": "What *stays*",
+   "stays": [
+    "English remains the medium of instruction; Hindi and Marathi are taught; Urdu is an optional additional language.",
+    "Reading, writing and mathematics are taught rigorously every day — inside the inquiry, not instead of it.",
+    "Grades 6–10 continue on the Maharashtra State Board, leading to the Grade 10 board examination.",
+    "The school’s culture — rooted in faith, respectful of every faith — is unchanged.",
+    "Fees remain within reach of our families."
+   ]
+  },
+  "teachers": {
+   "visible": true,
+   "menu_label": "Teachers",
+   "eyebrow": "Our Teachers",
+   "title": "What It Means for *Our Teachers.*",
+   "lead": "The IB cannot be bought or installed. It exists only in teachers who have learned to teach this way.",
+   "body": "Almost every teacher at AAEMS was new to the PYP when we began, and we chose to see that as the point rather than the problem: a school that develops its own teachers into people capable of running quality institutions anywhere is building something larger than one campus.\n\nThat is why professional development is protected in our budget, why our leadership team treats teacher growth as part of its own job, and why we recruit across India and abroad for people who would rather build a school than inherit one. If that describes you, read our [Careers page](/careers).",
+   "image": {
+    "alt": "",
+    "position": "50% 30%",
+    "asset": "values-caring"
+   }
+  },
+  "journey": {
+   "menu_label": "Where We Are",
+   "eyebrow": "The Journey",
+   "title": "Where *We Are.*",
+   "lead": "AAEMS became a Candidate School[*] for the Primary Years Programme in October 2026. Candidacy is the period in which a school implements the programme under the IB’s guidance, trains its teachers, builds its policies and practices, and is visited and evaluated by the IB before a decision on authorization is made.",
+   "callout": "During this period the PYP is not being offered under authorized status but only on a trial basis, as a candidate school. Candidate status gives no guarantee that authorization will be granted. We say this plainly because it is true, and because a school that asks its children to be principled should be principled about its own status.",
+   "steps": [
+    {
+     "title": "Consideration",
+     "text": "The school studies the programme and prepares to apply.",
+     "state": "done"
+    },
+    {
+     "title": "Candidacy",
+     "text": "Since October 2026: the PYP runs in Grades 1–5 on a trial basis, teachers train and policies are built.",
+     "state": "now"
+    },
+    {
+     "title": "Verification visit",
+     "text": "The IB visits the school to see the programme in practice.",
+     "state": "next"
+    },
+    {
+     "title": "Authorization decision",
+     "text": "The IB decides whether to authorize the school. It is not guaranteed.",
+     "state": "next"
+    }
+   ],
+   "here_label": "We are here",
+   "closing": "What we can promise is the work: an experienced PYP leadership team, teachers in sustained training, and a programme already running in Grades 1–5 that you are welcome to come and see."
+  },
+  "questions": {
+   "visible": true,
+   "menu_label": "Questions",
+   "eyebrow": "Honest Questions",
+   "title": "The Questions *Parents Ask.*"
+  },
+  "closing": {
+   "visible": true,
+   "eyebrow": "One Community at a Time",
+   "quote": "“…and made you peoples and tribes so that you may come to know one another.”",
+   "source": "The Qur’an, 49:13",
+   "text": "The IB wants children who recognise their common humanity. So do we. We are building a school in Akkalkuwa where that recognition begins — one classroom, one community at a time.",
+   "actions": [
+    {
+     "label": "See the Primary Years Programme",
+     "href": "/academics#primary"
+    },
+    {
+     "label": "Book a Campus Visit",
+     "href": "/book-a-visit"
+    }
+   ]
+  },
+  "seo": {
+   "title": "Why the IB?",
+   "description": "Why Ali Allana English Medium School in Akkalkuwa chose to become a Candidate School for the IB Primary Years Programme, and what it means for your child.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%"
+   }
+  }
+ },
+ "academics": {
+  "hero": {
+   "crumb": "Academics",
+   "eyebrow": "Academics at AAEMS",
+   "title": "Learning with *Understanding.*",
+   "lead": "Inquiry in the primary years, the Maharashtra State Board in the secondary years — and character throughout.",
+   "primary_name": "Primary Years",
+   "primary_detail": "Grades 1–5 · IB PYP Candidate School[*]",
+   "secondary_name": "Secondary Years",
+   "secondary_detail": "Grades 6–10 · Maharashtra State Board",
+   "cards": [
+    {
+     "label": "Read",
+     "image": {
+      "asset": "primary-years",
+      "alt": "",
+      "position": "50% 30%"
+     }
+    },
+    {
+     "label": "Build",
+     "image": {
+      "asset": "activity-robotics",
+      "alt": "",
+      "position": "50% 40%"
+     }
+    },
+    {
+     "label": "Inquire",
+     "image": {
+      "asset": "values-caring",
+      "alt": "",
+      "position": "50% 25%"
+     }
+    }
+   ]
+  },
+  "overview": {
+   "eyebrow": "Academics at AAEMS",
+   "title": "Two Stages, *One School.*",
+   "lead": "AAEMS teaches Grades 1 to 10 in English. Our primary grades (1–5) are in candidacy for the IB Primary Years Programme. Our secondary grades (6–10) follow the Maharashtra State Board. Across both, we teach for understanding and for character — not only for examinations."
+  },
+  "primary": {
+   "eyebrow": "Grades 1–5 · IB PYP Candidate School[*]",
+   "title": "The Primary *Years*",
+   "grades": "Grades 1 – 5",
+   "ages": "Ages 6 – 10",
+   "lead": "Ali Allana English Medium School is a Candidate School[*] for the IB Primary Years Programme (PYP). The PYP is a transdisciplinary framework that nurtures the whole child.",
+   "body": "During candidacy, the PYP is not being offered under authorized status but only on a trial basis, as a candidate school. Our primary teachers are planning together and building our programme of inquiry, so that students learn how to question, how to connect ideas, and how to act on what they learn.",
+   "button": {
+    "label": "Admissions",
+    "href": "/admissions"
+   },
+   "image": {
+    "alt": "Primary years students reading and working together at a table",
+    "position": "50% 30%",
+    "asset": "primary-years"
+   },
+   "steps_label": "How the PYP works",
+   "steps": [
+    {
+     "title": "Inquiry-Led",
+     "icon": "question",
+     "text": "Students construct meaning through structured, guided, and open inquiry — not passive absorption."
+    },
+    {
+     "title": "Transdisciplinary",
+     "icon": "web",
+     "text": "Six themes connect learning to real-world issues that reach across subject boundaries."
+    },
+    {
+     "title": "Concept-Driven",
+     "icon": "bulb",
+     "text": "Big concepts such as form, function, causation, and responsibility anchor learning at every age."
+    },
+    {
+     "title": "Action",
+     "icon": "hand",
+     "text": "Learning is meant to lead somewhere — to thoughtful, responsible action in school and at home."
+    }
+   ],
+   "loop": "Action raises new questions — and the inquiry begins again."
+  },
+  "themes": {
+   "visible": true,
+   "eyebrow": "The PYP Framework",
+   "title": "Six Transdisciplinary *Themes.*",
+   "lead": "The PYP organises learning around six transdisciplinary themes — significant and relevant to every student's life.",
+   "hint": "Swipe through the six themes",
+   "ask_label": "A child might ask",
+   "items": [
+    {
+     "title": "Who We Are",
+     "icon": "people",
+     "tone": "mint",
+     "ask": "What makes a good friend?",
+     "text": "An inquiry into human nature — beliefs, values, health, relationships, and what it means to live in communities."
+    },
+    {
+     "title": "Where We Are in Place and Time",
+     "icon": "clock",
+     "tone": "sand",
+     "ask": "How did my grandparents live when they were my age?",
+     "text": "Exploring history, personal histories, migration, journeys, and our connections to the world across time."
+    },
+    {
+     "title": "How We Express Ourselves",
+     "icon": "palette",
+     "tone": "lilac",
+     "ask": "How can a story make people feel something?",
+     "text": "Discovering how ideas, beliefs, and creativity are expressed and valued across cultures and disciplines."
+    },
+    {
+     "title": "How the World Works",
+     "icon": "gear",
+     "tone": "sky",
+     "ask": "Where does the rain come from?",
+     "text": "Natural and human-made systems — how they function, their impacts, and how we interact with them."
+    },
+    {
+     "title": "How We Organise Ourselves",
+     "icon": "grid",
+     "tone": "peach",
+     "ask": "How does food get from the farm to our plate?",
+     "text": "Human-made systems and communities — organisations, social decision-making, and economic activity."
+    },
+    {
+     "title": "Sharing the Planet",
+     "icon": "leaf",
+     "tone": "teal",
+     "ask": "How can we use less water at school?",
+     "text": "Rights and responsibilities in the struggle to share finite resources — communities, relationships, and opportunity."
+    }
+   ]
+  },
+  "teach": {
+   "visible": true,
+   "eyebrow": "Our Teaching Approach",
+   "title": "How *We Teach.*",
+   "lead": "We are moving our teaching beyond rote memorisation and towards real understanding. This is a journey — one we have begun in our primary grades and are extending, step by step, across the school.",
+   "image": {
+    "alt": "Students reading and inquiring in a thoughtful learning environment",
+    "position": "50% 50%",
+    "asset": "group-study"
+   },
+   "cards": [
+    {
+     "title": "Wonder-Led Inquiry",
+     "icon": "spark",
+     "text": "A unit of inquiry begins not with a textbook but with a provocation — a photograph, a question, a real-world problem — designed to spark genuine curiosity."
+    },
+    {
+     "title": "Collaborative Construction",
+     "icon": "people",
+     "text": "Students learn alongside and from each other. Collaborative tasks, group inquiry, and peer reflection are part of how lessons are planned."
+    },
+    {
+     "title": "Concept-Anchored Learning",
+     "icon": "link",
+     "text": "Rather than isolated facts, we anchor learning to powerful, transferable concepts — so students can make meaning across disciplines and apply learning in new contexts."
+    },
+    {
+     "title": "Values-Integrated",
+     "icon": "heart",
+     "text": "Character education is not a separate class at AAEMS — it runs through every subject, every project, every conversation between teacher and student."
+    }
+   ]
+  },
+  "secondary": {
+   "eyebrow": "Grades 6–10",
+   "title": "The Secondary *Years.*",
+   "lead": "From Grade 6, students follow the Maharashtra State Board curriculum, leading to the Std 10 board examination.",
+   "image": {
+    "alt": "",
+    "position": "50% 40%",
+    "asset": "robotics"
+   },
+   "badge_title": "Grades 6 – 10",
+   "badge_text": "Ages 11 – 16 · Maharashtra State Board",
+   "text": "Our secondary school builds the knowledge and study habits students need for the board examination — and the character to use that knowledge well.",
+   "points": [
+    {
+     "text": "Maharashtra State Board curriculum, taught in English",
+     "icon": "book"
+    },
+    {
+     "text": "Preparation for the Std 10 board examination",
+     "icon": "exam"
+    },
+    {
+     "text": "Day scholars and boarders learn together",
+     "icon": "home"
+    },
+    {
+     "text": "Sports clubs and co-curricular activities alongside academics",
+     "icon": "ball"
+    }
+   ]
+  },
+  "languages": {
+   "visible": true,
+   "eyebrow": "Across the School · Grades 1 – 10",
+   "title": "Languages *& Character*",
+   "text": "English is the medium of instruction throughout. Character is not a separate subject — it runs through lessons, routines, and the way adults and children treat one another.",
+   "points": [
+    {
+     "text": "English medium in every grade",
+     "icon": "chat"
+    },
+    {
+     "text": "Hindi and Marathi are taught; Urdu is offered as an optional additional language",
+     "icon": "book"
+    },
+    {
+     "text": "Co-educational in all grades",
+     "icon": "coed"
+    },
+    {
+     "text": "Hostels for boys and girls from Std 6",
+     "icon": "home"
+    }
+   ]
+  },
+  "profile": {
+   "visible": true,
+   "eyebrow": "The IB Learner Profile",
+   "title": "The IB *Learner Profile.*",
+   "lead": "The IB learner profile represents ten attributes valued by IB World Schools. As a Candidate School[*] for the PYP, we are working with these attributes in our primary grades. IB learners strive to be:",
+   "quote": "“…and made you peoples and tribes that you may know one another.”",
+   "quote_source": "The Qur’an, 49:13"
+  },
+  "cta": {
+   "eyebrow": "Admissions",
+   "title": "Come and See *Learning in Action.*",
+   "text": "The best way to understand how we teach is to visit. Meet our teachers, see a classroom, and ask us anything.",
+   "actions": [
+    {
+     "label": "Admissions",
+     "href": "/admissions"
+    },
+    {
+     "label": "Ask a Question",
+     "href": "/contact"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "45% 50%",
+    "asset": "library-reading-room"
+   }
+  },
+  "seo": {
+   "title": "Academics",
+   "description": "Academics at AAEMS, Akkalkuwa: Grades 1 to 5 are in candidacy for the IB Primary Years Programme, and Grades 6 to 10 follow the Maharashtra State Board.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%"
+   }
+  }
+ },
+ "calendar": {
+  "hero": {
+   "crumb": "Calendar",
+   "eyebrow": "Academic Year 2026–27",
+   "title": "School *Calendar.*",
+   "lead": "Academic year 2026–27: term dates, examinations, holidays, parent–teacher meetings and events.",
+   "actions": [
+    {
+     "label": "Key Dates",
+     "href": "#key-dates"
+    },
+    {
+     "label": "Month by Month",
+     "href": "#months"
+    }
+   ],
+   "next_label": "Coming up next",
+   "now_label": "Happening now",
+   "done_label": "Coming up",
+   "done_text": "All the dates for this year have passed. The next calendar will appear here."
+  },
+  "key_dates": {
+   "eyebrow": "At a Glance",
+   "title": "Key *Dates.*",
+   "lead": "The dates that shape the year. Add the calendar to your phone and every change reaches you automatically.",
+   "google_label": "Add to Google Calendar",
+   "subscribe_label": "Subscribe (iPhone / Outlook)",
+   "calendar_id": "c_c942d3f42a5fc0b9b93f127313dd0fee97cfd7912555fa2bb0bbb6a19aad2e5a@group.calendar.google.com",
+   "note": "On an iPhone the Subscribe link opens the Calendar app; on Android use “Add to Google Calendar”."
+  },
+  "months": {
+   "eyebrow": "The Whole Year",
+   "title": "Month *by Month.*",
+   "lead": "Holidays, examinations, PTMs and school events for 2026–27. Dates marked “tentative” depend on the sighting of the moon.",
+   "empty": "No dates of this kind are listed for this year."
+  },
+  "list_words": {
+   "cat_holiday": "Holiday",
+   "cat_exam": "Exam",
+   "cat_ptm": "PTM",
+   "cat_event": "Event",
+   "cat_term": "Term",
+   "filter_all": "All",
+   "filter_holiday": "Holidays",
+   "filter_exam": "Examinations",
+   "filter_ptm": "PTMs",
+   "filter_event": "Events",
+   "showing": "Showing",
+   "count_all": "date / dates",
+   "count_holiday": "holiday / holidays",
+   "count_exam": "examination / examinations",
+   "count_ptm": "PTM / PTMs",
+   "count_event": "event / events",
+   "this_month": "This month",
+   "past_label": "Past",
+   "hide_label": "Hide",
+   "tentative": "Tentative"
+  },
+  "live": {
+   "visible": true,
+   "eyebrow": "Live",
+   "title": "The Live *Calendar.*",
+   "lead": "Updated by the school office. If a date above and a date here ever differ, this one is current.",
+   "link_label": "Add to Google Calendar"
+  },
+  "cta": {
+   "eyebrow": "School Office",
+   "title": "We're Here *to Help.*",
+   "text": "Have a question not answered here? The school office is happy to speak with you directly.",
+   "actions": [
+    {
+     "label": "Contact the Office",
+     "href": "/contact"
+    },
+    {
+     "label": "Admissions",
+     "href": "/admissions"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "50% 45%",
+    "asset": "campus-lawn"
+   }
+  },
+  "seo": {
+   "title": "School Calendar",
+   "description": "The AAEMS school calendar for 2026-27: term dates, examinations, holidays, parent-teacher meetings and events, with a live calendar to add to your phone.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%"
+   }
+  }
+ },
+ "admissions": {
+  "hero": {
+   "crumb": "Admissions",
+   "eyebrow": "Admissions",
+   "title": "Join the *AAEMS Family.*",
+   "lead": "Admission to Grades 1–10 is by entrance examination. Here is everything a family needs: the steps, the stages, the documents and how to reach us.",
+   "actions": [
+    {
+     "label": "Begin Your Enquiry",
+     "href": "#visit"
+    },
+    {
+     "label": "Book a Campus Visit",
+     "href": "/book-a-visit"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "50% 28%",
+    "asset": "primary-years"
+   },
+   "status_title": "Admissions Status",
+   "closed_label": "Closed for now",
+   "open_label": "Open",
+   "card_link": {
+    "label": "Contact the Office",
+    "href": "/contact"
+   }
+  },
+  "reasons": {
+   "visible": true,
+   "eyebrow": "Why Choose AAEMS",
+   "title": "What Makes Us *Different.*",
+   "lead": "Choosing a school is one of the most important decisions a family makes. Here are the reasons families from across the region choose AAEMS.",
+   "cards": [
+    {
+     "title": "Inquiry-Driven Learning",
+     "icon": "search",
+     "text": "We teach for understanding, not just for tests. AAEMS is a Candidate School[*] for the IB Primary Years Programme in Grades 1–5, and Grades 6–10 follow the Maharashtra State Board."
+    },
+    {
+     "title": "Values-Integrated Education",
+     "icon": "heart",
+     "text": "At AAEMS, academic rigour and moral formation are inseparable. Every programme, every lesson, and every interaction is designed to develop students who are not only capable, but principled."
+    },
+    {
+     "title": "A Campus That Nourishes",
+     "icon": "leaf",
+     "text": "A green campus in Akkalkuwa — with a swimming pool, a robotics lab, a small organic farm, and open grounds that turn the whole campus into a classroom."
+    },
+    {
+     "title": "Dedicated, Trained Educators",
+     "icon": "teacher",
+     "text": "Our teachers are not just qualified — they are committed. AAEMS invests in their continuing professional development and looks for educators who see teaching as a vocation, not just a profession."
+    }
+   ]
+  },
+  "process": {
+   "visible": true,
+   "eyebrow": "How Admission Works",
+   "title": "The Admissions *Process.*",
+   "lead": "Admission to Grades 1–10 is by entrance examination. When admissions open for the next academic year, the process will follow these four steps.",
+   "steps": [
+    {
+     "title": "Enquire & Visit",
+     "icon": "chat",
+     "link": {
+      "label": "Start here",
+      "href": "#visit"
+     },
+     "text": "Call or email the school office. We encourage every family to visit the campus with their child before applying."
+    },
+    {
+     "title": "Register",
+     "icon": "form",
+     "link": {
+      "label": "",
+      "href": ""
+     },
+     "text": "Complete the registration form and pay the registration fee."
+    },
+    {
+     "title": "Entrance Examination",
+     "icon": "pencil",
+     "link": {
+      "label": "",
+      "href": ""
+     },
+     "text": "Your child sits the entrance examination on the announced date. The office will share the date and what to expect."
+    },
+    {
+     "title": "Admission & Documents",
+     "icon": "shield",
+     "link": {
+      "label": "The documents",
+      "href": "#documents"
+     },
+     "text": "If a place is offered, submit the required documents and complete the fee formalities to confirm admission."
+    }
+   ],
+   "note": "Registration and entrance examination dates for the next academic year will be announced on this page. Please keep checking here, or contact the office.",
+   "step_label": "Step"
+  },
+  "guide": {
+   "visible": true,
+   "eyebrow": "Preparing for Admission",
+   "title": "Age and the *Entrance Examination.*",
+   "lead": "Admissions for this session are closed and will reopen soon. Admission is granted purely on merit and on the seats available in each class. The guidance below will help families prepare.",
+   "age_title": "Age",
+   "age_points": [
+    "A child entering Grade 1 should have completed six years of age by 31 December of the year of admission, in line with Maharashtra State rules.",
+    "For Grades 2 to 10, a child is placed in the grade that follows the one completed at the previous school, as shown on the transfer certificate and report card.",
+    "Boarding is open to students from Grade 6 onwards."
+   ],
+   "docs_title": "Documents to bring when admissions open",
+   "docs_text": "Student’s birth certificate, previous report card, transfer certificate, student’s Aadhaar card, parents’ Aadhaar cards, address proof and four photographs.",
+   "exam_title": "The entrance examination",
+   "exam_text": "Every child seeking admission is assessed, so that we can be sure the school is the right place for the child.",
+   "exam_points": [
+    "**Grades 1 to 5:** a short, friendly assessment of reading, writing and number work at the level of the grade the child has completed. For Grade 1, this is an informal meeting with the child, not a written paper.",
+    "**Grades 6 to 10:** a written paper in English and Mathematics at the level of the grade the child has completed. We look for a sound foundation in reading, writing and arithmetic.",
+    "**Marathi:** Marathi is a compulsory subject in all State schools of Maharashtra. For students coming from outside Maharashtra, we also check their readiness to learn Marathi.",
+    "No coaching or special preparation is needed. The assessment follows what a child has already been taught.",
+    "We decide on a child’s readiness to learn with us, never on a family’s ability to pay.",
+    "Results are shared with parents within 24 hours."
+   ]
+  },
+  "entry": {
+   "eyebrow": "Grades & Entry Points",
+   "title": "Find the *Right Stage.*",
+   "lead": "AAEMS admits students into Grades 1–10. Below is a summary of our two stages and how the curriculum is structured.",
+   "stages": [
+    {
+     "name": "Primary",
+     "title": "Primary Years",
+     "grades": "Grades 1 – 5",
+     "curriculum": "Candidate School[*] for the IB Primary Years Programme",
+     "who": "Day scholars",
+     "image": {
+      "asset": "gallery-walk",
+      "alt": "",
+      "position": "50% 35%"
+     }
+    },
+    {
+     "name": "Secondary",
+     "title": "Secondary Years",
+     "grades": "Grades 6 – 10",
+     "curriculum": "Maharashtra State Board",
+     "who": "Day scholars & boarders",
+     "image": {
+      "asset": "group-study",
+      "alt": "",
+      "position": "50% 35%"
+     }
+    }
+   ],
+   "note": "Early years are offered separately at GM Vastanvi Islamic Montessori (GMVIM). *Please see the [IB candidacy statement](#ib-status) at the foot of this page."
+  },
+  "documents": {
+   "visible": true,
+   "eyebrow": "Step 4 · Admission & Documents",
+   "title": "Documents *Required.*",
+   "lead": "At admission, please bring the documents below. Tick them off as you gather them — it is only for you, nothing is saved or sent.",
+   "items": [
+    "The student's birth certificate",
+    "Previous report card",
+    "Transfer certificate",
+    "The student's Aadhaar card",
+    "The parents' Aadhaar cards",
+    "Address proof",
+    "Four photographs"
+   ],
+   "ready_word": "ready",
+   "of_word": "of",
+   "clear_label": "Clear",
+   "done_message": "Everything is ready for admission day."
+  },
+  "fees": {
+   "visible": true,
+   "eyebrow": "Fees",
+   "title": "Fees *& Boarding.*",
+   "lead": "Fee details for the coming academic year are available from the school office — please call {phone} or write to {email}.",
+   "day_title": "Day scholars",
+   "day_what": "Tuition only",
+   "day_text": "Grades 1–10",
+   "board_title": "Boarders",
+   "board_what": "Tuition and hostel charges",
+   "board_text": "Boarding is available for Grades 6–10, with separate hostels for boys and girls.",
+   "board_link": {
+    "label": "Boarding & Hostel",
+    "href": "/campus-life#boarding"
+   }
+  },
+  "faq": {
+   "visible": true,
+   "eyebrow": "FAQs",
+   "title": "Frequently Asked *Questions.*",
+   "lead": "Have a question not answered here? The school office is happy to speak with you directly.",
+   "link": {
+    "label": "Contact the Office",
+    "href": "/contact"
+   }
+  },
+  "enquire": {
+   "eyebrow": "Step 1 · Enquire & Visit",
+   "title": "Begin Your *Enquiry.*",
+   "lead": "Call or email the school office. We encourage every family to visit the campus with their child before applying.",
+   "link": {
+    "label": "Book a Campus Visit",
+    "href": "/book-a-visit"
+   }
+  },
+  "contact": {
+   "visible": true,
+   "call_title": "Call Us",
+   "call_text": "Speak directly with the school office.",
+   "email_title": "Email Us",
+   "email_text": "Send us your questions anytime.",
+   "visit_title": "Visit Us",
+   "visit_text": "Ali Allana English Medium School"
+  },
+  "cta": {
+   "eyebrow": "Admissions",
+   "title": "Your Child's Journey *Begins Here.*",
+   "text": "Admissions are closed for now. Keep checking this page for the next academic year, and feel free to contact the office with any questions.",
+   "actions": [
+    {
+     "label": "Get in Touch",
+     "href": "/contact"
+    },
+    {
+     "label": "Explore the Campus",
+     "href": "/campus"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "35% 50%",
+    "asset": "students-path"
+   }
+  },
+  "seo": {
+   "title": "Admissions",
+   "description": "Admissions at Ali Allana English Medium School, Akkalkuwa: the process, age rules, entrance assessment and documents. Admissions will reopen soon.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%"
+   }
+  }
+ },
+ "book-a-visit": {
+  "hero": {
+   "crumb": "Book a Visit",
+   "eyebrow": "Visit AAEMS",
+   "title": "Come and See It *for Yourself.*",
+   "lead": "The best way to understand AAEMS is to see it. Call us to arrange a visit — meet our teachers, walk the grounds, and see the school first-hand.",
+   "action": {
+    "label": "Request a Visit",
+    "href": "#visit"
+   },
+   "call_label": "Call",
+   "image": {
+    "alt": "The main school building",
+    "position": "50% 45%",
+    "asset": "aerial-signboard"
+   },
+   "kicker": "You are invited",
+   "card_title": "A visit to Ali Allana English Medium School",
+   "where_label": "Where",
+   "when_label": "When",
+   "when": "By arrangement with the office",
+   "bring_label": "Bring",
+   "bring": "Your child, and your questions",
+   "card_link": {
+    "label": "Request a time",
+    "href": "#visit"
+   }
+  },
+  "book": {
+   "eyebrow": "Before You Come",
+   "title": "Visits Are *by Arrangement.*",
+   "steps": [
+    {
+     "title": "Call or request a visit",
+     "icon": "phone",
+     "text": "Please call ahead, or send the form on this page, so that we can arrange a time."
+    },
+    {
+     "title": "The office confirms",
+     "icon": "check",
+     "text": "The office will confirm a time and someone to show you around."
+    },
+    {
+     "title": "Come and see",
+     "icon": "walk",
+     "text": "Meet our teachers, walk the grounds, and see the school first-hand."
+    },
+    {
+     "title": "Bring your child",
+     "icon": "family",
+     "text": "We encourage every family to visit the campus with their child before applying."
+    }
+   ],
+   "status": "**Admissions are closed for now.** You are welcome to visit the campus and meet our teachers in the meantime.",
+   "step_label": "Step"
+  },
+  "places": {
+   "visible": true,
+   "eyebrow": "On Campus",
+   "title": "A Few Places *to See.*",
+   "lead": "Can't visit yet? Step inside these places in the campus explorer.",
+   "items": [
+    {
+     "label": "Smart Classrooms",
+     "href": "/campus#smart-classrooms",
+     "image": {
+      "asset": "values-caring",
+      "alt": "",
+      "position": "50% 25%"
+     }
+    },
+    {
+     "label": "Library & Reading Room",
+     "href": "/campus#library-reading-room",
+     "image": {
+      "asset": "library-reading-room",
+      "alt": "",
+      "position": "50% 40%"
+     }
+    },
+    {
+     "label": "Robotics Lab",
+     "href": "/campus#robotics-lab",
+     "image": {
+      "asset": "activity-robotics",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "label": "Swimming Pool",
+     "href": "/campus#swimming-pool",
+     "image": {
+      "asset": "swimming",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "label": "Organic Farm",
+     "href": "/campus#organic-farm",
+     "image": {
+      "asset": "seeding",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    }
+   ]
+  },
+  "find": {
+   "visible": true,
+   "eyebrow": "Find Us",
+   "title": "Our *Location.*",
+   "lead": "AAEMS is in Akkalkuwa, in the Nandurbar district of Maharashtra — a quiet, green setting for focused learning.",
+   "image": {
+    "alt": "",
+    "position": "50% 40%",
+    "asset": "entrance-front"
+   },
+   "place_name": "Ali Allana English Medium School",
+   "directions": "Directions",
+   "phone_label": "Phone · the quickest way to reach us",
+   "email_label": "Email · the office will reply as soon as it can",
+   "address_label": "Address · open in Google Maps"
+  },
+  "cta": {
+   "eyebrow": "Join Our Community",
+   "title": "Walk Through *Its Gates.*",
+   "text": "The best way to understand AAEMS is to walk through its gates, meet its people, and feel the energy of its campus. We welcome you.",
+   "actions": [
+    {
+     "label": "Explore the Campus",
+     "href": "/campus"
+    },
+    {
+     "label": "Admissions",
+     "href": "/admissions"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "50% 50%",
+    "asset": "front-drive"
+   }
+  },
+  "seo": {
+   "title": "Book a Campus Visit",
+   "description": "Book a visit to Ali Allana English Medium School in Akkalkuwa: meet our teachers, walk the grounds and see the classrooms, library and hostels yourself.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%"
+   }
+  }
+ },
+ "campus": {
+  "hero": {
+   "crumb": "Campus",
+   "eyebrow": "The Campus",
+   "title": "A Campus *That Inspires.*",
+   "lead": "A green campus in Akkalkuwa — where classrooms open into nature, and learning continues well beyond the classroom.",
+   "actions": [
+    {
+     "label": "Start exploring",
+     "href": "#explorer"
+    },
+    {
+     "label": "Campus Life",
+     "href": "/campus-life"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "50% 90%",
+    "asset": "front-evening"
+   },
+   "pin_title": "Ali Allana English Medium School",
+   "pin_text": "Akkalkuwa · Dist. Nandurbar · Maharashtra",
+   "places": [
+    {
+     "label": "Classrooms",
+     "href": "#smart-classrooms",
+     "image": {
+      "asset": "classroom-lesson",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "label": "Library",
+     "href": "#library-reading-room",
+     "image": {
+      "asset": "library-reading-room",
+      "alt": "",
+      "position": "50% 40%"
+     }
+    },
+    {
+     "label": "Robotics Lab",
+     "href": "#robotics-lab",
+     "image": {
+      "asset": "activity-robotics",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "label": "Grounds",
+     "href": "#sports-grounds",
+     "image": {
+      "asset": "sports-field",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "label": "Pool",
+     "href": "#swimming-pool",
+     "image": {
+      "asset": "pool-entrance",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "label": "Farm",
+     "href": "#organic-farm",
+     "image": {
+      "asset": "farming",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    }
+   ]
+  },
+  "explorer": {
+   "eyebrow": "Campus Explorer",
+   "aerial": {
+    "alt": "",
+    "position": "50% 50%",
+    "asset": "hero-aerial"
+   },
+   "title": "Step Inside *the Campus.*",
+   "lead": "Seven places where learning happens at AAEMS — in the classroom, and well beyond it. Choose one to step inside.",
+   "zone_learn": "Learn",
+   "zone_learn_line": "Classrooms and the library",
+   "zone_make": "Make",
+   "zone_make_line": "Robotics and design",
+   "zone_move": "Move",
+   "zone_move_line": "Grounds and pool",
+   "zone_grow": "Grow",
+   "zone_grow_line": "The school farm",
+   "zone_live": "Live",
+   "zone_live_line": "Hostels, Std 6–10",
+   "lens_hint": "Click to step inside",
+   "back_label": "Campus overview",
+   "next_label": "Next space"
+  },
+  "living": {
+   "visible": true,
+   "eyebrow": "Our Living Campus",
+   "title": "Not a Container for Learning — *Part of It.*",
+   "lead": "The AAEMS campus is not a container for learning — it is part of the learning itself. Open grounds, a swimming pool, a robotics lab, and a small organic farm give students room to move, make, and explore.",
+   "tiles": [
+    {
+     "title": "Learn",
+     "text": "Smart classrooms and a library built for reading",
+     "image": {
+      "asset": "library-reading-room",
+      "alt": "",
+      "position": "50% 40%"
+     }
+    },
+    {
+     "title": "Make",
+     "text": "A robotics lab where students design, build and test",
+     "image": {
+      "asset": "robotics",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "title": "Move",
+     "text": "Open grounds and the school's own pool",
+     "image": {
+      "asset": "swimming",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "title": "Grow",
+     "text": "A small organic farm, tended by students",
+     "image": {
+      "asset": "seeding",
+      "alt": "",
+      "position": "58% 50%"
+     }
+    }
+   ],
+   "live_title": "Live",
+   "live_text": "Separate hostels for boys and girls, Std 6–10, with structured routines and pastoral care.",
+   "live_link": {
+    "label": "Boarding & Hostel",
+    "href": "/campus-life#boarding"
+   },
+   "facts": [
+    {
+     "title": "Grades 1–10",
+     "text": "on one campus"
+    },
+    {
+     "title": "Co-educational",
+     "text": "in all grades"
+    },
+    {
+     "title": "Hostels",
+     "text": "for boys and girls, Std 6–10"
+    },
+    {
+     "title": "English medium",
+     "text": "in every grade"
+    }
+   ],
+   "more": {
+    "label": "Life on campus",
+    "href": "/campus-life"
+   }
+  },
+  "care": {
+   "visible": true,
+   "eyebrow": "Care and Safety",
+   "title": "Care and *Safety.*",
+   "lead": "Parents trust us with their children. These are the arrangements that honour that trust.",
+   "items": [
+    {
+     "title": "Keeping children safe",
+     "text": "The campus is under CCTV surveillance."
+    },
+    {
+     "title": "Life in the hostels",
+     "text": "Boarding is for students of Std 6 to 10. Boys and girls live in separate hostels, each with its own in-charge, under the school’s Head of Pastoral Care. Hostel life follows a structured daily routine of study, prayer, play and rest. The hostels close for the Diwali and summer breaks, when all boarders go home; staying over the Eid-ul-Fitr break is optional."
+    },
+    {
+     "title": "Health",
+     "text": "A hospital run by Jamia Islamia Ishaatul Uloom is close to the campus."
+    },
+    {
+     "title": "Faith and character",
+     "text": "The school day and hostel life make room for prayer. Hostel students have a daily Qur’an period. Pastoral care is offered to day scholars and boarders alike."
+    },
+    {
+     "title": "Travel to school",
+     "text": "The school does not run school buses; parents arrange their child’s travel to and from school. The school does not provide airport or railway station pick-up for boarders."
+    }
+   ]
+  },
+  "cta": {
+   "eyebrow": "Come and See Us",
+   "title": "Experience the Campus *for Yourself.*",
+   "text": "A campus visit will tell you more than any brochure can. Walk our grounds, meet our students, and feel what AAEMS is all about.",
+   "actions": [
+    {
+     "label": "Book a Campus Tour",
+     "href": "/book-a-visit"
+    },
+    {
+     "label": "Admissions",
+     "href": "/admissions"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "58% 50%",
+    "asset": "tree-lined-path"
+   }
+  },
+  "seo": {
+   "title": "Explore the Campus",
+   "description": "Explore the AAEMS campus in Akkalkuwa: classrooms, the library and reading room, the robotics lab, sports grounds, the pool, the farm and the hostels.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%"
+   }
+  }
+ },
+ "campus-life": {
+  "hero": {
+   "crumb": "Campus Life",
+   "eyebrow": "Life at AAEMS",
+   "title": "Learning Beyond *the Classroom.*",
+   "lead": "From archery to robotics, swimming to farming — student life at AAEMS stretches beyond the walls of the classroom.",
+   "actions": [
+    {
+     "label": "See the activities",
+     "href": "#activities"
+    },
+    {
+     "label": "Explore the Campus",
+     "href": "/campus"
+    }
+   ],
+   "tiles": [
+    {
+     "label": "Archery",
+     "image": {
+      "asset": "archery-2",
+      "alt": "",
+      "position": "62% 50%"
+     }
+    },
+    {
+     "label": "Swimming",
+     "image": {
+      "asset": "swimming",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "label": "Robotics",
+     "image": {
+      "asset": "robotics",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "label": "Farming",
+     "image": {
+      "asset": "seeding",
+      "alt": "",
+      "position": "58% 50%"
+     }
+    }
+   ]
+  },
+  "chips": {
+   "visible": true,
+   "items": [
+    {
+     "label": "Archery",
+     "icon": "target",
+     "href": "#sport"
+    },
+    {
+     "label": "Boxing",
+     "icon": "glove",
+     "href": "#sport"
+    },
+    {
+     "label": "Swimming",
+     "icon": "wave",
+     "href": "#sport"
+    },
+    {
+     "label": "Robotics",
+     "icon": "gear",
+     "href": "#technology"
+    },
+    {
+     "label": "Farming",
+     "icon": "leaf",
+     "href": "#farm"
+    },
+    {
+     "label": "Physical training",
+     "icon": "pulse",
+     "href": "#wellbeing"
+    },
+    {
+     "label": "Reading",
+     "icon": "book",
+     "href": "#spaces"
+    }
+   ]
+  },
+  "activities": {
+   "eyebrow": "Activities & Facilities",
+   "title": "Chosen Deliberately, *as Education.*",
+   "lead": "We choose our activities deliberately — not as entertainment, but as education. Each one builds something essential in the student.",
+   "areas": [
+    {
+     "eyebrow": "Physical Education",
+     "title": "Sports That *Build Character.*",
+     "text": "We believe that sport teaches lessons no textbook can — about perseverance, teamwork, grace in defeat, and the discipline that excellence requires. Our archery classes and boxing club are new additions this year.",
+     "points": [
+      "Archery — precision, patience, and focus",
+      "Boxing club — strength through discipline",
+      "Swimming in the school pool",
+      "Team sports and physical education on open grounds"
+     ],
+     "link": {
+      "label": "",
+      "href": ""
+     },
+     "icon": "target",
+     "image": {
+      "asset": "archery",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "eyebrow": "Technology & Innovation",
+     "title": "Makers and *Problem-Solvers.*",
+     "text": "In our robotics lab, students design, build, and test — learning to think like engineers by making things that work, and fixing them when they do not.",
+     "points": [
+      "Robotics lab"
+     ],
+     "link": {
+      "label": "Step inside the lab",
+      "href": "/campus#robotics-lab"
+     },
+     "icon": "gear",
+     "image": {
+      "asset": "robotics-ai",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "eyebrow": "The School Farm",
+     "title": "Grounded *in the Earth.*",
+     "text": "Our small organic farm began during this year's summer camp. Students sow, tend, and harvest — and come to understand where food comes from. This hands-on relationship with the land teaches patience and responsibility in ways a classroom cannot.",
+     "points": [
+      "Sowing, tending, and harvesting by students",
+      "Grown organically, on campus"
+     ],
+     "link": {
+      "label": "",
+      "href": ""
+     },
+     "icon": "leaf",
+     "image": {
+      "asset": "seeding",
+      "alt": "",
+      "position": "58% 50%"
+     }
+    },
+    {
+     "eyebrow": "Wellbeing & Residential Life",
+     "title": "Healthy Bodies, *Resilient Minds.*",
+     "text": "We take the wellbeing of our students seriously. Regular physical training, structured routines, and pastoral care help every student feel supported, seen, and capable — in school and in the hostels.",
+     "points": [
+      "Regular physical training",
+      "Pastoral care for day scholars and boarders",
+      "Separate hostels for boys and girls, Std 6–10",
+      "A Qur'an period for hostel students"
+     ],
+     "link": {
+      "label": "",
+      "href": ""
+     },
+     "icon": "pulse",
+     "image": {
+      "asset": "physical-training",
+      "alt": "",
+      "position": "50% 70%"
+     }
+    }
+   ]
+  },
+  "boarding": {
+   "eyebrow": "Boarding & Hostel",
+   "title": "Day Scholars and Boarders, *Learning Together.*",
+   "lead": "AAEMS has both day scholars and boarders. Boarding is available for Std 6–10, with separate hostels for boys and girls, structured daily routines, and pastoral care. Students in Grades 1–5 attend as day scholars.",
+   "actions": [
+    {
+     "label": "Fees & Boarding",
+     "href": "/admissions#fees"
+    },
+    {
+     "label": "Ask the office",
+     "href": "/contact"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Std 6–10",
+     "text": "Boarding is available for Grades 6–10",
+     "icon": "home"
+    },
+    {
+     "title": "Boys & Girls",
+     "text": "Separate hostels for boys and girls",
+     "icon": "coed"
+    },
+    {
+     "title": "Pastoral Care",
+     "text": "Structured daily routines, and a Qur'an period for hostel students",
+     "icon": "heart"
+    }
+   ],
+   "fees": "Day scholars pay tuition only; boarders pay tuition and hostel charges. Fee details for the coming academic year are available from the school office."
+  },
+  "spaces": {
+   "visible": true,
+   "eyebrow": "Spaces & Facilities",
+   "title": "Spaces *for Learning.*",
+   "lead": "Open grounds, a swimming pool, a robotics lab, and a small organic farm give students room to move, make, and explore.",
+   "cards": [
+    {
+     "name": "Library & Reading Room",
+     "tag": "Learning",
+     "href": "/campus#library-reading-room",
+     "text": "A place for quiet reading and independent study — and for building the habit of reading for its own sake.",
+     "image": {
+      "asset": "library-reading-room",
+      "alt": "",
+      "position": "50% 30%"
+     }
+    },
+    {
+     "name": "Smart Classrooms",
+     "tag": "Academic",
+     "href": "/campus#smart-classrooms",
+     "text": "Our smart classrooms are equipped with either a projector and whiteboard or an interactive touch panel, so that teachers and students can explore ideas together.",
+     "image": {
+      "asset": "values-caring",
+      "alt": "",
+      "position": "60% 40%"
+     }
+    },
+    {
+     "name": "Robotics Lab",
+     "tag": "STEM",
+     "href": "/campus#robotics-lab",
+     "text": "A space where students design, build, test, and try again — learning technology by using it.",
+     "image": {
+      "asset": "activity-robotics",
+      "alt": "",
+      "position": "50% 50%"
+     }
+    }
+   ],
+   "more": {
+    "label": "Explore the whole campus",
+    "href": "/campus"
+   }
+  },
+  "gallery": {
+   "eyebrow": "Campus Gallery",
+   "title": "Life at *AAEMS.*",
+   "filter_all": "All",
+   "cat_campus": "Campus",
+   "cat_aerial": "From the Air",
+   "cat_learning": "Learning",
+   "cat_sport": "Sport",
+   "cat_innovation": "Innovation",
+   "cat_farm": "Farm"
+  },
+  "cta": {
+   "eyebrow": "Come and See Us",
+   "title": "Experience the Campus *for Yourself.*",
+   "text": "A campus visit will tell you more than any brochure can. Walk our grounds, meet our students, and feel what AAEMS is all about.",
+   "actions": [
+    {
+     "label": "Book a Campus Tour",
+     "href": "/book-a-visit"
+    },
+    {
+     "label": "Admissions",
+     "href": "/admissions"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "50% 70%",
+    "asset": "physical-training"
+   }
+  },
+  "seo": {
+   "title": "Campus Life",
+   "description": "Campus life at AAEMS, Akkalkuwa: archery, boxing, swimming, robotics, the organic farm, physical training, and boarding for Std 6 to 10 in two hostels.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%"
+   }
+  }
+ },
+ "careers": {
+  "hero": {
+   "crumb": "Careers",
+   "eyebrow": "Careers at AAEMS",
+   "title": "Build the impossible. *Become the exceptional.*",
+   "lead": "We are building a school of real quality in Akkalkuwa, a small town in the tribal belt of Maharashtra. We are looking for a few people who would rather build a school than inherit one.",
+   "actions": [
+    {
+     "label": "Open Roles",
+     "href": "#roles"
+    },
+    {
+     "label": "How to Apply",
+     "href": "#apply"
+    }
+   ],
+   "year": "2026–27",
+   "posts_label": "open posts",
+   "roles_label": "roles",
+   "year_label": "academic year",
+   "image": {
+    "alt": "",
+    "position": "40% 50%",
+    "asset": "sunrise-fields"
+   },
+   "postmark": "Akkalkuwa",
+   "note_greeting": "Wish you were here —",
+   "note": "a green campus among fields and hills, where the work is building a school."
+  },
+  "why": {
+   "visible": true,
+   "eyebrow": "Why This Matters",
+   "title": "One Community *at a Time.*",
+   "lead": "We are looking for people who want to build something. This is what we are building, and why.",
+   "opening": "A nation is not built in parliaments or boardrooms. It is built in classrooms, years before anyone notices. What a child learns to expect of themselves between the ages of six and sixteen — how carefully they think, how honestly they work, how much they feel responsible for others — is the foundation everything else stands on. Higher education refines it; it cannot replace it.",
+   "body": "India has no shortage of schools. It has a shortage of schools where that foundation is laid well, and the shortage is worst exactly where the need is greatest. From Akkalkuwa, in the tribal belt of Nandurbar, the gap is not an abstraction. It is the distance between what a child here is capable of and what a child here is usually offered.\n\nWe do not believe this is solved from the top down. Strong nations are made of strong communities, and a community grows strong one institution at a time — a school that raises the standard of what families expect, what teachers can do, and what young people believe is possible for them. That is the work. It is slow, it is local, and it is the most important thing we know how to do."
+  },
+  "commitments": {
+   "visible": true,
+   "eyebrow": "What We Are Building",
+   "title": "Three Things We Are *Here to Do.*",
+   "lead": "The school is the visible part. Underneath it are three commitments, and they are why we ask for people of a particular kind.",
+   "items": [
+    {
+     "title": "Make quality education accessible",
+     "icon": "door",
+     "text": "The best education in the world is mostly reserved for those who can pay for it. We think that is a failure of imagination, not of economics. Our aim is a school where the quality of teaching is world-class and the fee stays within reach of a family in the tribal belt of Nandurbar — so that where a child is born stops deciding what a child can become."
+    },
+    {
+     "title": "Build the character of a community",
+     "icon": "heart",
+     "text": "Marks are easy to measure and easy to forget. Character is neither. We are trying to raise young people who are honest when it costs them something, who think before they follow, and who feel responsible for people beyond their own family. That kind of character does not stay inside a school; it changes the town around it."
+    },
+    {
+     "title": "Empower families and educators to build what comes next",
+     "icon": "people",
+     "text": "No institution can carry a generation on its own. We want parents who understand what good learning looks like and expect it, and teachers who grow here into people capable of leading quality institutions anywhere. A nation is built by communities that know how to build; we intend to be one of the places where they learn how."
+    }
+   ]
+  },
+  "honest": {
+   "visible": true,
+   "eyebrow": "Read This First",
+   "title": "The Honest *Version.*",
+   "pull": "We would rather you decide against us now than leave in a year.",
+   "facts": [
+    "**~3 hours** to the nearest airport",
+    "**~₹1,000** a month, what most families pay",
+    "**Grades 1–5** moving to the IB PYP, as a Candidate School[*]"
+   ],
+   "image": {
+    "alt": "",
+    "position": "50% 50%",
+    "asset": "campus-courtyard"
+   },
+   "lead": "Ali Allana English Medium School is in Akkalkuwa, a small town in the tribal belt of Nandurbar district. The nearest airport is about four hours away. Most of our families pay roughly a thousand rupees a month.",
+   "body": "We are moving a State Board school towards the IB Primary Years Programme. We are a Candidate School[*] for the programme: during candidacy, the PYP is being implemented in Grades 1–5 only on a trial basis, under an experienced leadership team. Most of our teachers are new to it. Our commitment is simple: an IB education at a fee a family in Akkalkuwa can afford. We do not get there by cutting what matters — teacher training and teacher pay are protected. We get there the way Jamia Islamia Ishaatul Uloom has always worked: through the support of the Trust and of those who share its purpose, so that what a family pays is not what the education costs.\n\nWe are a school rooted in faith. The Primary Years Programme is the framework through which our children learn; the values in which they learn are ours, and they live in how we treat one another. Every family is welcome here.",
+   "callout": "If that reads as a hardship posting, this is not the place for you, and we say that with respect. If it reads as the most interesting problem in Indian education right now, keep reading."
+  },
+  "offer": {
+   "visible": true,
+   "eyebrow": "The Offer",
+   "title": "What You *Get.*",
+   "lead": "Not perks. The conditions in which serious educators do their best work.",
+   "items": [
+    {
+     "head": "Serious, sustained professional development.",
+     "icon": "growth",
+     "rest": "Your growth is part of the leadership team's job, not an afterthought. We are building a place that develops people who go on to run quality institutions."
+    },
+    {
+     "head": "A quiet life among fields, hills and fresh air.",
+     "icon": "leaf",
+     "rest": "No commute, no city noise, and an organic farm you are welcome to dig in."
+    },
+    {
+     "head": "A place for your own children at GM Vastanvi Islamic Montessori, our early-years school on the same campus.",
+     "icon": "child",
+     "rest": ""
+    },
+    {
+     "head": "A campus built for a full life: sports grounds, a swimming pool, archery and boxing clubs, and a library worth sitting in.",
+     "icon": "ball",
+     "rest": ""
+    },
+    {
+     "head": "Competitive, merit-based compensation, with accommodation.",
+     "icon": "home",
+     "rest": "For exceptional senior-school candidates, on-campus accommodation is part of the package. We keep the bar high because the children deserve it, and because it is the only way a low-fee school can pay well."
+    }
+   ],
+   "note": "The package is earned, not offered by default. We will discuss it openly with every shortlisted candidate."
+  },
+  "fit": {
+   "visible": true,
+   "eyebrow": "Fit",
+   "title": "Who Does *Well Here.*",
+   "lead": "Five plain tests. Be honest with yourself about each one — tick the ones that are true. Only you see this.",
+   "tests": [
+    "You can teach your subject in clear, confident English.",
+    "You want to learn inquiry-based teaching, or you already practise it.",
+    "You are at ease in a school whose culture is rooted in Islamic values and open to every faith.",
+    "You can live simply, and you find that appealing rather than merely tolerable.",
+    "You would rather build something than inherit it."
+   ],
+   "message_none": "Tick the ones that are honestly true of you.",
+   "message_some": "Be honest about the rest — the tests are here to save us both time.",
+   "message_all": "That sounds like you. We would like to hear from you.",
+   "button": "How to Apply"
+  },
+  "roles": {
+   "eyebrow": "Vacancies",
+   "title": "Open *Roles.*",
+   "lead": "Academic year {year}. We recruit across India and welcome applications from abroad.",
+   "all_label": "All",
+   "apply_label": "Apply",
+   "note": "Strong candidates for roles not listed here are always welcome to write to us.",
+   "link": {
+    "label": "How to Apply",
+    "href": "#apply"
+   },
+   "empty_title": "No roles are listed at the moment.",
+   "empty_text": "Strong candidates are always welcome to write to us.",
+   "empty_button": {
+    "label": "Send a General Application",
+    "href": "#apply"
+   },
+   "section_primary": "Primary Years (Grades 1–5)",
+   "section_primary_short": "Primary",
+   "section_secondary": "Secondary (Grades 6–10)",
+   "section_secondary_short": "Secondary",
+   "section_operations": "Operations",
+   "section_operations_short": "Operations",
+   "post_one": "post",
+   "post_many": "posts"
+  },
+  "apply": {
+   "eyebrow": "Process",
+   "title": "How to *Apply.*",
+   "lead": "The first step takes effort on purpose. It tells us, and you, whether this is serious.",
+   "steps": [
+    {
+     "title": "Write to us",
+     "icon": "mail",
+     "text": "Email {email} with the role in the subject line and three things: your CV; a clear note explaining why you want to work with us — this school, in this place, at this moment; and a link to a recorded demonstration lesson in your area of expertise. For Arts and PSPE roles, send a link to your portfolio instead of a lesson.\n\n**Applications without the note and the lesson or portfolio link will not be considered.**"
+    },
+    {
+     "title": "A conversation",
+     "icon": "video",
+     "text": "We watch the lesson or portfolio first, then talk online. Shortlisted candidates are invited to spend a day on campus, including a lesson with our students."
+    },
+    {
+     "title": "Checks and offer",
+     "icon": "shield",
+     "text": "We follow safer-recruitment practice: references, identity and qualification checks for every appointment. Offers follow within a week of the campus visit."
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "50% 40%",
+    "asset": "values-caring"
+   },
+   "email_button": "Send an Application",
+   "call_button": "Speak to the Office"
+  },
+  "last": {
+   "visible": true,
+   "eyebrow": "One Last Thing",
+   "title": "Build the impossible. *Become the exceptional.*",
+   "lead": "If you have read this far and it still sounds like you, we would like to hear from you. If it does not, thank you for your honesty — and ours.",
+   "apply_button": "Send an Application",
+   "call_button": "Speak to the Office"
+  },
+  "seo": {
+   "title": "Careers",
+   "description": "Teaching and operations posts at Ali Allana English Medium School, Akkalkuwa, for people who would rather build a school than inherit one. See the roles.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%"
+   }
+  }
+ },
+ "contact": {
+  "hero": {
+   "crumb": "Contact",
+   "eyebrow": "Contact Us",
+   "title": "We'd Love to *Hear from You.*",
+   "lead": "Whether you have a question, want to arrange a visit, or are ready to apply — the school office is here to help. The quickest way to reach us is by phone.",
+   "call_label": "Call the office",
+   "call_badge": "Quickest",
+   "whatsapp_button": "Chat on WhatsApp",
+   "email_label": "Email",
+   "email_note": "The office will reply as soon as it can.",
+   "visit_label": "Visit",
+   "directions_link": "Directions",
+   "copy_label": "Copy",
+   "copied_label": "Copied"
+  },
+  "topics": {
+   "visible": true,
+   "eyebrow": "Before You Write",
+   "title": "What Can We *Help With?*",
+   "lead": "Many answers are already on this site. Pick a topic — or send us a message below.",
+   "items": [
+    {
+     "title": "Admissions",
+     "icon": "admissions",
+     "text": "The process, entrance examination and the documents to bring.",
+     "link": {
+      "label": "See Admissions",
+      "href": "/admissions"
+     }
+    },
+    {
+     "title": "Fees",
+     "icon": "fees",
+     "text": "Fee details for the coming academic year are available from the school office.",
+     "link": {
+      "label": "",
+      "href": ""
+     }
+    },
+    {
+     "title": "Visiting the School",
+     "icon": "visit",
+     "text": "Please call ahead so that we can arrange a time and someone to show you around.",
+     "link": {
+      "label": "Book a Campus Visit",
+      "href": "/book-a-visit"
+     }
+    },
+    {
+     "title": "Boarding & Hostel",
+     "icon": "boarding",
+     "text": "Boarding for Std 6–10, with separate hostels for boys and girls.",
+     "link": {
+      "label": "Boarding & Hostel",
+      "href": "/campus-life#boarding"
+     }
+    },
+    {
+     "title": "Term Dates & Holidays",
+     "icon": "calendar",
+     "text": "Term dates, examinations, holidays and PTMs for the year.",
+     "link": {
+      "label": "School Calendar",
+      "href": "/calendar"
+     }
+    },
+    {
+     "title": "Working Here",
+     "icon": "careers",
+     "text": "Open roles for teachers and staff, and how to apply.",
+     "link": {
+      "label": "Careers",
+      "href": "/careers"
+     }
+    }
+   ],
+   "call_word": "Call"
+  },
+  "message": {
+   "eyebrow": "Send a Message",
+   "title": "Write to *the Office.*",
+   "lead": "Have a question about enrolment, curriculum, or boarding? Write to the school office and we will reply as soon as we can.",
+   "image": {
+    "alt": "",
+    "position": "55% 50%",
+    "asset": "garden-path"
+   }
+  },
+  "location": {
+   "visible": true,
+   "eyebrow": "Find Us",
+   "title": "Our *Location.*",
+   "lead": "AAEMS is in Akkalkuwa, in the Nandurbar district of Maharashtra — a quiet, green setting for focused learning.",
+   "map_button": "Open in Google Maps",
+   "reach_title": "How to reach us",
+   "reach_intro": "The school is in Akkalkuwa, in Nandurbar district of Maharashtra, close to the Gujarat border.",
+   "reach_ways": [
+    "**By road from Gujarat:** Akkalkuwa is about 120 km from Ankleshwar, a drive of about two hours.",
+    "**By train:** the nearest railway station is Nandurbar, on the Surat-Bhusawal line. From there the school is about 55 km, roughly an hour and a half by taxi or bus.",
+    "**By bus:** State transport buses of Maharashtra and Gujarat stop at Akkalkuwa bus stand, with services from Nandurbar and Surat.",
+    "**By air:** the nearest airport is Surat, about three hours by road."
+   ],
+   "reach_note": "Please call the school office before you set out, so that someone is ready to receive you: {phone}."
+  },
+  "cta": {
+   "visible": true,
+   "eyebrow": "Ready to Begin?",
+   "title": "Take the First Step *Toward AAEMS.*",
+   "text": "Every great journey begins with a single step. Whether you're exploring or ready to apply — we're here for you.",
+   "actions": [
+    {
+     "label": "Admissions",
+     "href": "/admissions"
+    },
+    {
+     "label": "Learn About AAEMS",
+     "href": "/about"
+    }
+   ],
+   "image": {
+    "alt": "",
+    "position": "50% 40%",
+    "asset": "entrance-closer"
+   }
+  },
+  "seo": {
+   "title": "Contact Us",
+   "description": "Contact Ali Allana English Medium School in Akkalkuwa, Nandurbar district, Maharashtra: phone, WhatsApp, email, office hours and how to reach the school.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%"
+   }
+  }
+ },
+ "privacy": {
+  "notice": {
+   "crumb": "Privacy",
+   "title": "Privacy",
+   "lead": "Ali Allana English Medium School respects the privacy of every family, student and applicant. This page explains what we collect through this website and how we use it.",
+   "sections": [
+    {
+     "title": "What we collect",
+     "body": "",
+     "points": [
+      "**Enquiries and visit requests:** the parent’s or guardian’s name, mobile number and email address, the grade sought, whether the child would be a day scholar or a boarder, a preferred date and time for a visit, and your message.",
+      "**Job applications:** your name, contact details, the role you are applying for, your note to us, your CV and any link you share to a demonstration lesson or portfolio.",
+      "**Use of the website:** this website does not use advertising cookies. If we count visits to our pages, we do so without identifying you."
+     ]
+    },
+    {
+     "title": "Why we collect it",
+     "body": "We use your details only to answer your enquiry, arrange your visit, or consider your application. We do not sell your details, and we do not share them with anyone outside the school and the Jamia Islamia Ishaatul Uloom Trust, except where the law requires it.",
+     "points": []
+    },
+    {
+     "title": "Who sees it",
+     "body": "Enquiries and visit requests go to the school office. Job applications go to the school’s recruitment team. Our website and email are run on services provided by trusted third-party companies, which store this information on our behalf.",
+     "points": []
+    },
+    {
+     "title": "How long we keep it",
+     "body": "We keep enquiries and job applications for one year after our last contact with you, and then delete them. If your child joins the school, or you join our staff, your details become part of the school’s records.",
+     "points": []
+    },
+    {
+     "title": "Children",
+     "body": "We ask only parents and guardians to send us information about a child. Photographs of students on this website are published with the consent of their parents. If you would like a photograph of your child removed, tell the school office and we will remove it.",
+     "points": []
+    },
+    {
+     "title": "Maps and calendar",
+     "body": "Our Contact and Calendar pages show a Google map and a Google calendar. Google may collect information when you use them, under its own privacy policy.",
+     "points": []
+    },
+    {
+     "title": "Your choices",
+     "body": "You may ask us at any time what details we hold about you, ask us to correct them, or ask us to delete them. Write to [info@aaems.in](mailto:info@aaems.in) or call [96739 67712](tel:+919673967712).",
+     "points": []
+    },
+    {
+     "title": "Changes",
+     "body": "If we change this page, we will show the new date here. Last updated: 8 December 2026.",
+     "points": []
+    }
+   ]
+  },
+  "seo": {
+   "title": "Privacy",
+   "description": "How Ali Allana English Medium School, Akkalkuwa, collects, uses and keeps the details families and job applicants send through this website.",
+   "image": {
+    "alt": "",
+    "position": "50% 50%"
+   }
+  }
+ },
+ "not-found": {
+  "message": {
+   "eyebrow": "Page not found",
+   "title": "This Page Has *Moved On.*",
+   "lead": "The page you were looking for is not here. It may have been renamed when the site was rebuilt — the signpost will take you where you need to go.",
+   "actions": [
+    {
+     "label": "Back to the homepage",
+     "href": "/"
+    },
+    {
+     "label": "Contact the school",
+     "href": "/contact"
+    }
+   ]
+  },
+  "signpost": {
+   "signs": [
+    {
+     "label": "Admissions",
+     "note": "How to join AAEMS",
+     "href": "/admissions"
+    },
+    {
+     "label": "Academics",
+     "note": "Primary & Secondary Years",
+     "href": "/academics"
+    },
+    {
+     "label": "Why the IB?",
+     "note": "Our PYP candidacy",
+     "href": "/why-ib"
+    },
+    {
+     "label": "The Campus",
+     "note": "Step inside",
+     "href": "/campus"
+    },
+    {
+     "label": "Calendar",
+     "note": "Term dates & holidays",
+     "href": "/calendar"
+    },
+    {
+     "label": "Book a Visit",
+     "note": "Come and see us",
+     "href": "/book-a-visit"
+    }
+   ]
+  }
+ }
+}

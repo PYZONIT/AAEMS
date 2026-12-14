@@ -34,13 +34,14 @@ NAV_GROUPS = [
     (
         "Website content",
         [
-            ("cms", "SiteSettings", "settings", "Site settings"),
+            ("cms", "Page", "layout", "Website pages"),
+            ("cms", "SiteSettings", "settings", "Admissions status"),
             ("cms", "Event", "calendar", "Calendar"),
             ("cms", "Vacancy", "clipboard", "Vacancies"),
             ("cms", "GalleryImage", "image", "Gallery"),
             ("cms", "Facility", "building", "Facilities"),
             ("cms", "FAQ", "help", "FAQs"),
-            ("cms", "ContentBlock", "file-text", "Content blocks"),
+            ("cms", "MediaAsset", "upload", "Uploaded photos"),
         ],
     ),
     (
@@ -487,6 +488,7 @@ class AAEMSAdminSite(admin.AdminSite):
         GalleryImage = _model("cms.GalleryImage")
         Facility = _model("cms.Facility")
         FAQ = _model("cms.FAQ")
+        Page = _model("cms.Page")
 
         if user.has_perm("cms.view_sitesettings"):
             settings_obj = SiteSettings.objects.first()
@@ -504,6 +506,8 @@ class AAEMSAdminSite(admin.AdminSite):
 
         content = []
         for perm, model, label, icon, count in [
+            # Drafts someone saved but nobody has published yet: easy to forget
+            ("cms.view_page", Page, "Unpublished drafts", "layout", lambda: Page.objects.filter(draft__isnull=False).count()),
             ("cms.view_galleryimage", GalleryImage, "Gallery photos", "image", None),
             ("cms.view_facility", Facility, "Facilities", "building", None),
             ("cms.view_vacancy", Vacancy, "Open vacancies", "clipboard", lambda: Vacancy.objects.filter(is_open=True).count()),
@@ -524,6 +528,7 @@ class AAEMSAdminSite(admin.AdminSite):
 
         actions = []
         for perm, name, label, icon in [
+            ("cms.change_page", "admin:cms_page_changelist", "Edit a website page", "layout"),
             ("cms.add_event", "admin:cms_event_add", "Add a calendar date", "calendar"),
             ("cms.add_galleryimage", "admin:cms_galleryimage_add", "Upload a photo", "image"),
             ("cms.add_vacancy", "admin:cms_vacancy_add", "Post a vacancy", "clipboard"),

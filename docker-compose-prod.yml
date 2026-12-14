@@ -36,6 +36,9 @@ services:
       dockerfile: docker/django/Dockerfile
     env_file:
       - environments/prod.env
+      # The link to the website for the page editor (previews, instant publishing). Optional: see cms.env.example.
+      - path: environments/cms.env
+        required: false
     command: gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -
     volumes:
       - aaems_static_volume:/usr/src/app/staticfiles
@@ -62,6 +65,11 @@ services:
     environment:
       # Server-side reads from the CMS go straight to the Django container.
       CMS_API_URL: http://web:8000/api/v1
+    env_file:
+      # CMS_SHARED_SECRET, shared with Django. Optional: without it there are no previews and published
+      # changes appear within the hour instead of at once. See environments/cms.env.example.
+      - path: environments/cms.env
+        required: false
     expose:
       - "3000"
     depends_on:

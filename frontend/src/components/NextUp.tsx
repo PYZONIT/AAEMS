@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { categoryLabel, formatDateRange, type CalendarEvent } from "@/data/calendar";
+import { formatDateRange, type CalendarEvent, type EventCategory } from "@/data/calendar";
 import { todayISO } from "@/lib/api";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -16,7 +16,9 @@ function daysBetween(a: string, b: string) {
  * The next dates from today, as a tear-off calendar page. Worked out in the browser only:
  * the server cannot know the visitor's date, so it renders the year's first event until then.
  */
-export default function NextUp({ events }: { events: CalendarEvent[] }) {
+type Copy = { next_label: string; now_label: string; done_label: string; done_text: string };
+
+export default function NextUp({ events, copy, tags }: { events: CalendarEvent[]; copy: Copy; tags: Record<EventCategory, string> }) {
   const [today, setToday] = useState("");
   useEffect(() => {
     const f = window.requestAnimationFrame(() => setToday(todayISO()));
@@ -31,15 +33,15 @@ export default function NextUp({ events }: { events: CalendarEvent[] }) {
   if (!next) {
     return (
       <div className="nu">
-        <p className="nu__label">Coming up</p>
-        <p className="nu__empty">All the dates for this year have passed. The next calendar will appear here.</p>
+        <p className="nu__label">{copy.done_label}</p>
+        <p className="nu__empty">{copy.done_text}</p>
       </div>
     );
   }
 
   const running = today && next.start_date <= today;
   const days = today ? daysBetween(today, next.start_date) : null;
-  const when = running ? "Happening now" : days === 0 ? "Today" : days === 1 ? "Tomorrow" : days !== null ? `In ${days} days` : "";
+  const when = running ? copy.now_label : days === 0 ? "Today" : days === 1 ? "Tomorrow" : days !== null ? `In ${days} days` : "";
 
   return (
     <div className="nu">
@@ -50,11 +52,11 @@ export default function NextUp({ events }: { events: CalendarEvent[] }) {
         <p className="nu__when" aria-live="polite">{when}</p>
       </div>
       <div className="nu__info">
-        <p className="nu__label">Coming up next</p>
+        <p className="nu__label">{copy.next_label}</p>
         <p className="nu__title">{next.title}</p>
         <p className="nu__date">
           {formatDateRange(next.start_date, next.end_date)}
-          <span className={`pill cal-pill cal-pill--${next.category}`}>{categoryLabel[next.category]}</span>
+          <span className={`pill cal-pill cal-pill--${next.category}`}>{tags[next.category]}</span>
           {next.tentative ? <span className="cal-tentative">Tentative</span> : null}
         </p>
         {after.length ? (

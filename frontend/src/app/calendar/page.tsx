@@ -1,22 +1,32 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/meta";
 import type { CSSProperties } from "react";
 import { Cta, SectionHead, delay } from "@/components/Blocks";
 import NextUp from "@/components/NextUp";
 import CalendarList from "@/components/CalendarList";
 import Icon from "@/components/Icon";
 import SiteScripts from "@/components/SiteScripts";
+import { Inline } from "@/components/Text";
 import { getEvents } from "@/lib/cms";
-import { academicYear, calendarLinks, categoryLabel, events as localEvents, formatDateRange } from "@/data/calendar";
+import { contentMeta, getPage } from "@/lib/content";
+import { calendarLinks, events as localEvents, formatDateRange, tagWords } from "@/data/calendar";
+import "@/styles/routes/calendar.css";
+import Crumbs from "@/components/Crumbs";
 
-export const metadata: Metadata = pageMeta("/calendar", "School Calendar", "The AAEMS school calendar for 2026-27: term dates, examinations, holidays, parent-teacher meetings and events, with a live calendar to add to your phone.");
-
+/* The words here are edited under Website pages → School Calendar (backend/cms/pages/calendar.py);
+   the dates under Calendar. The kinds of date (Holiday, Exam…) and the Google Calendar links stay in code. */
+export function generateMetadata(): Promise<Metadata> {
+  return contentMeta("calendar", "/calendar");
+}
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default async function CalendarPage() {
   // The calendar comes from the CMS when it is connected; otherwise the dates published on the official site
-  const events = (await getEvents()) ?? localEvents;
+  const [cms, page] = await Promise.all([getEvents(), getPage("calendar")]);
+  const events = cms ?? localEvents;
+  const { hero, key_dates: keys, months, list_words: words, live, cta } = page;
+  const categoryLabel = tagWords(words);
+  const links = calendarLinks(keys.calendar_id);
   const keyDates = events.filter((event) => event.is_key_date);
   return (
     <>
@@ -24,22 +34,21 @@ export default async function CalendarPage() {
       <section className="cax-hero" data-page-hero>
         <div className="container cax-hero__grid">
           <div className="cax-hero__copy">
-            <nav className="crumbs" aria-label="Breadcrumb" data-intro>
-              <a href="/">Home</a>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Calendar</span>
-            </nav>
-            <p className="eyebrow" data-intro>Academic Year {academicYear}</p>
+            <Crumbs current={hero.crumb} />
+            <p className="eyebrow" data-intro>{hero.eyebrow}</p>
             <h1 className="cax-hero__title" data-split>
-              School <em>Calendar.</em>
+              <Inline text={hero.title} />
             </h1>
             <p className="cax-hero__lead" data-intro>
-              Academic year {academicYear}: term dates, examinations, holidays, parent–teacher meetings and events.
+              <Inline text={hero.lead} />
             </p>
-            <div className="cax-hero__actions" data-intro>
-              <a className="btn" href="#key-dates" data-magnetic>Key Dates <Icon name="arrow" /></a>
-              <a className="btn btn--ghost-dark" href="#months" data-magnetic>Month by Month <Icon name="arrow" /></a>
-            </div>
+            {hero.actions.length ? (
+              <div className="cax-hero__actions" data-intro>
+                {hero.actions.map((a, i) => (
+                  <a key={a.href + a.label} className={i === 0 ? "btn" : "btn btn--ghost-dark"} href={a.href} data-magnetic>{a.label} <Icon name="arrow" /></a>
+                ))}
+              </div>
+            ) : null}
             <ul className="cax-legend" data-intro aria-label="Kinds of dates">
               {(["holiday", "exam", "ptm", "event", "term"] as const).map((c) => (
                 <li key={c}><span className={`cax-dot cax-dot--${c}`} aria-hidden="true" />{categoryLabel[c]}</li>
@@ -47,7 +56,7 @@ export default async function CalendarPage() {
             </ul>
           </div>
           <div data-intro>
-            <NextUp events={events} />
+            <NextUp events={events} copy={hero} tags={categoryLabel} />
           </div>
         </div>
       </section>
@@ -55,27 +64,22 @@ export default async function CalendarPage() {
       {/* Key dates */}
       <section className="section cal-key surface-forest-deep" id="key-dates" aria-labelledby="key-title">
         <div className="container">
-          <SectionHead
-            id="key-title"
-            eyebrow="At a Glance"
-            title={
-              <>
-                Key <em>Dates.</em>
-              </>
-            }
-            lead="The dates that shape the year. Add the calendar to your phone and every change reaches you automatically."
-          />
+          <SectionHead id="key-title" eyebrow={keys.eyebrow} title={keys.title} lead={keys.lead} />
 
           <div className="cal-subscribe" data-reveal>
             <div className="cal-subscribe__actions">
-              <a className="btn btn--gold" href={calendarLinks.google} target="_blank" rel="noopener" data-magnetic>
-                Add to Google Calendar <Icon name="calendar" />
+              <a className="btn btn--gold" href={links.google} target="_blank" rel="noopener" data-magnetic>
+                {keys.google_label} <Icon name="calendar" />
               </a>
-              <a className="btn btn--ghost-light" href={calendarLinks.webcal} data-magnetic>
-                Subscribe (iPhone / Outlook) <Icon name="arrow" />
+              <a className="btn btn--ghost-light" href={links.webcal} data-magnetic>
+                {keys.subscribe_label} <Icon name="arrow" />
               </a>
             </div>
-            <p className="note">On an iPhone the Subscribe link opens the Calendar app; on Android use “Add to Google Calendar”.</p>
+            {keys.note ? (
+              <p className="note">
+                <Inline text={keys.note} />
+              </p>
+            ) : null}
           </div>
 
           <ol className="cax-keys">
@@ -99,58 +103,39 @@ export default async function CalendarPage() {
       {/* Month by month */}
       <section className="section cal-year surface-ivory" id="months" aria-labelledby="months-title">
         <div className="container">
-          <SectionHead
-            id="months-title"
-            eyebrow="The Whole Year"
-            title={
-              <>
-                Month <em>by Month.</em>
-              </>
-            }
-            lead={`Holidays, examinations, PTMs and school events for ${academicYear}. Dates marked “tentative” depend on the sighting of the moon.`}
-          />
-          <CalendarList events={events} />
+          <SectionHead id="months-title" eyebrow={months.eyebrow} title={months.title} lead={months.lead} />
+          <CalendarList events={events} emptyText={months.empty} words={words} />
         </div>
       </section>
 
       {/* The live calendar */}
-      <section className="section cal-live surface-sage" id="live" aria-labelledby="live-title">
-        <div className="container grid-12 cal-live__grid">
-          <div className="cal-live__text">
-            <p className="eyebrow" data-reveal>
-              Live
-            </p>
-            <h2 id="live-title" data-split>
-              The Live <em>Calendar.</em>
-            </h2>
-            <p className="lead" data-reveal style={delay(120)}>
-              Updated by the school office. If a date above and a date here ever differ, this one is current.
-            </p>
-            <a className="link-arrow" href={calendarLinks.google} target="_blank" rel="noopener" data-reveal style={delay(180)}>
-              Add to Google Calendar <Icon name="arrow" />
-            </a>
+      {live.visible ? (
+        <section className="section cal-live surface-sage" id="live" aria-labelledby="live-title">
+          <div className="container grid-12 cal-live__grid">
+            <div className="cal-live__text">
+              <p className="eyebrow" data-reveal>
+                {live.eyebrow}
+              </p>
+              <h2 id="live-title" data-split>
+                <Inline text={live.title} />
+              </h2>
+              <p className="lead" data-reveal style={delay(120)}>
+                <Inline text={live.lead} />
+              </p>
+              {live.link_label ? (
+                <a className="link-arrow" href={links.google} target="_blank" rel="noopener" data-reveal style={delay(180)}>
+                  {live.link_label} <Icon name="arrow" />
+                </a>
+              ) : null}
+            </div>
+            <div className="cal-live__frame" data-reveal style={delay(100)}>
+              <iframe src={links.embed} title="AAEMS school calendar (live, from Google Calendar)" loading="lazy"></iframe>
+            </div>
           </div>
-          <div className="cal-live__frame" data-reveal style={delay(100)}>
-            <iframe src={calendarLinks.embed} title="AAEMS school calendar (live, from Google Calendar)" loading="lazy"></iframe>
-          </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
-      <Cta
-        eyebrow="School Office"
-        title={
-          <>
-            We&apos;re Here <em>to Help.</em>
-          </>
-        }
-        text="Have a question not answered here? The school office is happy to speak with you directly."
-        actions={[
-          { label: "Contact the Office", href: "/contact" },
-          { label: "Admissions", href: "/admissions" },
-        ]}
-        image="campus-lawn"
-        imagePosition="50% 45%"
-      />
+      <Cta eyebrow={cta.eyebrow} title={cta.title} text={cta.text} actions={cta.actions} image={cta.image} />
       <SiteScripts />
     </>
   );

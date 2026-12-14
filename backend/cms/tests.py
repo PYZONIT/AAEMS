@@ -9,7 +9,7 @@ from django.core.cache import cache
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 
-from cms.models import FAQ, ContentBlock, Event, Facility, FacilityImage, GalleryImage, SiteSettings, Vacancy
+from cms.models import FAQ, Event, Facility, FacilityImage, GalleryImage, SiteSettings, Vacancy
 from cms.seed.content import FACILITIES, GALLERY, SITE_SETTINGS
 
 TEMP_ROOT = Path(tempfile.mkdtemp(prefix="aaems-cms-tests-"))
@@ -36,7 +36,6 @@ class SiteSettingsTests(ApiTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), SITE_SETTINGS)
         self.assertIs(response.json()["admissions_open"], False)
-        self.assertIsInstance(response.json()["address_lines"], list)
 
     def test_returns_blank_object_before_seeding_without_creating_a_row(self):
         response = self.get("site-settings/")
@@ -70,7 +69,7 @@ class FacilityTests(ApiTestCase):
         hostels, farm = data
         self.assertEqual(
             set(farm),
-            {"slug", "name", "zone", "tagline", "description", "features", "order", "pin_x", "pin_y", "images"},
+            {"slug", "name", "zone", "tagline", "description", "features", "note", "order", "pin_x", "pin_y", "images"},
         )
         self.assertEqual(farm["features"], ["Grown organically, on campus"])
         self.assertEqual((farm["pin_x"], farm["pin_y"]), (12.5, 80.0))
@@ -188,20 +187,10 @@ class FaqAndContentTests(ApiTestCase):
         self.assertEqual([item["question"] for item in self.get("faqs/", page="admissions").json()], ["Q1?"])
         self.assertEqual(self.get("faqs/", page="other").status_code, 400)
 
-    def test_content_shape_and_page_filter(self):
-        ContentBlock.objects.create(key="home-intro", page="home", title="Welcome", body="Text")
-        ContentBlock.objects.create(key="campus-intro", page="campus", image="content/c.jpg")
-        data = self.get("content/").json()
-        self.assertEqual(len(data), 2)
-        self.assertEqual(set(data[0]), {"key", "page", "title", "body", "image"})
-        home = self.get("content/", page="home").json()
-        self.assertEqual(home, [{"key": "home-intro", "page": "home", "title": "Welcome", "body": "Text", "image": None}])
-        self.assertEqual(self.get("content/", page="campus").json()[0]["image"], "http://testserver/media/content/c.jpg")
-
 
 class ReadOnlyTests(ApiTestCase):
     def test_content_endpoints_reject_writes(self):
-        for path in ("site-settings", "facilities", "gallery", "vacancies", "events", "faqs", "content"):
+        for path in ("site-settings", "facilities", "gallery", "vacancies", "events", "faqs", "pages/about"):
             for method in ("post", "put", "patch", "delete"):
                 with self.subTest(path=path, method=method):
                     response = getattr(self.client, method)(f"/api/v1/{path}/", {}, content_type="application/json")
@@ -228,7 +217,7 @@ class SeedContentTests(ApiTestCase):
         return out.getvalue()
 
     def counts(self):
-        models = (SiteSettings, Facility, FacilityImage, GalleryImage, Vacancy, Event, FAQ, ContentBlock)
+        models = (SiteSettings, Facility, FacilityImage, GalleryImage, Vacancy, Event, FAQ)
         return {model.__name__: model.objects.count() for model in models}
 
     def test_loads_the_verified_content(self):
@@ -237,7 +226,7 @@ class SeedContentTests(ApiTestCase):
             self.counts(),
             {
                 "SiteSettings": 1, "Facility": 7, "FacilityImage": 22, "GalleryImage": 47,
-                "Vacancy": 13, "Event": 101, "FAQ": 12, "ContentBlock": 0,
+                "Vacancy": 13, "Event": 101, "FAQ": 12,
             },
         )
         self.assertEqual(self.get("site-settings/").json(), SITE_SETTINGS)
@@ -332,7 +321,9 @@ class SetupGroupsTests(TestCase):
         self.assertEqual(Group.objects.count(), 2)
 
         editors = Group.objects.get(name="Content editors").permissions
-        self.assertEqual(editors.count(), 32)
+        # 9 content models × add/change/delete/view, and publishing website pages
+        self.assertEqual(editors.count(), 37)
+        self.assertTrue(editors.filter(codename="publish_page").exists())
         self.assertEqual(set(editors.values_list("content_type__app_label", flat=True)), {"cms"})
 
         office = Group.objects.get(name="Admissions office").permissions
@@ -343,3 +334,167 @@ class SetupGroupsTests(TestCase):
         self.assertEqual(actions, {"view", "add", "change"})  # never delete
         added = {codename for codename in office.values_list("codename", flat=True) if codename.startswith("add_")}
         self.assertEqual(added, {"add_lead", "add_followup"})
+
+
+class FacilityFormTests(TestCase):
+    """Highlights are typed one per line in the admin and stored as a list."""
+
+    def test_lines_round_trip(self):
+        from .admin import FacilityForm
+
+        data = {"name": "Art Room", "slug": "art-room", "zone": "make", "features": "Easels\n\n  Kiln  \n", "order": 1}
+        form = FacilityForm(data)
+        self.assertTrue(form.is_valid(), form.errors)
+        facility = form.save()
+        self.assertEqual(facility.features, ["Easels", "Kiln"])
+        # Shown back to the editor as lines, not as code
+        self.assertEqual(FacilityForm(instance=facility)["features"].value(), "Easels\nKiln")
+
+
+class PinMapTests(TestCase):
+    """The click-to-place map in the Facilities admin."""
+
+    def test_default_pins_match_the_website(self):
+        import re
+        from pathlib import Path
+
+        from django.conf import settings
+
+        from .pin_map import DEFAULT_PINS
+
+        source = (Path(settings.BASE_DIR).parent / "frontend" / "src" / "data" / "facilities.ts").read_text(encoding="utf-8")
+        found = {
+            slug: (float(x), float(y))
+            for slug, x, y in re.findall(r'slug: "([\w-]+)",.*?pin: \{ x: ([\d.]+), y: ([\d.]+)', source, re.S)
+        }
+        self.assertEqual(found, {k: (float(x), float(y)) for k, (x, y) in DEFAULT_PINS.items()})
+
+    def test_map_shows_aerial_and_other_pins(self):
+        from .pin_map import map_data
+
+        a = Facility.objects.create(slug="smart-classrooms", name="Classrooms", zone="learn")
+        Facility.objects.create(slug="art", name="Art", zone="make", pin_x=10, pin_y=20)
+        Facility.objects.create(slug="new", name="Unplaced", zone="make")
+        data = map_data(a)
+        self.assertIn("hero-aerial", data["aerial"]["src"])
+        self.assertEqual((data["aerial"]["w"], data["aerial"]["h"]), (1500, 765))
+        self.assertEqual(data["default"], {"x": 53, "y": 27})
+        self.assertEqual([o["name"] for o in data["others"]], ["Art"])  # one without any pin is left off
+
+    def test_facility_pages_show_the_map(self):
+        from django.contrib.auth.models import User
+
+        admin_user = User.objects.create_superuser("pins", "pins@example.com", "x")
+        self.client.force_login(admin_user)
+        f = Facility.objects.create(slug="art", name="Art", zone="make")
+        for url in ("/admin/cms/facility/add/", f"/admin/cms/facility/{f.pk}/change/"):
+            response = self.client.get(url)
+            self.assertContains(response, 'class="pin-picker"')
+            self.assertContains(response, "pin-picker.js")
+
+
+@override_settings(SECURE_SSL_REDIRECT=False, MEDIA_ROOT=TEMP_ROOT / "media-photo-rule", MEDIA_URL="/media/")
+class FacilityPhotoRuleTests(TestCase):
+    """A campus space cannot be saved without a photograph: the tour shows it."""
+
+    def setUp(self):
+        from django.contrib.auth.models import User
+
+        self.client.force_login(User.objects.create_superuser("photos", "photos@example.com", "x"))
+
+    def post(self, url, images=None, **extra):
+        data = {
+            "name": "Art Room", "zone": "make", "tagline": "", "description": "", "features": "", "order": 0,
+            "pin_x": "", "pin_y": "", "slug": "art-room",
+            "images-TOTAL_FORMS": "0", "images-INITIAL_FORMS": "0", "images-MIN_NUM_FORMS": "0", "images-MAX_NUM_FORMS": "1000",
+        }
+        data.update(images or {})
+        data.update(extra)
+        return self.client.post(url, data)
+
+    def test_a_new_space_without_a_photograph_is_refused(self):
+        response = self.post("/admin/cms/facility/add/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Add at least one photograph of this space.")
+        self.assertFalse(Facility.objects.filter(slug="art-room").exists())
+
+    def test_removing_the_last_photograph_is_refused(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        f = Facility.objects.create(slug="art-room", name="Art Room", zone="make")
+        photo = FacilityImage.objects.create(facility=f, image=SimpleUploadedFile("a.jpg", b"x", content_type="image/jpeg"), alt="Easels")
+        response = self.post(f"/admin/cms/facility/{f.pk}/change/", {
+                "images-TOTAL_FORMS": "1", "images-INITIAL_FORMS": "1",
+                "images-0-id": str(photo.pk), "images-0-facility": str(f.pk), "images-0-alt": "Easels", "images-0-order": "0",
+            "images-0-DELETE": "on",
+        })
+        self.assertContains(response, "Add at least one photograph of this space.")
+        self.assertTrue(FacilityImage.objects.filter(pk=photo.pk).exists())
+
+
+def _jpeg(width, height, name="photo.jpg"):
+    from io import BytesIO
+
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    from PIL import Image
+
+    buffer = BytesIO()
+    Image.new("RGB", (width, height), (40, 90, 60)).save(buffer, "JPEG")
+    return SimpleUploadedFile(name, buffer.getvalue(), content_type="image/jpeg")
+
+
+@override_settings(SECURE_SSL_REDIRECT=False, MEDIA_ROOT=TEMP_ROOT / "media-upload-limit", MEDIA_URL="/media/")
+class PhotoUploadLimitTests(TestCase):
+    """Facilities and Gallery photographs meet the website's standard: JPEG/PNG/WebP, up to 20 MB, at least
+    400 pixels wide, stored as one WebP copy at most 2400 pixels wide."""
+
+    def setUp(self):
+        from django.contrib.auth.models import User
+
+        self.client.force_login(User.objects.create_superuser("limits", "limits@example.com", "x"))
+
+    def add_gallery(self, upload):
+        return self.client.post("/admin/cms/galleryimage/add/", {
+            "image": upload, "caption": "", "alt": "Field", "category": "sport", "order": 0,
+        })
+
+    def test_a_large_photograph_is_resized_and_stored_as_webp(self):
+        from PIL import Image
+
+        response = self.add_gallery(_jpeg(3000, 2000, "IMG_0001.jpg"))
+        self.assertEqual(response.status_code, 302)
+        photo = GalleryImage.objects.get()
+        self.assertTrue(photo.image.name.endswith(".webp"))
+        with Image.open(photo.image.path) as img:
+            self.assertEqual((img.format, img.size), ("WEBP", (2400, 1600)))
+
+    def test_a_file_over_20_mb_is_refused(self):
+        from unittest import mock
+
+        # A real 21 MB file would slow the suite; the limit is lowered below the size of this one instead
+        with mock.patch("cms.media.MAX_UPLOAD_BYTES", 1024):
+            response = self.add_gallery(_jpeg(800, 600))
+        self.assertContains(response, "Photographs can be up to 20 MB.")
+        self.assertFalse(GalleryImage.objects.exists())
+
+    def test_a_file_that_is_not_a_photograph_is_refused(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        response = self.add_gallery(SimpleUploadedFile("notes.jpg", b"not an image", content_type="image/jpeg"))
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(GalleryImage.objects.exists())
+
+    def test_a_tiny_photograph_is_refused(self):
+        response = self.add_gallery(_jpeg(200, 150))
+        self.assertContains(response, "at least 400 pixels wide")
+        self.assertFalse(GalleryImage.objects.exists())
+
+    def test_facility_photographs_follow_the_same_rule(self):
+        response = self.client.post("/admin/cms/facility/add/", {
+            "name": "Art Room", "zone": "make", "tagline": "", "description": "", "features": "", "order": 0,
+            "pin_x": "", "pin_y": "", "slug": "art-room",
+            "images-TOTAL_FORMS": "1", "images-INITIAL_FORMS": "0", "images-MIN_NUM_FORMS": "0", "images-MAX_NUM_FORMS": "1000",
+            "images-0-image": _jpeg(200, 150), "images-0-alt": "Easels", "images-0-order": "0",
+        })
+        self.assertContains(response, "at least 400 pixels wide")
+        self.assertFalse(Facility.objects.filter(slug="art-room").exists())

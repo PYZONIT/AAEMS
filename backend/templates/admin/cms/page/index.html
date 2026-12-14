@@ -1,0 +1,91 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% comment %}
+  Website pages (cms.page_admin.PageAdmin.changelist_view): every editable page with its status, and a search
+  across the wording of the whole website ("where does it say …?").
+{% endcomment %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'aaems/admin/page-editor.css' %}">{% endblock %}
+{% block bodyclass %}{{ block.super }} pe-index-page{% endblock %}
+{% block breadcrumbs %}<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> › Website pages</nav>{% endblock %}
+
+{% block content_title %}
+<header class="aa-pagehead aa-pagehead--split">
+  <div>
+    <h1>Website pages</h1>
+    <p class="aa-pagehead__sub">
+      Change the words and photographs on any page. Edits are saved as a draft as you type; visitors see them only when you publish.
+      {% if drafts %}<strong class="pe-inline-draft">{{ drafts }} page{{ drafts|pluralize }} with unpublished changes.</strong>{% endif %}
+    </p>
+  </div>
+  <form class="pe-find" role="search" method="get">
+    <label for="pe-find-q" class="visually-hidden">Find words on the website</label>
+    {% include "admin/aaems/icon.html" with name="search" class="pe-find__icon" %}
+    <input id="pe-find-q" name="q" type="search" value="{{ query }}" placeholder="Find words on the website, e.g. “entrance examination”" autocomplete="off">
+    <button class="aa-btn aa-btn--primary" type="submit">Find</button>
+  </form>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="pe-index">
+  {% if query %}
+  <section class="aa-card pe-found" aria-labelledby="pe-found-title">
+    <div class="aa-card__head">
+      <div>
+        <h2 class="aa-card__title" id="pe-found-title">{% if result_count %}{{ result_count }} place{{ result_count|pluralize }} say{{ result_count|pluralize:"s," }} “{{ query }}”{% else %}No page says “{{ query }}”{% endif %}</h2>
+        <p class="aa-card__sub">{% if result_count %}Choose one to open it in the editor, at that exact field.{% else %}Check the spelling, or try fewer words. Calendar dates, vacancies, FAQs and gallery captions are edited in their own lists in the menu.{% endif %}</p>
+      </div>
+      <a class="aa-link" href="?">Clear</a>
+    </div>
+    {% if results %}
+    <ul class="pe-found__list">
+      {% for r in results %}
+      <li><a href="{{ r.url }}">
+        <span class="pe-found__where">{{ r.page }} <span aria-hidden="true">›</span> {{ r.section }} <span aria-hidden="true">›</span> {{ r.field }}</span>
+        <span class="pe-found__text">{{ r.before }}<mark>{{ r.match }}</mark>{{ r.after }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% for group, pages in groups %}
+  <section class="pe-group" aria-label="{{ group }}">
+    <h2 class="pe-group__title">{{ group }}</h2>
+    <ul class="pe-cards">
+      {% for p in pages %}
+      <li class="pe-pagecard pe-pagecard--{{ p.status }}">
+        <a class="pe-pagecard__main" href="{{ p.edit_url }}">
+          <span class="pe-pagecard__top">
+            <span class="pe-pagecard__icon">{% include "admin/aaems/icon.html" with name="layout" %}</span>
+            {% if p.status == "draft" %}<span class="pe-status pe-status--draft">Unpublished changes</span>
+            {% elif p.status == "published" %}<span class="pe-status pe-status--live">Live</span>
+            {% else %}<span class="pe-status pe-status--original">Original wording</span>{% endif %}
+          </span>
+          <span class="pe-pagecard__title">{{ p.schema.title }}</span>
+          <span class="pe-pagecard__path">{% if p.schema.slug == "site" %}Header, footer & contact details{% else %}{{ p.schema.path }}{% endif %}</span>
+          <span class="pe-pagecard__help">{{ p.schema.help }}</span>
+          <span class="pe-pagecard__meta">
+            {% if p.status == "draft" and p.page.draft_saved_at %}Draft saved {{ p.page.draft_saved_at|timesince }} ago{% if p.page.draft_saved_by %} by {% firstof p.page.draft_saved_by.get_full_name p.page.draft_saved_by.get_username %}{% endif %}
+            {% elif p.page.published_at %}Published {{ p.page.published_at|date:"j M Y" }}{% if p.page.published_by %} by {% firstof p.page.published_by.get_full_name p.page.published_by.get_username %}{% endif %}
+            {% else %}{{ p.sections }} section{{ p.sections|pluralize }} to edit{% endif %}
+          </span>
+        </a>
+        <span class="pe-pagecard__actions">
+          <a class="aa-btn aa-btn--primary aa-btn--sm" href="{{ p.edit_url }}">{% include "admin/aaems/icon.html" with name="pencil" %}<span>Edit</span></a>
+          <a class="aa-btn aa-btn--ghost aa-btn--sm" href="{{ p.site_url }}" target="_blank" rel="noopener">{% include "admin/aaems/icon.html" with name="external" %}<span>View</span></a>
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+
+  <aside class="pe-tip aa-empty">
+    <span class="aa-empty__icon">{% include "admin/aaems/icon.html" with name="help" %}</span>
+    <p>Lists of things — <strong>calendar dates</strong>, <strong>vacancies</strong>, <strong>gallery photographs</strong>, <strong>campus spaces</strong> and <strong>FAQs</strong> — have their own place in the menu on the left. Opening or closing admissions is under <strong>Admissions status</strong>.</p>
+  </aside>
+</div>
+{% endblock %}

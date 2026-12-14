@@ -6,7 +6,20 @@ import { useState } from "react";
  * The admission documents as a checklist a family can tick off while gathering them.
  * Ticks live only in this page view; nothing is stored or sent.
  */
-export default function DocChecklist({ items }: { items: readonly string[] }) {
+export default function DocChecklist({
+  items,
+  readyWord = "ready",
+  ofWord = "of",
+  clearLabel = "Clear",
+  doneMessage = "Everything is ready for admission day.",
+}: {
+  items: readonly string[];
+  /** The words around the checklist, edited in the CMS with the list itself. */
+  readyWord?: string;
+  ofWord?: string;
+  clearLabel?: string;
+  doneMessage?: string;
+}) {
   const [done, setDone] = useState<boolean[]>(() => items.map(() => false));
   const count = done.filter(Boolean).length;
   const all = count === items.length;
@@ -15,20 +28,20 @@ export default function DocChecklist({ items }: { items: readonly string[] }) {
     <div className={`adx-check${all ? " is-complete" : ""}`}>
       <div className="adx-check__head">
         <p className="adx-check__count">
-          <strong>{count}</strong> of {items.length} ready
+          <strong>{count}</strong> {ofWord} {items.length} {readyWord}
         </p>
         <span className="adx-check__bar" aria-hidden="true">
           <span style={{ transform: `scaleX(${count / items.length})` }} />
         </span>
         {count > 0 ? (
           <button type="button" className="adx-check__reset" onClick={() => setDone(items.map(() => false))}>
-            Clear
+            {clearLabel}
           </button>
         ) : null}
       </div>
       <ul className="adx-check__list">
         {items.map((doc, i) => (
-          <li key={doc}>
+          <li key={doc + i}>
             <label className={done[i] ? "is-done" : ""}>
               <input
                 type="checkbox"
@@ -46,7 +59,7 @@ export default function DocChecklist({ items }: { items: readonly string[] }) {
           </li>
         ))}
       </ul>
-      <p className="adx-check__done" aria-live="polite">{all ? "Everything is ready for admission day." : ""}</p>
+      <p className="adx-check__done" aria-live="polite">{all ? doneMessage : ""}</p>
     </div>
   );
 }

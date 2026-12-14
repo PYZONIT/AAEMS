@@ -1,6 +1,7 @@
 """Verified content for seed_content.
 
-Site settings, vacancies and FAQs are taken from the text of the live site. Facilities and the gallery
+Site settings, vacancies and FAQs are taken from the text of the live site. (The wording of each page,
+and the contact details, are the defaults in cms/pages and need no seeding.) Facilities and the gallery
 mirror the frontend's own data files (frontend/src/data/facilities.ts and gallery.ts). Do not add facts
 that are in neither.
 """
@@ -11,15 +12,6 @@ SITE_SETTINGS = {
         "Admissions are closed for now. Please keep checking this page for details of admissions "
         "for the next academic year."
     ),
-    "phone_primary": "96739 67712",
-    "phone_secondary": "91256 72991",
-    "email": "info@aaems.in",
-    "address_lines": [
-        "Ali Allana English Medium School",
-        "Akkalkuwa, Dist. Nandurbar",
-        "Maharashtra — 425415, India",
-    ],
-    "maps_url": "https://www.google.com/maps/search/?api=1&query=Ali+Allana+English+Medium+School+Akkalkuwa",
 }
 
 # Kept in step with frontend/src/data/facilities.ts so that switching the CMS on shows the same campus pages.
@@ -165,6 +157,7 @@ FACILITIES = [
             "A Qur'an period for hostel students",
         ],
         "pin": None,
+        "note": "A view across the campus. Photographs of the hostels will be added when the school supplies them.",
         # A view across the campus; the school has not supplied photographs of the hostels themselves.
         "images": [
             ("opt/campus-courtyard-1600.webp", "The school wings and gardens, seen from an upper floor"),
@@ -248,7 +241,7 @@ FAQS = [
     (
         "admissions",
         "Is AAEMS an IB World School?",
-        "Not yet. AAEMS is a Candidate School* for the IB Primary Years Programme and is pursuing "
+        "Not yet. AAEMS is a Candidate School[*] for the IB Primary Years Programme and is pursuing "
         "authorization as an IB World School. During candidacy, the PYP is not being offered under "
         "authorized status: it is being implemented in our primary grades (1–5) only on a trial basis, as "
         "a candidate school. Candidate status gives no guarantee that authorization will be granted. Our "

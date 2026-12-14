@@ -108,13 +108,34 @@ CMS_API_URL=http://localhost:8000/api/v1
 NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
 ```
 
-- `CMS_API_URL` — the server reads campus spaces, the gallery, vacancies, the calendar and the
-  admissions status from the CMS (cached for a few minutes). Anything the CMS does not have falls
-  back to `frontend/src/data`.
-  Long-form page copy (About, Why IB, Academics, Careers narrative) and the FAQs currently live in the
-  code, not the CMS; the backend already serves `faqs/` and `content/` for when they are wired in.
+- `CMS_API_URL` — the server reads every page's wording and photographs, campus spaces, the gallery,
+  vacancies, the calendar, FAQs and the admissions status from the CMS. Anything the CMS does not have
+  falls back to the defaults in the code (`src/content/defaults.json`, `src/data`).
+- `CMS_SHARED_SECRET` (optional, same value as the backend's) — turns on the editor's **Preview** button
+  and makes a published change appear at once instead of within the hour.
 - `NEXT_PUBLIC_API_URL` — forms (enquiry, campus visit, contact, job application) are saved in the
   CMS and the office is emailed. If the backend cannot be reached, the form falls back to email.
+
+## Website pages (the page editor)
+
+Admin → **Website pages** lists every page of the site. Editors change the wording and photographs inside
+the existing design: headlines, paragraphs, cards, buttons, photographs (from the school's library or an
+upload, with a focal point), and can hide optional sections. Changes save as a draft automatically;
+**Preview** shows the draft on the real site; **Publish** puts it live; **History** restores any earlier
+version. Contact details, the key facts strip, the footer and the announcement are under
+**Site-wide details**; the menu and the footer's link columns under **Menu & footer links**; the wording of
+the enquiry, visit, contact and job application forms under **Forms**.
+
+For developers:
+- Each page's fields and their defaults (today's verified wording) are defined in
+  `backend/cms/pages/<page>.py`. After changing a schema run
+  `python manage.py export_content` in `backend/`: it regenerates `frontend/src/content/defaults.json` and
+  `types.ts` (a test fails if they are stale).
+- The frontend reads a page with `getPage("<slug>")` (`src/lib/content.ts`); text fields support
+  `*accent*`, `**bold**`, `[link](/path)` and `[*]` (the IB candidacy asterisk), rendered by
+  `src/components/Text.tsx`.
+- On the server: copy `environments/cms.env.example` to `environments/cms.env` and set the secret, then
+  run `python manage.py setup_groups` once so the Content editors group can edit and publish pages.
 
 ## How the frontend is organised
 

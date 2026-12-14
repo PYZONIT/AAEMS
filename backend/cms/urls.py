@@ -9,5 +9,7 @@ urlpatterns = [
     path("vacancies/", views.VacancyListView.as_view(), name="vacancies"),
     path("events/", views.EventListView.as_view(), name="events"),
     path("faqs/", views.FAQListView.as_view(), name="faqs"),
-    path("content/", views.ContentBlockListView.as_view(), name="content"),
+    path("pages/<slug:slug>/", views.PageContentView.as_view(), name="page-content"),
+    path("pages/<slug:slug>/share.jpg", views.PageShareImageView.as_view(), name="page-share-image"),
+    path("preview/verify/", views.PreviewVerifyView.as_view(), name="preview-verify"),
 ]

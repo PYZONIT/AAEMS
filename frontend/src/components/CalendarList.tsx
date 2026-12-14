@@ -1,25 +1,35 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { categoryLabel, formatDateRange, formatDays, groupByMonth, weekday, type CalendarEvent, type EventCategory } from "@/data/calendar";
+import type { CalendarContent } from "@/content/types";
+import { formatDateRange, tagWords, formatDays, groupByMonth, weekday, type CalendarEvent, type EventCategory } from "@/data/calendar";
 import { todayISO } from "@/lib/api";
 
 type Filter = "all" | Exclude<EventCategory, "term">;
 
-const filters: { id: Filter; label: string; noun: [string, string] }[] = [
-  { id: "all", label: "All", noun: ["date", "dates"] },
-  { id: "holiday", label: "Holidays", noun: ["holiday", "holidays"] },
-  { id: "exam", label: "Examinations", noun: ["examination", "examinations"] },
-  { id: "ptm", label: "PTMs", noun: ["PTM", "PTMs"] },
-  { id: "event", label: "Events", noun: ["event", "events"] },
-];
+type ListWords = CalendarContent["list_words"];
+
+/** "holiday / holidays" → ["holiday", "holidays"] */
+const nouns = (text: string): [string, string] => {
+  const [one, many] = text.split("/").map((part) => part.trim());
+  return [one, many || one];
+};
+
 
 /**
  * The year, month by month, with a category filter.
  * Nothing here carries data-reveal / data-split: React re-renders this list when the
  * filter changes, and the motion script must not rewrite markup React owns.
  */
-export default function CalendarList({ events }: { events: CalendarEvent[] }) {
+export default function CalendarList({ events, emptyText, words }: { events: CalendarEvent[]; emptyText: string; words: ListWords }) {
+  const filters: { id: Filter; label: string; noun: [string, string] }[] = [
+    { id: "all", label: words.filter_all, noun: nouns(words.count_all) },
+    { id: "holiday", label: words.filter_holiday, noun: nouns(words.count_holiday) },
+    { id: "exam", label: words.filter_exam, noun: nouns(words.count_exam) },
+    { id: "ptm", label: words.filter_ptm, noun: nouns(words.count_ptm) },
+    { id: "event", label: words.filter_event, noun: nouns(words.count_event) },
+  ];
+  const categoryLabel = tagWords(words);
   const [filter, setFilter] = useState<Filter>("all");
   /* Phones: months that are over fold away; a tap opens one */
   const [opened, setOpened] = useState<string[]>([]);
@@ -47,7 +57,7 @@ export default function CalendarList({ events }: { events: CalendarEvent[] }) {
           ))}
         </div>
         <p className="cal-list__count" role="status" aria-live="polite">
-          Showing {count}
+          {words.showing} {count}
         </p>
       </div>
 
@@ -74,7 +84,7 @@ export default function CalendarList({ events }: { events: CalendarEvent[] }) {
                   <h3 id={`cal-${month.key}`}>
                     {month.month} <span>{month.year}</span>
                   </h3>
-                  {current ? <p className="cal-month__now">This month</p> : null}
+                  {current ? <p className="cal-month__now">{words.this_month}</p> : null}
                   {over ? (
                     <button
                       type="button"
@@ -82,7 +92,7 @@ export default function CalendarList({ events }: { events: CalendarEvent[] }) {
                       aria-expanded={!shut}
                       onClick={() => setOpened((o) => (o.includes(month.key) ? o.filter((k) => k !== month.key) : [...o, month.key]))}
                     >
-                      {shut ? `Past · ${month.events.length}` : "Hide"}
+                      {shut ? `${words.past_label} · ${month.events.length}` : words.hide_label}
                       <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg>
                     </button>
                   ) : null}
@@ -99,7 +109,7 @@ export default function CalendarList({ events }: { events: CalendarEvent[] }) {
                         </time>
                         <p className="cal-event__title">
                           {event.title}
-                          {event.tentative ? <span className="cal-tentative">Tentative</span> : null}
+                          {event.tentative ? <span className="cal-tentative">{words.tentative}</span> : null}
                           {past ? <span className="visually-hidden"> (past)</span> : null}
                         </p>
                         <span className={`pill cal-pill cal-pill--${event.category}`}>{categoryLabel[event.category]}</span>
@@ -112,7 +122,7 @@ export default function CalendarList({ events }: { events: CalendarEvent[] }) {
           })}
         </div>
       ) : (
-        <p className="cal-list__empty">No dates of this kind are listed for this year.</p>
+        <p className="cal-list__empty">{emptyText}</p>
       )}
     </div>
   );

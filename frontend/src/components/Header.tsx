@@ -1,12 +1,24 @@
 import type { CSSProperties } from "react";
-import { contact, nav, school } from "@/data/site";
+import { getContact, getPage, getSite } from "@/lib/content";
 import Icon from "./Icon";
+
+/** lib/site.js marks the current section by this id: the first part of the item's path ("/about#x" → "about"). */
+function navId(href: string, n: number, taken: Set<string>) {
+  let id = href.replace(/^\/+/, "").split(/[/#?]/)[0] || "home";
+  if (taken.has(id)) id = `${id}-${n}`;
+  taken.add(id);
+  return id;
+}
 
 /**
  * Site header. Rendered on the server; open/close behaviour, the current-page
  * marker and the scrolled state are applied by lib/site.js.
+ * The menu's wording and links are edited under Website pages → Menu & footer links.
  */
-export default function Header() {
+export default async function Header() {
+  const [contact, { menu }, { school }] = await Promise.all([getContact(), getPage("menu"), getSite()]);
+  const taken = new Set<string>();
+  const nav = menu.items.map((item, n) => ({ ...item, id: navId(item.href, n, taken), children: item.children.length ? item.children : null }));
   return (
     <header className="site-header" data-header>
       <div className="site-header__inner">
@@ -35,8 +47,8 @@ export default function Header() {
                 {item.children ? (
                   <div className="menu" id={`menu-${item.id}`}>
                     <div className="menu__inner">
-                      {item.children.map((child) => (
-                        <a className="menu__link" href={child.href} key={child.href + child.title}>
+                      {item.children.map((child, i) => (
+                        <a className="menu__link" href={child.href} key={child.href + child.title + i}>
                           <span className="menu__title">{child.title}</span>
                           <span className="menu__desc">{child.desc}</span>
                         </a>
@@ -49,25 +61,25 @@ export default function Header() {
           </ul>
 
           <div className="primary-nav__foot">
-            <a className="btn btn--gold btn--block" href="/book-a-visit">
-              Book a Visit <Icon name="arrow" />
+            <a className="btn btn--gold btn--block" href={menu.button.href}>
+              {menu.button.label} <Icon name="arrow" />
             </a>
             <div className="primary-nav__quick">
               <a href={contact.phones[0].href}>
                 <Icon name="phone" />
-                <span><small>Call the office</small>{contact.phones[0].label}</span>
+                <span><small>{menu.call_label}</small>{contact.phones[0].label}</span>
               </a>
               <a href={`mailto:${contact.email}`}>
                 <Icon name="mail" />
-                <span><small>Email</small>{contact.email}</span>
+                <span><small>{menu.email_label}</small>{contact.email}</span>
               </a>
             </div>
           </div>
         </nav>
 
         <div className="header-actions">
-          <a className="btn btn--sm header-cta" href="/book-a-visit" data-magnetic>
-            Book a Visit <Icon name="arrow" />
+          <a className="btn btn--sm header-cta" href={menu.button.href} data-magnetic>
+            {menu.button.label} <Icon name="arrow" />
           </a>
           <button className="burger" type="button" aria-expanded="false" aria-controls="primary-nav" data-burger>
             <span></span>

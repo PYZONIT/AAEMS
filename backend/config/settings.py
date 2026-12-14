@@ -110,6 +110,22 @@ MEDIA_ROOT = BASE_DIR / "media"
 PRIVATE_MEDIA_ROOT = BASE_DIR / "private"
 # Where seed_content looks for the site photographs.
 SEED_IMAGES_DIR = BASE_DIR.parent / "frontend" / "public" / "images"
+# The website's photo library (frontend/src/data/images.json), which editors choose photographs from.
+# The Django image gets a copy at the same relative path (docker/django/Dockerfile).
+PHOTO_LIBRARY_FILE = env_str("PHOTO_LIBRARY_FILE", str(BASE_DIR.parent / "frontend" / "src" / "data" / "images.json"))
+# The website's photographs themselves (frontend/public/images, mounted read-only into the Django container):
+# read to make each page's sharing picture.
+PHOTO_FILES_DIR = env_str("PHOTO_FILES_DIR", str(BASE_DIR.parent / "frontend" / "public" / "images"))
+
+# --- The website (Next.js) ---
+# Its public address, for "View on the website", previews and library thumbnails in the admin. Empty when the
+# admin and the website share an address behind nginx (Docker); http://localhost:3000 for `npm run dev`.
+FRONTEND_URL = env_str("FRONTEND_URL").rstrip("/")
+# Where Django tells the website to refresh its cache after a publish, e.g. http://nextjs:3000/api/revalidate.
+FRONTEND_REVALIDATE_URL = env_str("FRONTEND_REVALIDATE_URL")
+# Shared with the website (its CMS_SHARED_SECRET): lets it read drafts for previews and lets Django refresh its
+# cache. Without it, publishing still works and changes appear within a few minutes; previews are off.
+CMS_SHARED_SECRET = env_str("CMS_SHARED_SECRET")
 
 RESUME_MAX_BYTES = 5 * 1024 * 1024
 # Request bodies without files (JSON/form posts) are capped well below the résumé limit.

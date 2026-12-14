@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% comment %}
+  The page editor (cms.page_admin.PageAdmin.change_view). The page's schema, its working copy, the published
+  copy and the photo library are handed to static/aaems/admin/page-editor.js, which builds the editor.
+{% endcomment %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'aaems/admin/page-editor.css' %}">{% endblock %}
+{% block bodyclass %}{{ block.super }} pe-editor-page{% endblock %}
+{% block breadcrumbs %}<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> › <a href="{% url 'admin:cms_page_changelist' %}">Website pages</a> › {{ schema.title }}</nav>{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block content %}
+{{ editor_data|json_script:"pe-data" }}
+{% csrf_token %}
+<div id="pe-root" class="pe" data-loading>
+  <noscript><div class="aa-empty"><p>The page editor needs JavaScript. Turn it on in your browser and reload this page.</p></div></noscript>
+  <div class="pe-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+</div>
+<script src="{% static 'aaems/admin/page-editor.js' %}" defer></script>
+{% endblock %}

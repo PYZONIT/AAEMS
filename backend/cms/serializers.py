@@ -1,15 +1,12 @@
 from rest_framework import serializers
 
-from .models import FAQ, ContentBlock, Event, Facility, FacilityImage, GalleryImage, SiteSettings, Vacancy
+from .models import FAQ, Event, Facility, FacilityImage, GalleryImage, SiteSettings, Vacancy
 
 
 class SiteSettingsSerializer(serializers.ModelSerializer):
     class Meta:
         model = SiteSettings
-        fields = [
-            "admissions_open", "admissions_notice", "phone_primary", "phone_secondary",
-            "email", "address_lines", "maps_url",
-        ]
+        fields = ["admissions_open", "admissions_notice"]
 
 
 class FacilityImageSerializer(serializers.ModelSerializer):
@@ -24,7 +21,7 @@ class FacilitySerializer(serializers.ModelSerializer):
     class Meta:
         model = Facility
         fields = [
-            "slug", "name", "zone", "tagline", "description", "features",
+            "slug", "name", "zone", "tagline", "description", "features", "note",
             "order", "pin_x", "pin_y", "images",
         ]
 
@@ -51,9 +48,3 @@ class FAQSerializer(serializers.ModelSerializer):
     class Meta:
         model = FAQ
         fields = ["id", "question", "answer", "page"]
-
-
-class ContentBlockSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = ContentBlock
-        fields = ["key", "page", "title", "body", "image"]

@@ -3,81 +3,15 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Icon from "@/components/Icon";
 import Photo from "@/components/Photo";
-import type { ImageKey } from "@/data/images";
+import { Inline } from "@/components/Text";
+import type { HomeContent } from "@/content/types";
 
 /**
  * The learning journey: four steps on a winding path that climbs across grassy platforms.
- * Each platform holds a figure: a school photograph for now. To use an illustration instead,
- * set `illustration` to a transparent PNG in /public (e.g. "/images/journey/discover.png").
+ * Each platform holds a figure: a school photograph.
+ * The words and photographs are edited under Website pages → Home page → The learning journey;
+ * the page (app/page.tsx) passes them in as `c`.
  */
-type Stage = {
-  word: string;
-  card: string;
-  title: string;
-  text: string;
-  /** What the child does at this step */
-  child: string[];
-  /** How teachers support it */
-  teacher: string[];
-  /** IB approaches-to-learning skill categories this step builds */
-  skills: string[];
-  water: string;
-  photo: ImageKey;
-  position?: string;
-  illustration?: string;
-};
-
-const stages: Stage[] = [
-  {
-    word: "Discover",
-    card: "A curious start to a lifelong journey.",
-    title: "Every child begins with curiosity.",
-    text: "Learning starts with the questions children already ask. We give those questions room, and help children notice, wonder and ask more.",
-    child: ["Ask questions about the world around them", "Share what they already know and think", "Notice, wonder and make connections"],
-    teacher: ["Spark curiosity with stories, objects and real experiences", "Listen to children’s questions and build lessons from them"],
-    skills: ["Thinking", "Communication"],
-    water: "Why is water important to us?",
-    photo: "gallery-walk",
-    position: "50% 30%",
-  },
-  {
-    word: "Explore",
-    card: "Investigate, inquire and build understanding.",
-    title: "Learning how to learn.",
-    text: "Children investigate their questions by reading, observing, discussing and testing ideas, with the teacher guiding the inquiry.",
-    child: ["Investigate by reading, observing and simple experiments", "Discuss ideas with partners and in groups", "Connect learning across different subjects"],
-    teacher: ["Guide the inquiry with open questions", "Offer resources: the library, the lab and the outdoors"],
-    skills: ["Research", "Social", "Thinking"],
-    water: "How does water reach our homes?",
-    photo: "newspapers-group",
-    position: "50% 35%",
-  },
-  {
-    word: "Create",
-    card: "Turn ideas into projects and solutions.",
-    title: "Putting ideas to work.",
-    text: "Knowledge becomes something children can use. They plan, build and solve problems, often working together on a project.",
-    child: ["Plan and build a project or solution", "Work in a team and share the roles", "Try, test and improve their ideas"],
-    teacher: ["Set real problems worth solving", "Give feedback at every stage"],
-    skills: ["Thinking", "Social", "Self-management"],
-    water: "Design a plan to save water at school.",
-    photo: "activity-robotics",
-    position: "45% 50%",
-  },
-  {
-    word: "Lead",
-    card: "Share, reflect and take action.",
-    title: "Ready to contribute.",
-    text: "Children share what they have learned, reflect on it and take action, growing into confident, responsible young people.",
-    child: ["Present their learning with confidence", "Reflect on what went well and what comes next", "Take action at school or in the community"],
-    teacher: ["Create chances to present and take responsibility", "Help children set their own next goals"],
-    skills: ["Communication", "Self-management"],
-    water: "Share the plan, and help everyone use less water.",
-    photo: "newspaper-cutting",
-    position: "50% 35%",
-  },
-];
-
 /* Scene geometry, in the SVG's own units */
 const W = 900;
 const H = 600;
@@ -103,16 +37,20 @@ const TUFTS: [number, number, number, number][] = [
   [-20, -RY + 2, -5, 0.6],
 ];
 
-const outcomes: { title: string; text: string; tone: string; glyph: ReactNode }[] = [
-  { title: "The Curious Explorer", text: "Asks questions and discovers new things.", tone: "mint", glyph: <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5.5 5.5" /><path d="M10.5 7.5a3 3 0 0 1 3 3" /></> },
-  { title: "The Critical Thinker", text: "Analyses ideas and finds solutions.", tone: "sky", glyph: <><path d="M9 17.5h6M10 20.5h4" /><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.3v1.9h6v-1.9c0-.5.2-1 .6-1.3A6 6 0 0 0 12 3.5Z" /></> },
-  { title: "The Confident Communicator", text: "Expresses ideas and collaborates with others.", tone: "lilac", glyph: <><path d="M4 5.5h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-4 3v-3H4A1.5 1.5 0 0 1 2.5 13V7A1.5 1.5 0 0 1 4 5.5Z" /><path d="M19 9.5h.5A1.5 1.5 0 0 1 21 11v5.5a1.5 1.5 0 0 1-1.5 1.5h-.5v2.5L15.5 18H11" /></> },
-  { title: "The Global Citizen", text: "Understands different perspectives and contributes to the world.", tone: "peach", glyph: <><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17" /><path d="M12 3.5c2.3 2.3 3.5 5.2 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.2-3.5-8.5S9.7 5.8 12 3.5Z" /></> },
-];
+/* Line drawings (24×24) for the "What your child becomes" cards; editors choose one per card */
+const glyphs: Record<string, ReactNode> = {
+  explorer: <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5.5 5.5" /><path d="M10.5 7.5a3 3 0 0 1 3 3" /></>,
+  thinker: <><path d="M9 17.5h6M10 20.5h4" /><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.3v1.9h6v-1.9c0-.5.2-1 .6-1.3A6 6 0 0 0 12 3.5Z" /></>,
+  communicator: <><path d="M4 5.5h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-4 3v-3H4A1.5 1.5 0 0 1 2.5 13V7A1.5 1.5 0 0 1 4 5.5Z" /><path d="M19 9.5h.5A1.5 1.5 0 0 1 21 11v5.5a1.5 1.5 0 0 1-1.5 1.5h-.5v2.5L15.5 18H11" /></>,
+  global: <><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17" /><path d="M12 3.5c2.3 2.3 3.5 5.2 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.2-3.5-8.5S9.7 5.8 12 3.5Z" /></>,
+};
+/* The cards' colours, in order */
+const tones = ["mint", "sky", "lilac", "peach"];
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function Journey() {
+export default function Journey({ c }: { c: HomeContent["journey"] }) {
+  const stages = c.steps;
   const root = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const road = useRef<SVGPathElement>(null);
@@ -199,19 +137,27 @@ export default function Journey() {
       {/* Heading row */}
       <div className="container jr__head">
         <div>
-          <p className="eyebrow">The Learning Journey</p>
+          <p className="eyebrow">{c.eyebrow}</p>
           <h2 id="journey-title">
-            A Child&rsquo;s <em>Learning Journey.</em>
+            <Inline text={c.title} />
           </h2>
         </div>
         <div className="jr__head-aside">
-          <p className="jr__sub">From curiosity to confidence. From learning to leading.</p>
-          <p className="jr__note">
-            AAEMS is a Candidate School<a className="ast-link" href="#ib-status" aria-label="See IB candidacy statement">*</a> for the IB Primary Years Programme, Grades 1–5.
-          </p>
-          <a className="link-arrow" href="/why-ib">
-            Why we chose the IB <Icon name="arrow" />
-          </a>
+          {c.sub ? (
+            <p className="jr__sub">
+              <Inline text={c.sub} />
+            </p>
+          ) : null}
+          {c.note ? (
+            <p className="jr__note">
+              <Inline text={c.note} />
+            </p>
+          ) : null}
+          {c.link.label && c.link.href ? (
+            <a className="link-arrow" href={c.link.href}>
+              {c.link.label} <Icon name="arrow" />
+            </a>
+          ) : null}
         </div>
       </div>
 
@@ -219,7 +165,7 @@ export default function Journey() {
       <div className="container jr__main">
         {/* The winding path */}
         <div className="jr__scene" ref={scene}>
-          {!touched && <p className="jr__hint" aria-hidden="true">Tap a step to explore</p>}
+          {!touched && <p className="jr__hint" aria-hidden="true">{c.hint}</p>}
           <div className="jr__stage">
             <svg className="jr__svg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
               <defs>
@@ -293,17 +239,13 @@ export default function Journey() {
             {/* figures standing on each platform */}
             {stages.map((st, i) => (
               <div
-                key={st.word}
-                className={`jr__figure${st.illustration ? " jr__figure--art" : ""}${i === active ? " is-active" : ""}`}
+                key={st.word + i}
+                className={`jr__figure${i === active ? " is-active" : ""}`}
                 style={{ left: pct(PLAT[i].x, W), bottom: pct(H - PLAT[i].y + 6, H), "--i": i } as CSSProperties}
                 aria-hidden="true"
               >
                 <div className="jr__figure-inner">
-                  {st.illustration ? (
-                    <img src={st.illustration} alt="" />
-                  ) : (
-                    <Photo name={st.photo} alt="" sizes="(min-width: 900px) 9vw, 22vw" position={st.position} />
-                  )}
+                  <Photo name={st.image} alt="" sizes="(min-width: 900px) 9vw, 22vw" />
                 </div>
               </div>
             ))}
@@ -311,7 +253,7 @@ export default function Journey() {
             {/* step cards */}
             {stages.map((st, i) => (
               <button
-                key={st.word}
+                key={st.word + i}
                 type="button"
                 className={`jr__card${i === active ? " is-active" : ""}`}
                 style={{ left: pct(PLAT[i].x - 128, W), top: pct(PLAT[i].y + 22, H), "--i": i } as CSSProperties}
@@ -333,7 +275,7 @@ export default function Journey() {
           <div className="jr__tabs" role="tablist" aria-label="The four steps of the journey">
             {stages.map((st, i) => (
               <button
-                key={st.word}
+                key={st.word + i}
                 type="button"
                 role="tab"
                 id={`jr-tab-${i}`}
@@ -358,32 +300,34 @@ export default function Journey() {
           </div>
 
           <div className="jr__panel" id="jr-panel" role="tabpanel" aria-labelledby={`jr-tab-${active}`}>
-            <div className="jr__detail-body" key={s.word}>
+            <div className="jr__detail-body" key={s.word + active}>
             <h3 className="jr__detail-title">{s.title}</h3>
-            <p className="jr__detail-text">{s.text}</p>
+            <p className="jr__detail-text">
+              <Inline text={s.text} />
+            </p>
 
             <div className="jr__points">
               <div className="jr__points-col">
-                <p className="jr__points-label">Your child will</p>
+                <p className="jr__points-label">{c.child_label}</p>
                 <ul className="jr__list jr__list--child">
-                  {s.child.map((t, k) => <li key={t} style={{ "--k": k } as CSSProperties}>{t}</li>)}
+                  {s.child.map((t, k) => <li key={t + k} style={{ "--k": k } as CSSProperties}><Inline text={t} /></li>)}
                 </ul>
               </div>
               <div className={`jr__points-col jr__fold${more ? " is-open" : ""}`} id="jr-more">
-                <p className="jr__points-label">Teachers will</p>
+                <p className="jr__points-label">{c.teacher_label}</p>
                 <ul className="jr__list jr__list--teacher">
-                  {s.teacher.map((t, k) => <li key={t} style={{ "--k": k + 3 } as CSSProperties}>{t}</li>)}
+                  {s.teacher.map((t, k) => <li key={t + k} style={{ "--k": k + 3 } as CSSProperties}><Inline text={t} /></li>)}
                 </ul>
               </div>
             </div>
 
             <div className={`jr__skills jr__fold${more ? " is-open" : ""}`}>
-              <span className="jr__points-label">Skills built</span>
-              {s.skills.map((k) => <span key={k} className="jr__skill">{k}</span>)}
+              <span className="jr__points-label">{c.skills_label}</span>
+              {s.skills.map((k, n) => <span key={k + n} className="jr__skill">{k}</span>)}
             </div>
 
             <button type="button" className="jr__more" aria-expanded={more} aria-controls="jr-more" onClick={() => setMore((m) => !m)}>
-              {more ? "Fewer details" : "More details: teachers & skills"}
+              {more ? c.less_label : c.more_label}
               <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg>
             </button>
 
@@ -392,7 +336,7 @@ export default function Journey() {
                 <path d="M12 3.5c3.5 4.2 6 7.6 6 10.5a6 6 0 0 1-12 0c0-2.9 2.5-6.3 6-10.5Z" /><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" />
               </svg>
               <span>
-                <small>In a lesson about water</small>&ldquo;{s.water}&rdquo;
+                <small>{c.example_label}</small>&ldquo;{s.water}&rdquo;
               </span>
             </p>
           </div>
@@ -403,17 +347,23 @@ export default function Journey() {
       {/* What the child becomes */}
       <div className="container jr__outcome">
         <div className="jr__outcome-head">
-          <h3>What Your Child Becomes</h3>
-          <p>Learning through inquiry builds more than academic knowledge.</p>
+          <h3>{c.outcome_title}</h3>
+          {c.outcome_text ? (
+            <p>
+              <Inline text={c.outcome_text} />
+            </p>
+          ) : null}
         </div>
         <ul className="jr__qualities">
-          {outcomes.map((o, i) => (
-            <li key={o.title} className={`jr__quality jr__quality--${o.tone}`} style={{ "--i": i } as CSSProperties}>
+          {c.qualities.map((o, i) => (
+            <li key={o.title + i} className={`jr__quality jr__quality--${tones[i % tones.length]}`} style={{ "--i": i } as CSSProperties}>
               <span className="jr__quality-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{o.glyph}</svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{glyphs[o.icon]}</svg>
               </span>
               <strong>{o.title}</strong>
-              <span>{o.text}</span>
+              <span>
+                <Inline text={o.text} />
+              </span>
             </li>
           ))}
         </ul>
@@ -421,10 +371,16 @@ export default function Journey() {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z" /><path d="M5 19 13 11" />
           </svg>
-          <p>The IB learner profile helps every student grow into a knowledgeable, caring and internationally minded individual.</p>
-          <a className="link-arrow" href="#profile-band-title">
-            The ten attributes <Icon name="arrow" />
-          </a>
+          {c.outcome_aside ? (
+            <p>
+              <Inline text={c.outcome_aside} />
+            </p>
+          ) : null}
+          {c.outcome_link.label && c.outcome_link.href ? (
+            <a className="link-arrow" href={c.outcome_link.href}>
+              {c.outcome_link.label} <Icon name="arrow" />
+            </a>
+          ) : null}
         </div>
       </div>
     </section>

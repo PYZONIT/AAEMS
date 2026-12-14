@@ -1,13 +1,11 @@
 /**
  * Vacancies as published on the official Careers page. Nothing here is invented:
  * a role is listed only if the school has advertised it. When the CMS is connected
- * these rows come from it instead.
+ * these rows come from it instead. The page's wording (and the academic year) is edited
+ * under Website pages → Careers.
  */
 export type VacancySection = "primary" | "secondary" | "operations";
 export type Vacancy = { title: string; section: VacancySection; posts: number };
-
-/** The academic year the listed roles are for. */
-export const recruitingYear = "2026–27";
 
 export const vacancies: Vacancy[] = [
   { title: "PYP homeroom teacher", section: "primary", posts: 5 },

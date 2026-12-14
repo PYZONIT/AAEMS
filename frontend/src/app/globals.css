@@ -14,15 +14,8 @@
 @import "../styles/components.css" layer(components);
 @import "../styles/home.css" layer(components);
 @import "../styles/pages.css" layer(components);
-@import "../styles/explorer.css" layer(components);
-@import "../styles/cinema.css" layer(components);
-@import "../styles/academics.css" layer(components);
-@import "../styles/why-ib.css" layer(components);
-@import "../styles/admissions.css" layer(components);
-@import "../styles/careers.css" layer(components);
-@import "../styles/contact.css" layer(components);
-@import "../styles/calendar.css" layer(components);
-@import "../styles/campus-life.css" layer(components);
+/* Styles used by one or two pages only are loaded by those pages (src/styles/routes), so each page
+   downloads less before it can draw. They join the same layer, after the shared styles, as before. */
 
 /* School palette and type, exposed to Tailwind (bg-forest-900, text-gold-300, font-display …) */
 @theme inline {

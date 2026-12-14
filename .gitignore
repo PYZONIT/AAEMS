@@ -4,6 +4,7 @@ node_modules/
 
 # Docker Compose production settings (secrets)
 environments/prod.env
+environments/cms.env
 .env
 .env.bak
 *.bak

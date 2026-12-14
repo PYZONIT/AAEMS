@@ -67,6 +67,7 @@ class Command(BaseCommand):
         for order, data in enumerate(FACILITIES, start=1):
             defaults = {key: data[key] for key in ("name", "zone", "tagline", "description", "features")}
             defaults["order"] = order
+            defaults["note"] = data.get("note", "")
             defaults["pin_x"], defaults["pin_y"] = data["pin"] or (None, None)
             facility = self.upsert(Facility, {"slug": data["slug"]}, defaults)
             for image_order, (file_name, alt) in enumerate(data["images"], start=1):

@@ -19,22 +19,16 @@ export type CalendarEvent = {
 
 export const academicYear = "2026–27";
 
-export const calendarLinks = {
-  google:
-    "https://calendar.google.com/calendar/u/0/r?cid=c_c942d3f42a5fc0b9b93f127313dd0fee97cfd7912555fa2bb0bbb6a19aad2e5a%40group.calendar.google.com",
-  webcal:
-    "webcal://calendar.google.com/calendar/ical/c_c942d3f42a5fc0b9b93f127313dd0fee97cfd7912555fa2bb0bbb6a19aad2e5a%40group.calendar.google.com/public/basic.ics",
-  embed:
-    "https://calendar.google.com/calendar/embed?src=c_c942d3f42a5fc0b9b93f127313dd0fee97cfd7912555fa2bb0bbb6a19aad2e5a%40group.calendar.google.com&ctz=Asia%2FKolkata&mode=AGENDA&showTitle=0&showPrint=0&showTabs=1&showCalendars=0&showTz=0&bgcolor=%23FFFFFF",
-} as const;
+/** The school's public Google Calendar, from its Calendar ID (edited under School Calendar → Key dates) */
+export function calendarLinks(calendarId: string) {
+  const id = encodeURIComponent(calendarId.trim());
+  return {
+    google: `https://calendar.google.com/calendar/u/0/r?cid=${id}`,
+    webcal: `webcal://calendar.google.com/calendar/ical/${id}/public/basic.ics`,
+    embed: `https://calendar.google.com/calendar/embed?src=${id}&ctz=Asia%2FKolkata&mode=AGENDA&showTitle=0&showPrint=0&showTabs=1&showCalendars=0&showTz=0&bgcolor=%23FFFFFF`,
+  };
+}
 
-export const categoryLabel: Record<EventCategory, string> = {
-  holiday: "Holiday",
-  exam: "Exam",
-  ptm: "PTM",
-  event: "Event",
-  term: "Term",
-};
 
 export const events: CalendarEvent[] = [
   { title: "Holiday – Good Friday", start_date: "2026-04-03", end_date: null, category: "holiday", is_key_date: false, tentative: false },
@@ -198,4 +192,9 @@ export function groupByMonth(list: CalendarEvent[]): CalendarMonth[] {
     group.events.push(event);
   }
   return months;
+}
+
+/** The tag on a date of each kind (edited under School Calendar → Words in the date list) */
+export function tagWords(w: { cat_holiday: string; cat_exam: string; cat_ptm: string; cat_event: string; cat_term: string }): Record<EventCategory, string> {
+  return { holiday: w.cat_holiday, exam: w.cat_exam, ptm: w.cat_ptm, event: w.cat_event, term: w.cat_term };
 }

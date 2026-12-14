@@ -2,39 +2,39 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import gsap from "gsap";
-import { contact, grades } from "@/data/site";
+import { grades } from "@/data/site";
+import { useContact, useForms } from "@/components/SiteProvider";
 import { hasApi, isEmail, isPhone, mailto, submit, todayISO } from "@/lib/api";
 import { site } from "@/lib/site";
 import Icon, { GrowthMark } from "../Icon";
-import Field, { Honeypot, controlProps } from "./Field";
+import { Inline } from "../Text";
+import Field, { Honeypot, Message, contactTokens, controlProps, fillText } from "./Field";
 import Select from "./Select";
 
 type Mode = "enquiry" | "visit";
 type Status = "idle" | "sending" | "sent" | "emailed";
 
-const copy: Record<Mode, { title: string; intro: string }> = {
-  enquiry: {
-    title: "Send us an enquiry",
-    intro: "Tell us a little about your child and what you would like to know. The school office will reply as soon as it can.",
-  },
-  visit: {
-    title: "Book a campus visit",
-    intro:
-      "The best way to understand AAEMS is to see it. Tell us when you would like to come — the office will confirm a time and someone to show you around.",
-  },
-};
-
-const times = [
-  { value: "morning", label: "Morning" },
-  { value: "afternoon", label: "Afternoon" },
-  { value: "none", label: "No preference" },
-];
+/** The choices as the office receives them (its fixed categories). Their wording is edited in the CMS. */
+const topics = ["Admissions", "Academics & Curriculum", "Fees", "Boarding & Residential", "General Enquiry"];
+const residencies = ["Day scholar", "Boarder (Std 6–10)"];
+const timeValues = ["morning", "afternoon", "none"];
 
 /**
  * Admissions enquiry and campus-visit request. Saved to the school's CMS when the
  * backend is configured; otherwise it opens the visitor's email app (see lib/api.ts).
  */
 export default function EnquiryForm({ defaultMode = "enquiry" }: { defaultMode?: Mode }) {
+  const contact = useContact();
+  const forms = useForms();
+  const t = forms.enquiry;
+  const copy: Record<Mode, { title: string; intro: string }> = {
+    enquiry: { title: t.enquiry_title, intro: t.enquiry_intro },
+    visit: { title: t.visit_title, intro: t.visit_intro },
+  };
+  const topicLabels = [t.topic_admissions, t.topic_academics, t.topic_fees, t.topic_boarding, t.topic_general];
+  const residencyLabels = [t.residency_day, t.residency_boarder];
+  const timeLabels = [t.time_morning, t.time_afternoon, t.time_none];
+  const times = timeValues.map((value, i) => ({ value, label: timeLabels[i] }));
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
   const [mode, setMode] = useState<Mode>(defaultMode);
@@ -167,18 +167,19 @@ export default function EnquiryForm({ defaultMode = "enquiry" }: { defaultMode?:
 
   const done = status === "sent" || status === "emailed";
   const isVisit = mode === "visit";
+  const tokens = contactTokens(contact);
 
   return (
     <form className="enquiry" ref={formRef} onSubmit={onSubmit} noValidate aria-busy={status === "sending"}>
       <fieldset className="enquiry__mode">
-        <legend className="visually-hidden">What would you like to do?</legend>
+        <legend className="visually-hidden">{t.mode_question}</legend>
         <label>
           <input type="radio" name="mode" value="enquiry" checked={!isVisit} onChange={() => changeMode("enquiry")} />
-          <span>Make an enquiry</span>
+          <span>{t.mode_enquiry}</span>
         </label>
         <label>
           <input type="radio" name="mode" value="visit" checked={isVisit} onChange={() => changeMode("visit")} />
-          <span>Book a campus visit</span>
+          <span>{t.mode_visit}</span>
         </label>
       </fieldset>
 
@@ -187,54 +188,54 @@ export default function EnquiryForm({ defaultMode = "enquiry" }: { defaultMode?:
         <p className="enquiry__intro">{copy[mode].intro}</p>
 
         <div className="enquiry__grid">
-          <Field id={id("name")} label="Parent / guardian name" required error={errors.name}>
+          <Field id={id("name")} label={t.name_label} required error={errors.name}>
             <input {...controlProps(id("name"), errors.name)} name="name" type="text" autoComplete="name" maxLength={120} required onInput={() => clear("name")} />
           </Field>
-          <Field id={id("phone")} label="Mobile number" error={errors.phone}>
+          <Field id={id("phone")} label={t.phone_label} error={errors.phone}>
             <input {...controlProps(id("phone"), errors.phone)} name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={30} onInput={() => clear("phone")} />
           </Field>
-          <Field id={id("email")} label="Email address" required error={errors.email}>
+          <Field id={id("email")} label={t.email_label} required error={errors.email}>
             <input {...controlProps(id("email"), errors.email)} name="email" type="email" autoComplete="email" maxLength={254} required onInput={() => clear("email")} />
           </Field>
-          <Field id={id("grade")} label="Grade sought" error={errors.grade}>
+          <Field id={id("grade")} label={t.grade_label} error={errors.grade}>
             <Select
               id={id("grade")}
               name="grade"
-              placeholder="Select a grade…"
+              placeholder={t.grade_prompt}
               options={[
-                { label: "Primary Years", options: grades.primary.map((g) => ({ value: g, label: g })) },
-                { label: "Secondary Years", options: grades.secondary.map((g) => ({ value: g, label: g })) },
+                { label: t.grade_primary, options: grades.primary.map((g) => ({ value: g, label: g })) },
+                { label: t.grade_secondary, options: grades.secondary.map((g) => ({ value: g, label: g })) },
               ]}
               invalid={!!errors.grade}
               describedBy={`${id("grade")}-err`}
             />
           </Field>
 
-          <Field id={id("topic")} label="Enquiry about" hidden={isVisit} error={errors.topic}>
+          <Field id={id("topic")} label={t.topic_label} hidden={isVisit} error={errors.topic}>
             <Select
               id={id("topic")}
               name="topic"
               defaultValue="Admissions"
-              options={["Admissions", "Academics & Curriculum", "Fees", "Boarding & Residential", "General Enquiry"].map((t) => ({ value: t, label: t }))}
+              options={topics.map((value, i) => ({ value, label: topicLabels[i] }))}
               invalid={!!errors.topic}
               describedBy={`${id("topic")}-err`}
             />
           </Field>
-          <Field id={id("residency")} label="Day scholar or boarder" hidden={isVisit} error={errors.residency}>
+          <Field id={id("residency")} label={t.residency_label} hidden={isVisit} error={errors.residency}>
             <Select
               id={id("residency")}
               name="residency"
-              placeholder="Not sure yet"
-              options={[{ value: "Day scholar", label: "Day scholar" }, { value: "Boarder (Std 6–10)", label: "Boarder (Std 6–10)" }]}
+              placeholder={t.residency_prompt}
+              options={residencies.map((value, i) => ({ value, label: residencyLabels[i] }))}
               invalid={!!errors.residency}
               describedBy={`${id("residency")}-err`}
             />
           </Field>
 
-          <Field id={id("date")} label="Preferred date" hidden={!isVisit} error={errors.date}>
+          <Field id={id("date")} label={t.date_label} hidden={!isVisit} error={errors.date}>
             <input {...controlProps(id("date"), errors.date)} name="date" type="date" min={minDate} onInput={() => clear("date")} />
           </Field>
-          <Field id={id("time")} label="Preferred time" hidden={!isVisit} error={errors.time}>
+          <Field id={id("time")} label={t.time_label} hidden={!isVisit} error={errors.time}>
             <Select
               id={id("time")}
               name="time"
@@ -245,8 +246,8 @@ export default function EnquiryForm({ defaultMode = "enquiry" }: { defaultMode?:
             />
           </Field>
 
-          <Field id={id("message")} label="Message" className="enquiry__full" error={errors.message}>
-            <textarea {...controlProps(id("message"), errors.message)} name="message" rows={3} maxLength={3000} placeholder="Tell us how we can help you…"></textarea>
+          <Field id={id("message")} label={t.message_label} className="enquiry__full" error={errors.message}>
+            <textarea {...controlProps(id("message"), errors.message)} name="message" rows={3} maxLength={3000} placeholder={t.message_placeholder}></textarea>
           </Field>
         </div>
 
@@ -257,16 +258,14 @@ export default function EnquiryForm({ defaultMode = "enquiry" }: { defaultMode?:
         </p>
 
         <button className="btn btn--block" type="submit" disabled={status === "sending"}>
-          <span>{status === "sending" ? "Sending…" : hasApi ? (isVisit ? "Request a visit" : "Send enquiry") : "Write the email"}</span>
+          <span>{status === "sending" ? forms.shared.sending : hasApi ? (isVisit ? t.submit_visit : t.submit_enquiry) : t.submit_email}</span>
           <Icon name="arrow" />
         </button>
         <p className="enquiry__privacy">
-          How we use your details: <a href="/privacy">Privacy</a>.
+          <Inline text={forms.shared.privacy} />
         </p>
         <p className="enquiry__note">
-          {hasApi
-            ? "Your message goes straight to the school office. Fields marked * are required."
-            : `Pressing the button opens your own email app with the message ready to send to ${contact.email}. Fields marked * are required.`}
+          {hasApi ? t.note : fillText(t.note_email, { email: contact.email })}
         </p>
       </div>
 
@@ -274,32 +273,16 @@ export default function EnquiryForm({ defaultMode = "enquiry" }: { defaultMode?:
         <GrowthMark className="enquiry__done-mark" />
         {status === "sent" ? (
           <>
-            <h3>Thank you</h3>
-            <p>
-              {isVisit ? "Your visit request has reached the school office." : "Your enquiry has reached the school office."} We will reply as soon as we can. For anything urgent, call{" "}
-              <a className="text-link" href={contact.phones[0].href}>
-                {contact.phones[0].label}
-              </a>
-              .
-            </p>
+            <h3>{t.sent_title}</h3>
+            <Message text={isVisit ? t.sent_visit : t.sent_enquiry} tokens={tokens} />
           </>
         ) : (
           <>
-            <h3>Almost done</h3>
-            <p>
-              Your email app should now be open with your message ready — please press <strong>Send</strong> there to deliver it. If nothing opened, write to us at{" "}
-              <a className="text-link" href={`mailto:${contact.email}`}>
-                {contact.email}
-              </a>{" "}
-              or call{" "}
-              <a className="text-link" href={contact.phones[0].href}>
-                {contact.phones[0].label}
-              </a>
-              .
-            </p>
+            <h3>{t.emailed_title}</h3>
+            <Message text={t.emailed_text} tokens={tokens} />
           </>
         )}
-        {isVisit ? <p>Visits are by arrangement — the office will confirm a time and someone to show you around.</p> : null}
+        {isVisit ? <Message text={t.visit_after} tokens={tokens} /> : null}
         <button
           className="link-arrow"
           type="button"
@@ -308,7 +291,7 @@ export default function EnquiryForm({ defaultMode = "enquiry" }: { defaultMode?:
             setStatus("idle");
           }}
         >
-          {status === "sent" ? "Send another message" : "Edit the message"} <Icon name="arrow" />
+          {status === "sent" ? t.again : t.edit} <Icon name="arrow" />
         </button>
       </div>
     </form>

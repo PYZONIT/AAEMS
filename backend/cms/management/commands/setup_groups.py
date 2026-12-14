@@ -1,7 +1,7 @@
 from django.contrib.auth.models import Group, Permission
 from django.core.management.base import BaseCommand, CommandError
 
-CONTENT_MODELS = ["sitesettings", "facility", "facilityimage", "galleryimage", "vacancy", "event", "faq", "contentblock"]
+CONTENT_MODELS = ["sitesettings", "facility", "facilityimage", "galleryimage", "vacancy", "event", "faq", "page", "mediaasset"]
 SUBMISSION_MODELS = ["enquiry", "visitrequest", "contactmessage", "jobapplication"]
 
 
@@ -11,7 +11,10 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         self.sync(
             "Content editors",
-            [("cms", model, action) for model in CONTENT_MODELS for action in ("add", "change", "delete", "view")],
+            [("cms", model, action) for model in CONTENT_MODELS for action in ("add", "change", "delete", "view")]
+            # Content editors publish their own work. To have edits checked first, take this permission away
+            # from the group and give it to the person who checks: everyone else can then only save drafts.
+            + [("cms", "page", "publish")],
         )
         self.sync(
             "Admissions office",

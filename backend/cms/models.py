@@ -4,15 +4,10 @@ from django.db import models
 
 
 class SiteSettings(models.Model):
-    """Single row holding site-wide facts (admissions status and contact details)."""
+    """Single row holding the admissions status. (Contact details are edited under Website pages → Site-wide.)"""
 
     admissions_open = models.BooleanField(default=False)
     admissions_notice = models.TextField(max_length=1000, blank=True)
-    phone_primary = models.CharField(max_length=30, blank=True)
-    phone_secondary = models.CharField(max_length=30, blank=True)
-    email = models.EmailField(blank=True)
-    address_lines = models.JSONField(default=list, blank=True, help_text='A JSON list of lines, e.g. ["Line 1", "Line 2"].')
-    maps_url = models.URLField(max_length=500, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -21,11 +16,6 @@ class SiteSettings(models.Model):
 
     def __str__(self):
         return "Site settings"
-
-    def clean(self):
-        lines = self.address_lines
-        if not isinstance(lines, list) or not all(isinstance(line, str) for line in lines):
-            raise ValidationError({"address_lines": "Enter a JSON list of text lines."})
 
     def save(self, *args, **kwargs):
         self.pk = 1
@@ -55,6 +45,10 @@ class Facility(models.Model):
     tagline = models.CharField(max_length=200, blank=True)
     description = models.TextField(max_length=3000, blank=True)
     features = models.JSONField(default=list, blank=True, help_text='A JSON list of short lines, e.g. ["Robotics lab"].')
+    note = models.CharField(
+        max_length=200, blank=True,
+        help_text="A small note under the description, for example to say a photograph is a stand-in. Leave empty to show none.",
+    )
     order = models.PositiveIntegerField(default=0)
     pin_x = models.FloatField(
         null=True, blank=True, validators=[MinValueValidator(0), MaxValueValidator(100)],
@@ -180,17 +174,84 @@ class FAQ(models.Model):
         return self.question
 
 
-class ContentBlock(models.Model):
-    """A generic editable piece of page content, looked up by key."""
+class MediaAsset(models.Model):
+    """A photograph uploaded through the page editor, stored as WebP copies in several widths (see cms.media)."""
 
-    key = models.SlugField(max_length=100, unique=True)
-    page = models.CharField(max_length=50, help_text="Page this block belongs to, e.g. home, campus, admissions.")
-    title = models.CharField(max_length=200, blank=True)
-    body = models.TextField(max_length=20000, blank=True)
-    image = models.ImageField(upload_to="content/", null=True, blank=True)
+    uid = models.CharField(max_length=32, unique=True, editable=False)
+    title = models.CharField(max_length=200, blank=True, help_text="The file name it was uploaded with.")
+    alt = models.CharField(
+        "description", max_length=250, blank=True,
+        help_text="What the photograph shows, for people who cannot see it. Used wherever the photograph appears.",
+    )
+    width = models.PositiveIntegerField(editable=False)
+    height = models.PositiveIntegerField(editable=False)
+    widths = models.JSONField(default=list, editable=False)
+    uploaded_by = models.ForeignKey("auth.User", null=True, blank=True, on_delete=models.SET_NULL, editable=False)
+    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ["page", "key"]
+        ordering = ["-created_at", "-id"]
+        verbose_name = "uploaded photograph"
 
     def __str__(self):
-        return self.key
+        return self.alt or self.title or self.uid
+
+    def file_name(self, width):
+        return f"content/{self.uid}-{width}.webp"
+
+    def url(self, width=None):
+        from django.core.files.storage import default_storage
+
+        widths = self.widths or [self.width]
+        w = width if width in widths else widths[min(1, len(widths) - 1)]
+        return default_storage.url(self.file_name(w))
+
+    def as_image(self):
+        """The file details the website needs to draw it: a URL per width, and its proportions."""
+        return {"urls": {str(w): self.url(w) for w in self.widths}, "w": self.width, "h": self.height}
+
+
+class Page(models.Model):
+    """The content of one website page (cms.pages registry), as published and as a working draft.
+
+    `published` is what visitors see; `draft` holds unpublished edits (None when there are none). Both are
+    documents of the page's schema; missing values fall back to the schema's defaults. `version` goes up with
+    every change so two editors cannot silently overwrite each other's work.
+    """
+
+    slug = models.SlugField(max_length=50, primary_key=True)
+    published = models.JSONField(default=dict, blank=True)
+    draft = models.JSONField(null=True, blank=True)
+    version = models.PositiveIntegerField(default=0)
+    published_at = models.DateTimeField(null=True, blank=True)
+    published_by = models.ForeignKey("auth.User", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    draft_saved_at = models.DateTimeField(null=True, blank=True)
+    draft_saved_by = models.ForeignKey("auth.User", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+
+    class Meta:
+        ordering = ["slug"]
+        verbose_name = "website page"
+        permissions = [("publish_page", "Can publish website pages")]
+
+    def __str__(self):
+        from cms.pages import get_page
+
+        schema = get_page(self.slug)
+        return schema.title if schema else self.slug
+
+
+class PageRevision(models.Model):
+    """A published version of a page, kept so an editor can look back and restore it."""
+
+    page = models.ForeignKey(Page, related_name="revisions", on_delete=models.CASCADE)
+    data = models.JSONField()
+    note = models.CharField(max_length=200, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    created_by = models.ForeignKey("auth.User", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        get_latest_by = "created_at"
+
+    def __str__(self):
+        return f"{self.page_id} · {self.created_at:%d %b %Y %H:%M}"
