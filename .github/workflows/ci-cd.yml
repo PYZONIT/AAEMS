@@ -210,10 +210,18 @@ jobs:
             set -e
             cd ~/aaems
             # DEPLOY BRANCH (2 of 2)
+            before=$(git rev-parse HEAD)
             git fetch origin master
             git reset --hard origin/master
             # Migrations, collectstatic and group setup run in the web container's entrypoint on start.
             docker compose -f docker-compose-prod.yml up -d --build --remove-orphans
+            # nginx's config is a single bind-mounted file. `git reset` replaces that file, but a running
+            # container keeps reading the old copy, and neither `up -d` nor `nginx -s reload` picks it up.
+            # Recreate nginx when its config changed (about two seconds offline); otherwise leave it running.
+            if ! git diff --quiet "$before" HEAD -- docker/nginx/; then
+              echo "nginx config changed: recreating nginx"
+              docker compose -f docker-compose-prod.yml up -d --force-recreate --no-deps nginx
+            fi
             docker image prune -f
 
       - name: Site is up after the deploy
