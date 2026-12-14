@@ -2,6 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { facilities as localFacilities, type Facility, type Zone } from "@/data/facilities";
 import { gallery as localGallery, type GalleryCategory, type GalleryItem } from "@/data/gallery";
 import { admissionsStatus } from "@/data/site";
+import { previewOr } from "@/lib/preview";
 
 /**
  * Content from the Django CMS (see /backend).
@@ -15,7 +16,7 @@ import { admissionsStatus } from "@/data/site";
  */
 const CMS = (process.env.CMS_API_URL ?? "").replace(/\/+$/, "");
 
-async function read<T>(path: string): Promise<T | null> {
+async function fetchOne<T>(path: string): Promise<T | null> {
   if (!CMS) return null;
   try {
     const response = await fetch(`${CMS}/${path}`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(6000) });
@@ -27,9 +28,9 @@ async function read<T>(path: string): Promise<T | null> {
 }
 
 /** Follows DRF pagination and returns every row. Accepts a bare array too. */
-async function readAll<T>(path: string): Promise<T[] | null> {
+async function fetchAll<T>(path: string): Promise<T[] | null> {
   type Page = { results: T[]; next: string | null };
-  const first = await read<T[] | Page>(path);
+  const first = await fetchOne<T[] | Page>(path);
   if (!first) return null;
   if (Array.isArray(first)) return first;
   const rows = [...first.results];
@@ -48,6 +49,22 @@ async function readAll<T>(path: string): Promise<T[] | null> {
   return rows;
 }
 
+/** Cached for visitors (a few minutes; Django drops the "cms" tag after every edit), fresh in an editor's preview. */
+function read<T>(path: string): Promise<T | null> {
+  return previewOr(() => cachedRead<T>(path, false), () => fetchOne<T>(path));
+}
+
+function readAll<T>(path: string): Promise<T[] | null> {
+  return previewOr(() => cachedRead<T[]>(path, true), () => fetchAll<T>(path));
+}
+
+async function cachedRead<T>(path: string, all: boolean): Promise<T | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("cms");
+  return (all ? fetchAll(path) : fetchOne(path)) as Promise<T | null>;
+}
+
 /* ---- Campus spaces ---------------------------------------------------------- */
 type ApiFacility = {
   slug: string;
@@ -63,9 +80,6 @@ type ApiFacility = {
 };
 
 export async function getFacilities(): Promise<Facility[]> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("cms");
   const rows = await read<ApiFacility[]>("facilities/");
   if (!rows) return localFacilities;
   return rows.map((row) => {
@@ -93,9 +107,6 @@ export async function getFacilities(): Promise<Facility[]> {
 type ApiPhoto = { id: number; image: string; alt: string; caption: string; category: GalleryCategory };
 
 export async function getGallery(): Promise<GalleryItem[]> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("cms");
   const rows = await read<ApiPhoto[]>("gallery/");
   if (!rows) return localGallery;
   // Uploaded photographs have no stored dimensions; the masonry sizes them as they load
@@ -106,9 +117,6 @@ export async function getGallery(): Promise<GalleryItem[]> {
 type ApiSettings = { admissions_open: boolean; admissions_notice: string };
 
 export async function getAdmissionsStatus(): Promise<{ open: boolean; notice: string }> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("cms");
   const row = await read<ApiSettings>("site-settings/");
   if (!row || !row.admissions_notice) return admissionsStatus;
   return { open: row.admissions_open, notice: row.admissions_notice };
@@ -129,22 +137,13 @@ export type ApiFaq = { id: number; question: string; answer: string; page: strin
 
 /** Each returns null when the CMS is not configured or cannot be reached: callers then use src/data. */
 export async function getVacancies(): Promise<ApiVacancy[] | null> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("cms");
   return read<ApiVacancy[]>("vacancies/");
 }
 
 export async function getEvents(): Promise<ApiEvent[] | null> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("cms");
   return readAll<ApiEvent>("events/?page_size=500");
 }
 
 export async function getFaqs(page: "admissions" | "why-ib"): Promise<ApiFaq[] | null> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("cms");
   return read<ApiFaq[]>(`faqs/?page=${page}`);
 }
