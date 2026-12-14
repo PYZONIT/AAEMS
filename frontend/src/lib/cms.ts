@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { facilities as localFacilities, type Facility, type Zone } from "@/data/facilities";
 import { gallery as localGallery, type GalleryCategory, type GalleryItem } from "@/data/gallery";
 import { admissionsStatus } from "@/data/site";
@@ -7,9 +7,11 @@ import { admissionsStatus } from "@/data/site";
  * Content from the Django CMS (see /backend).
  *
  * Set CMS_API_URL (e.g. http://localhost:8000/api/v1) and the collections below are
- * read from the CMS and cached for a few minutes. If it is not set, the CMS cannot be
- * reached, or a collection is empty, the verified content in src/data is used instead —
- * the site never renders an empty section because a server is down.
+ * read from the CMS and cached for a few minutes; Django refreshes them (the "cms" cache tag)
+ * after every edit, see app/api/revalidate. If it is not set or cannot be reached, the verified
+ * content in src/data is used instead — the site never renders an empty section because a server
+ * is down. A list the CMS returns empty is shown empty: that is what the school office chose (it
+ * removed every FAQ, say), and the old wording must not come back.
  */
 const CMS = (process.env.CMS_API_URL ?? "").replace(/\/+$/, "");
 
@@ -54,6 +56,7 @@ type ApiFacility = {
   tagline: string;
   description: string;
   features: string[];
+  note: string;
   pin_x: number | null;
   pin_y: number | null;
   images: { image: string; alt: string }[];
@@ -62,8 +65,9 @@ type ApiFacility = {
 export async function getFacilities(): Promise<Facility[]> {
   "use cache";
   cacheLife("minutes");
+  cacheTag("cms");
   const rows = await read<ApiFacility[]>("facilities/");
-  if (!rows?.length) return localFacilities;
+  if (!rows) return localFacilities;
   return rows.map((row) => {
     const local = localFacilities.find((f) => f.slug === row.slug);
     const pinned = row.pin_x !== null && row.pin_y !== null;
@@ -71,15 +75,16 @@ export async function getFacilities(): Promise<Facility[]> {
       slug: row.slug,
       name: row.name,
       zone: row.zone,
-      // Where an editor has left a field empty, keep the verified wording from the code
-      tagline: row.tagline || local?.tagline || "",
-      description: row.description || local?.description || "",
-      features: row.features?.length ? row.features : (local?.features ?? []),
+      // The words are the editor's, even when left empty
+      tagline: row.tagline,
+      description: row.description,
+      features: row.features ?? [],
       // The CMS position wins; until an editor sets one, keep the position verified in the code
       pin: pinned ? { x: row.pin_x as number, y: row.pin_y as number } : (local?.pin ?? null),
+      // The admin asks for at least one photograph; this is only a safety net for a space saved without one
       images: row.images.length ? row.images.map((img) => ({ src: img.image, alt: img.alt })) : (local?.images ?? localFacilities[0].images),
-      // The note explains a stand-in photograph; drop it once an editor has added photographs of the space
-      note: row.images.length > (local?.images.length ?? 0) ? undefined : local?.note,
+      // A small note under the description, edited with the space (admin → Facilities)
+      note: row.note || undefined,
     };
   });
 }
@@ -90,8 +95,9 @@ type ApiPhoto = { id: number; image: string; alt: string; caption: string; categ
 export async function getGallery(): Promise<GalleryItem[]> {
   "use cache";
   cacheLife("minutes");
+  cacheTag("cms");
   const rows = await read<ApiPhoto[]>("gallery/");
-  if (!rows?.length) return localGallery;
+  if (!rows) return localGallery;
   // Uploaded photographs have no stored dimensions; the masonry sizes them as they load
   return rows.map((row) => ({ full: row.image, thumb: row.image, category: row.category, caption: row.caption, alt: row.alt, width: 800, height: 600 }));
 }
@@ -102,6 +108,7 @@ type ApiSettings = { admissions_open: boolean; admissions_notice: string };
 export async function getAdmissionsStatus(): Promise<{ open: boolean; notice: string }> {
   "use cache";
   cacheLife("minutes");
+  cacheTag("cms");
   const row = await read<ApiSettings>("site-settings/");
   if (!row || !row.admissions_notice) return admissionsStatus;
   return { open: row.admissions_open, notice: row.admissions_notice };
@@ -120,23 +127,24 @@ export type ApiEvent = {
 };
 export type ApiFaq = { id: number; question: string; answer: string; page: string };
 
-/** Each returns null when the CMS is not configured or has nothing: callers then use src/data. */
+/** Each returns null when the CMS is not configured or cannot be reached: callers then use src/data. */
 export async function getVacancies(): Promise<ApiVacancy[] | null> {
   "use cache";
   cacheLife("minutes");
+  cacheTag("cms");
   return read<ApiVacancy[]>("vacancies/");
 }
 
 export async function getEvents(): Promise<ApiEvent[] | null> {
   "use cache";
   cacheLife("minutes");
-  const rows = await readAll<ApiEvent>("events/?page_size=500");
-  return rows?.length ? rows : null;
+  cacheTag("cms");
+  return readAll<ApiEvent>("events/?page_size=500");
 }
 
 export async function getFaqs(page: "admissions" | "why-ib"): Promise<ApiFaq[] | null> {
   "use cache";
   cacheLife("minutes");
-  const rows = await read<ApiFaq[]>(`faqs/?page=${page}`);
-  return rows?.length ? rows : null;
+  cacheTag("cms");
+  return read<ApiFaq[]>(`faqs/?page=${page}`);
 }

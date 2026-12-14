@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
  * A slim bar of the page's chapters that sticks under the header and marks the one
  * being read. Links are ordinary #anchors (the site script scrolls to them smoothly).
  */
-export default function ChapterNav({ items }: { items: { id: string; label: string }[] }) {
+export default function ChapterNav({ items, label }: { items: { id: string; label: string }[]; label: string }) {
   const [current, setCurrent] = useState(items[0]?.id);
 
   useEffect(() => {
@@ -32,9 +32,9 @@ export default function ChapterNav({ items }: { items: { id: string; label: stri
   }, [current]);
 
   return (
-    <nav className="chapters-nav" aria-label="On this page">
+    <nav className="chapters-nav" aria-label={label}>
       <div className="container chapters-nav__inner">
-        <span className="chapters-nav__label">On this page</span>
+        <span className="chapters-nav__label">{label}</span>
         <ol>
           {items.map((item, i) => (
             <li key={item.id}>

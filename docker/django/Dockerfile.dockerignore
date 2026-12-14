@@ -2,6 +2,8 @@
 *
 !backend
 !docker/django/docker-entrypoint.sh
+# The photo library manifest the page editor reads (settings.PHOTO_LIBRARY_FILE).
+!frontend/src/data/images.json
 backend/.venv
 backend/.env
 backend/db.sqlite3

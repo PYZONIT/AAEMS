@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import type { SiteContent } from "@/content/types";
 
 /**
  * Grades 1 to 10 as one continuous pathway: the primary stage (IB PYP, candidate) and the
  * secondary stage (Maharashtra State Board). The bar fills in and the grade marks appear
  * once, when it scrolls into view.
  */
-export default function GradePath() {
+export default function GradePath({ c }: { c: SiteContent["grades"] }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -25,16 +26,16 @@ export default function GradePath() {
   return (
     <div className="gpath" ref={ref}>
       <p className="visually-hidden">
-        Grades 1 to 5, ages 6 to 10: Primary Years, IB PYP, Candidate School. Grades 6 to 10, ages 11 to 16: Secondary Years, Maharashtra State Board.
+        {c.spoken}
       </p>
       <div className="gpath__labels" aria-hidden="true">
         <p className="gpath__label gpath__label--primary">
-          <strong>Primary Years</strong>
-          <span>IB PYP · Candidate School*</span>
+          <strong>{c.primary}</strong>
+          {c.primary_detail ? <span>{c.primary_detail}</span> : null}
         </p>
         <p className="gpath__label gpath__label--secondary">
-          <strong>Secondary Years</strong>
-          <span>Maharashtra State Board</span>
+          <strong>{c.secondary}</strong>
+          {c.secondary_detail ? <span>{c.secondary_detail}</span> : null}
         </p>
       </div>
       <div className="gpath__track" aria-hidden="true">
@@ -49,9 +50,9 @@ export default function GradePath() {
         </ol>
       </div>
       <div className="gpath__foot" aria-hidden="true">
-        <span>Grade 1 · Age 6</span>
-        <span className="gpath__join">One school, from first grade to the Std 10 board examination</span>
-        <span>Std 10 · Age 16</span>
+        <span>{c.start}</span>
+        <span className="gpath__join">{c.join}</span>
+        <span>{c.end}</span>
       </div>
     </div>
   );

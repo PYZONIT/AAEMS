@@ -1,25 +1,28 @@
 import Photo from "@/components/Photo";
+import { Inline } from "@/components/Text";
+import type { AboutContent } from "@/content/types";
 
 /**
  * Vision and mission as a two-part scroll scene (lib/site.js, sectionEffects.vm).
  * On large screens the stage pins: the mission photograph wipes up over the vision one
  * and the statements trade places. Elsewhere, and without motion, the two panels simply
  * follow one another as photograph-and-text pairs. On the About page the "in full" link is dropped.
+ * The words and photographs are edited under Website pages → About AAEMS → Vision & Mission.
  */
-export default function VisionMission({ id = "vision-mission", link = true }: { id?: string; link?: boolean }) {
+export default function VisionMission({ c, id = "vision-mission", link = true }: { c: AboutContent["vision"]; id?: string; link?: boolean }) {
   const titleId = `${id}-title`;
   return (
     <section className="vm surface-forest-deep" id={id} aria-labelledby={titleId}>
       <div className="vm__stage">
         <div className="vm__inner container">
           <div className="vm__bar">
-            <p className="eyebrow">Vision &amp; Mission</p>
+            <p className="eyebrow">{c.eyebrow}</p>
             <ol className="vm__steps" aria-hidden="true">
               <li className="is-active" data-vm-step>
-                <span>01</span> Vision
+                <span>01</span> {c.vision_label.replace(/^Our /, "")}
               </li>
               <li data-vm-step>
-                <span>02</span> Mission
+                <span>02</span> {c.mission_label.replace(/^Our /, "")}
               </li>
             </ol>
             <span className="vm__progress" aria-hidden="true">
@@ -32,48 +35,47 @@ export default function VisionMission({ id = "vision-mission", link = true }: { 
 
           <div className="vm__panel vm__panel--vision" data-vm-panel>
             <div className="vm__media" data-vm-media>
-              <Photo name="primary-years" position="50% 30%" sizes="(min-width: 960px) 40vw, 100vw" />
+              <Photo name={c.vision_image} sizes="(min-width: 960px) 40vw, 100vw" />
               <span className="vm__num" aria-hidden="true">01</span>
             </div>
             <div className="vm__copy" data-vm-copy>
-              <p className="vm__label">Our Vision</p>
+              <p className="vm__label">{c.vision_label}</p>
               <h3 className="vm__title">
-                Responsible, Ethical &amp; <em>Globally Aware</em> Individuals.
+                <Inline text={c.vision_title} />
               </h3>
               <p className="vm__text vm__text--lead">
-                To develop responsible, ethical, and globally aware individuals who inquire deeply, think critically, and act purposefully — equipped with knowledge, guided by values, and committed to making a positive impact in the world.
+                <Inline text={c.vision_text} />
               </p>
               <ul className="vm__tags">
-                <li>Deep Inquiry</li>
-                <li>Critical Thinking</li>
-                <li>Purposeful Action</li>
-                <li>Global Awareness</li>
-                <li>Values-Guided</li>
+                {c.vision_tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
               </ul>
             </div>
           </div>
 
           <div className="vm__panel vm__panel--mission" data-vm-panel>
             <div className="vm__media" data-vm-media>
-              <Photo name="flag-walk" position="54% 50%" sizes="(min-width: 960px) 90vh, 100vw" />
+              <Photo name={c.mission_image} sizes="(min-width: 960px) 90vh, 100vw" />
               <span className="vm__num" aria-hidden="true">02</span>
             </div>
             <div className="vm__copy" data-vm-copy>
-              <p className="vm__label">Our Mission</p>
+              <p className="vm__label">{c.mission_label}</p>
               <h3 className="vm__title">
-                Our Promise to <em>Every Student.</em>
+                <Inline text={c.mission_title} />
               </h3>
               <p className="vm__text">
-                Ali Allana English Medium School nurtures the intellectual, ethical, social, and spiritual growth of every student through rigorous, values-integrated education and intentional character building rooted in faith. We cultivate active inquirers who pursue meaningful questions, creative thinkers who imagine new possibilities, resilient learners who grow through challenges, and compassionate agents who contribute responsibly to their communities and the world.
+                <Inline text={c.mission_text} />
               </p>
-              <p className="vm__promise">
-                Above all, we prepare students to leave us not only capable, but principled — ready to act with conscience and purpose wherever they go.
-              </p>
+              {c.mission_promise ? (
+                <p className="vm__promise">
+                  <Inline text={c.mission_promise} />
+                </p>
+              ) : null}
               <ul className="vm__tags">
-                <li>Active Inquirers</li>
-                <li>Creative Thinkers</li>
-                <li>Resilient Learners</li>
-                <li>Compassionate Agents</li>
+                {c.mission_tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
               </ul>
               {link ? (
                 <a className="link-arrow" href="/about#vision">

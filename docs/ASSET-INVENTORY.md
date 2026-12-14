@@ -51,8 +51,8 @@ campus plan and no 3D model** — only the images below.
 | `logo-stacked-light.svg` | Footer |
 | `favicon-32.png`, `icon-192.png`, `apple-touch-icon.png` | Browser and home-screen icons |
 | `og-image.jpg` | Link preview image |
-| `ib-in-candidacy.png` | IB "In Candidacy" logo beside the candidacy statement in the footer |
-| `ib-pyp-candidacy.png`, `ib-pyp-candidacy-rev.png` | IB PYP candidacy logo, for light and dark backgrounds (Why IB, Academics) |
+| `ib-in-candidacy.png` | IB "In Candidacy" logo beside the candidacy statement in the footer (served as `ib-in-candidacy-240.webp` / `-120.webp`, lossless) |
+| `ib-pyp-candidacy.png`, `ib-pyp-candidacy-rev.png` | IB PYP candidacy logo, for light and dark backgrounds (Why IB, Academics); served as 640px lossless WebP copies (`-640.webp`) |
 
 The IB logos are used unmodified and only beside the official candidacy wording.
 

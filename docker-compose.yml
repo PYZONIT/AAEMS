@@ -59,6 +59,8 @@ services:
     environment:
       # Server-side reads from the CMS go straight to the Django container.
       CMS_API_URL: http://web:8000/api/v1
+      # Same value as CMS_SHARED_SECRET in environments/dev.env: previews and instant publishing.
+      CMS_SHARED_SECRET: dev-only-shared-secret
     expose:
       - "3000"
     depends_on:

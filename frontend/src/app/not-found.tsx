@@ -2,20 +2,14 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Icon, { GrowthMark } from "@/components/Icon";
 import SiteScripts from "@/components/SiteScripts";
+import { Inline } from "@/components/Text";
+import { getPage } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
 
-/* A campus signpost: the places most visitors are looking for */
-const signs = [
-  { href: "/admissions", label: "Admissions", note: "How to join AAEMS" },
-  { href: "/academics", label: "Academics", note: "Primary & Secondary Years" },
-  { href: "/why-ib", label: "Why the IB?", note: "Our PYP candidacy" },
-  { href: "/campus", label: "The Campus", note: "Step inside" },
-  { href: "/calendar", label: "Calendar", note: "Term dates & holidays" },
-  { href: "/book-a-visit", label: "Book a Visit", note: "Come and see us" },
-];
-
-export default function NotFound() {
+export default async function NotFound() {
+  /* Edited under Website pages → Page not found */
+  const { message, signpost } = await getPage("not-found");
   return (
     <>
       <section className="nf" data-page-hero>
@@ -28,24 +22,29 @@ export default function NotFound() {
               </span>
               <span>4</span>
             </p>
-            <p className="eyebrow" data-intro>Page not found</p>
+            <p className="eyebrow" data-intro>{message.eyebrow}</p>
             <h1 className="nf__title" data-split>
-              This Page Has <em>Moved On.</em>
+              <Inline text={message.title} />
             </h1>
-            <p className="nf__lead" data-intro>
-              The page you were looking for is not here. It may have been renamed when the site was rebuilt — the signpost will take you where you need to go.
-            </p>
+            {message.lead ? (
+              <p className="nf__lead" data-intro>
+                <Inline text={message.lead} />
+              </p>
+            ) : null}
             <div className="nf__actions" data-intro>
-              <a className="btn" href="/" data-magnetic>Back to the homepage <Icon name="arrow" /></a>
-              <a className="btn btn--ghost-dark" href="/contact" data-magnetic>Contact the school <Icon name="arrow" /></a>
+              {message.actions.map((action, i) => (
+                <a key={action.href + i} className={i === 0 ? "btn" : "btn btn--ghost-dark"} href={action.href} data-magnetic>
+                  {action.label} <Icon name="arrow" />
+                </a>
+              ))}
             </div>
           </div>
 
           <nav className="nf__post" aria-label="Popular pages" data-intro>
             <span className="nf__pole" aria-hidden="true" />
             <ul>
-              {signs.map((s, i) => (
-                <li key={s.href} style={{ "--i": i } as CSSProperties}>
+              {signpost.signs.map((s, i) => (
+                <li key={s.href + i} style={{ "--i": i } as CSSProperties}>
                   <a href={s.href}>
                     <span>
                       <strong>{s.label}</strong>

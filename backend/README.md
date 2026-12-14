@@ -96,18 +96,20 @@ the same pages:
 
 - site settings;
 - 7 facilities with 18 photographs (copied into `media/facilities/`), map pins for the two places that can be
-  recognised on the aerial photograph (smart classrooms, sports grounds), `null` for the rest;
+  recognised on the aerial photograph (smart classrooms, sports grounds), `null` for the rest (the website then uses
+  approximate built-in positions, mirrored in `cms/pin_map.py` and kept in step by a test). Editors place a pin by
+  clicking the aerial photograph in the facility's admin form ("Place on the campus map");
 - 23 gallery photographs in the frontend's order (copied into `media/gallery/`);
 - 13 vacancies; 101 calendar items (16 key dates, 7 tentative); 12 FAQs (6 admissions, 6 why-ib).
 
-Content blocks start empty — the frontend falls back to its own content for those until editors add items.
+Website pages need no seeding: until an editor publishes a page, the API serves its defaults (the site's verified wording).
 
 ## Admin and staff roles
 
 Give a staff user "Staff status" plus one or both groups:
 
 - **Content editors** — add, change and delete content: site settings, facilities and their images, gallery,
-  vacancies, events, FAQs, content blocks. No access to submissions.
+  vacancies, events, FAQs, website pages (edit and publish) and uploaded photos. No access to submissions.
 - **Admissions office** — view submissions and change only their status (new / in progress / closed) and
   internal notes. No access to content.
 
@@ -124,13 +126,14 @@ Base path `/api/v1/`. JSON. No authentication. Trailing slashes are required.
 
 | Endpoint | Returns | Query parameters |
 | --- | --- | --- |
-| `site-settings/` | `{admissions_open, admissions_notice, phone_primary, phone_secondary, email, address_lines: [str], maps_url}` | – |
+| `site-settings/` | `{admissions_open, admissions_notice}` | – |
 | `facilities/` | `[{slug, name, zone, tagline, description, features: [str], order, pin_x, pin_y, images: [{image, alt, order}]}]` — `zone`: `learn` `make` `move` `grow` `live`; `pin_x`/`pin_y`: number 0–100 or `null` | – |
 | `gallery/` | `[{id, image, alt, caption, category}]` — `category`: `campus` `learning` `sport` `innovation` `farm` | `category` |
 | `vacancies/` | `[{id, title, section, posts}]`, open vacancies only — `section`: `primary` `secondary` `operations` | – |
 | `events/` | `{count, next, previous, results: [{id, title, start_date, end_date, category, is_key_date, tentative}]}` — `category`: `holiday` `exam` `ptm` `event` `term`; `end_date` is `null` for one-day items | `category`, `from`, `to` (`YYYY-MM-DD`), `key=1`, `page`, `page_size` (max 500) |
 | `faqs/` | `[{id, question, answer, page}]` | `page` = `admissions` or `why-ib` |
-| `content/` | `[{key, page, title, body, image}]` — `image` may be `null` | `page` |
+| `pages/<slug>/` | the page's published content, `{section: {field: value}}`, with photographs resolved to URLs. `?draft=1` returns the draft and needs the `X-CMS-Secret` header | – |
+| `preview/verify/` | checks a preview token from the editor (needs `X-CMS-Secret`) | – |
 
 Notes:
 

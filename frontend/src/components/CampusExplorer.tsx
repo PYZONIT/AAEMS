@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
-import { roomKind, zones, type Facility } from "@/data/facilities";
-import { imageSrc, imageSrcSet, images } from "@/data/images";
+import type { CampusContent } from "@/content/types";
+import { roomKind, zones as zoneList, type Facility } from "@/data/facilities";
+import { picture } from "@/data/images";
 import { site } from "@/lib/site";
 import Icon from "./Icon";
+import { Inline } from "./Text";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -35,8 +37,13 @@ const FRAME_PROPS = "left,top,width,height";
  * wipes one photograph over the last.
  *
  * Keyboard: Escape steps back; ← → move between spaces.
+ *
+ * The wording around the spaces (`copy`) is edited under Website pages → Explore the Campus; the spaces
+ * under Facilities. The aerial photograph stays fixed: each space's pin is placed on it.
  */
-export default function CampusExplorer({ facilities }: { facilities: Facility[] }) {
+export default function CampusExplorer({ facilities, copy }: { facilities: Facility[]; copy: CampusContent["explorer"] }) {
+  /* The five groups, named as edited */
+  const zones = zoneList.map((z) => ({ ...z, label: copy[`zone_${z.id}`], line: copy[`zone_${z.id}_line`] }));
   const [space, setSpace] = useState<number | null>(null);
   const [photo, setPhoto] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
@@ -391,7 +398,7 @@ export default function CampusExplorer({ facilities }: { facilities: Facility[] 
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
-  const aerial = images["hero-aerial"];
+  const aerial = picture(copy.aerial, 1500);
   const shown = hover ?? space;
   const lit = shown === null ? null : areaOf(facilities[shown]);
   const onShot = state === "detail" ? space : lensIdx;
@@ -419,7 +426,7 @@ export default function CampusExplorer({ facilities }: { facilities: Facility[] 
       <div className="explorer__stage" ref={stageRef}>
         <div className="explorer__scene" ref={scene} style={{ "--ratio": `${aerial.w} / ${aerial.h}` } as CSSProperties}>
           <div className="explorer__plate" ref={plate}>
-            <img src={imageSrc("hero-aerial", 1500)} srcSet={imageSrcSet("hero-aerial")} sizes="(min-width: 900px) 100vw, 140vw" alt={aerial.alt} width={aerial.w} height={aerial.h} decoding="async" />
+            <img src={aerial.src} srcSet={aerial.srcSet} sizes="(min-width: 900px) 100vw, 140vw" alt={aerial.alt} width={aerial.w} height={aerial.h} decoding="async" />
             {/* Outlines traced over the photograph: the part of the campus in question lights up */}
             <svg className="explorer__areas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-lit={lit ?? undefined}>
               <g data-area="building">
@@ -482,7 +489,7 @@ export default function CampusExplorer({ facilities }: { facilities: Facility[] 
         <div className="explorer__lens" ref={lens} aria-hidden="true">
           <span className="explorer__lens-label">
             {lensIdx !== null ? facilities[lensIdx].name : ""}
-            <small>Click to step inside</small>
+            <small>{copy.lens_hint}</small>
           </span>
         </div>
         <div className="explorer__grain" aria-hidden="true"></div>
@@ -491,11 +498,13 @@ export default function CampusExplorer({ facilities }: { facilities: Facility[] 
           {/* Overview */}
           <div className="explorer__overview container" hidden={state !== "overview"}>
             <div className="explorer__intro" data-ex-in>
-              <p className="eyebrow eyebrow--light">Campus Explorer</p>
+              <p className="eyebrow eyebrow--light">{copy.eyebrow}</p>
               <h2 id="explorer-title">
-                Step Inside <em>the Campus.</em>
+                <Inline text={copy.title} />
               </h2>
-              <p>Seven places where learning happens at AAEMS — in the classroom, and well beyond it. Choose one to step inside.</p>
+              <p>
+                <Inline text={copy.lead} />
+              </p>
             </div>
 
             <nav className="explorer__rail" aria-label="Campus spaces" data-ex-in>
@@ -591,7 +600,7 @@ export default function CampusExplorer({ facilities }: { facilities: Facility[] 
 
             <div className="explorer__controls" data-ex-in>
               <button type="button" className="btn btn--sm btn--ghost-light explorer__back" onClick={() => go(null)}>
-                Campus overview <Icon name="close" />
+                {copy.back_label} <Icon name="close" />
               </button>
 
               <ol className="explorer__tour" aria-label="Tour of the campus">
@@ -616,7 +625,7 @@ export default function CampusExplorer({ facilities }: { facilities: Facility[] 
                       <img src={next.images[0].src} alt="" loading="lazy" decoding="async" />
                     </span>
                     <span className="explorer__next-text">
-                      <small>Next space</small>
+                      <small>{copy.next_label}</small>
                       <strong>{next.name}</strong>
                     </span>
                     <Icon name="arrow" />

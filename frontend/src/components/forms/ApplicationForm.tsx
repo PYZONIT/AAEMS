@@ -3,15 +3,17 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import gsap from "gsap";
 import { resumeRules, vacancySections, type Vacancy } from "@/data/careers";
-import { contact } from "@/data/site";
+import { useContact, useForms } from "@/components/SiteProvider";
 import { hasApi, isEmail, mailto, submit } from "@/lib/api";
 import { site } from "@/lib/site";
 import Icon, { GrowthMark } from "../Icon";
-import Field, { Honeypot, controlProps } from "./Field";
+import { Inline } from "../Text";
+import Field, { Honeypot, Message, contactTokens, controlProps, fillText } from "./Field";
 import Select from "./Select";
 
 type Status = "idle" | "sending" | "sent" | "emailed";
 
+/** The last choice of role, as the office receives it. Its wording is edited in the CMS. */
 const GENERAL = "Other / general application";
 
 /** A copy of the error map without one field. */
@@ -59,7 +61,10 @@ function isWebUrl(value: string) {
  * applicant's email app with everything else filled in and asks them to attach the CV there —
  * which is the school's stated process (email the office with the role in the subject line).
  */
-export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] }) {
+export default function ApplicationForm({ vacancies, sections = vacancySections }: { vacancies: Vacancy[]; sections?: typeof vacancySections }) {
+  const contact = useContact();
+  const forms = useForms();
+  const t = forms.application;
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
   const [status, setStatus] = useState<Status>("idle");
@@ -167,44 +172,46 @@ export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] })
   };
 
   const done = status === "sent" || status === "emailed";
-  const sizeHint = "PDF, DOC or DOCX, up to 5 MB.";
+  const sizeHint = t.resume_hint;
+  const tokens = {
+    ...contactTokens(contact, contact.careersEmail, `mailto:${contact.careersEmail}?subject=Application`),
+    file: fileName ? ` (${fileName})` : "",
+  };
 
   return (
     <form className="enquiry careers-form" ref={formRef} onSubmit={onSubmit} noValidate aria-busy={status === "sending"} aria-labelledby={id("title")}>
       <div className="enquiry__body" hidden={done}>
         <h3 className="enquiry__title" id={id("title")}>
-          Send an Application
+          {t.title}
         </h3>
         <p className="enquiry__intro">
-          {hasApi
-            ? "Your application goes straight to the school office, with your CV attached. Fields marked * are required."
-            : `Pressing the button opens your own email app with your application ready to send to ${contact.careersEmail}. A file cannot be added from this page, so you will attach your CV to that email yourself. Fields marked * are required.`}
+          {hasApi ? t.intro : fillText(t.intro_email, { email: contact.careersEmail })}
         </p>
 
         <div className="enquiry__grid">
-          <Field id={id("name")} label="Full name" required error={errors.name}>
+          <Field id={id("name")} label={t.name_label} required error={errors.name}>
             <input {...controlProps(id("name"), errors.name)} name="name" type="text" autoComplete="name" maxLength={120} required onInput={() => clear("name")} />
           </Field>
-          <Field id={id("email")} label="Email address" required error={errors.email}>
+          <Field id={id("email")} label={t.email_label} required error={errors.email}>
             <input {...controlProps(id("email"), errors.email)} name="email" type="email" autoComplete="email" maxLength={254} required onInput={() => clear("email")} />
           </Field>
-          <Field id={id("phone")} label="Phone number" error={errors.phone}>
+          <Field id={id("phone")} label={t.phone_label} error={errors.phone}>
             <input {...controlProps(id("phone"), errors.phone)} name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={30} onInput={() => clear("phone")} />
           </Field>
-          <Field id={id("role")} label="Role" required error={errors.role}>
+          <Field id={id("role")} label={t.role_label} required error={errors.role}>
             <Select
               id={id("role")}
               name="role"
-              placeholder="Select a role…"
+              placeholder={t.role_prompt}
               required
               options={[
-                ...vacancySections
+                ...sections
                   .map((section) => ({
                     label: section.heading,
-                    options: vacancies.filter((v) => v.section === section.id).map((role) => ({ value: `${role.title} (${section.short})`, label: role.title })),
+                    options: vacancies.filter((v) => v.section === section.id).map((role) => ({ value: `${role.title} (${vacancySections.find((fixed) => fixed.id === section.id)?.short ?? section.short})`, label: role.title })),
                   }))
                   .filter((g) => g.options.length),
-                { value: GENERAL, label: GENERAL },
+                { value: GENERAL, label: t.role_general },
               ]}
               invalid={!!errors.role}
               describedBy={`${id("role")}-err`}
@@ -214,10 +221,10 @@ export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] })
 
           <Field
             id={id("cover_note")}
-            label="Why you want to work with us"
+            label={t.cover_label}
             required
             className="enquiry__full"
-            hint="A clear note: this school, in this place, at this moment."
+            hint={t.cover_hint}
             error={errors.cover_note}
           >
             <textarea
@@ -232,9 +239,9 @@ export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] })
 
           <Field
             id={id("lesson_url")}
-            label="Link to a demonstration lesson or portfolio"
+            label={t.lesson_label}
             className="enquiry__full"
-            hint="A recorded demonstration lesson in your area of expertise — or your portfolio, for Arts and PSPE roles."
+            hint={t.lesson_hint}
             error={errors.lesson_url}
           >
             <input
@@ -251,7 +258,7 @@ export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] })
 
           <Field
             id={id("resume")}
-            label="Your CV"
+            label={t.resume_label}
             required
             className="enquiry__full careers-form__file"
             hint={fileName ? `${fileName} — ${sizeHint}` : sizeHint}
@@ -275,41 +282,26 @@ export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] })
         </p>
 
         <button className="btn btn--block" type="submit" disabled={status === "sending"}>
-          <span>{status === "sending" ? "Sending…" : hasApi ? "Send application" : "Write the email"}</span>
+          <span>{status === "sending" ? forms.shared.sending : hasApi ? t.submit : t.submit_email}</span>
           <Icon name="arrow" />
         </button>
         <p className="enquiry__privacy">
-          How we use your details: <a href="/privacy">Privacy</a>.
+          <Inline text={forms.shared.privacy} />
         </p>
-        <p className="enquiry__note">Applications without the note and the lesson or portfolio link will not be considered.</p>
+        <p className="enquiry__note">{t.note}</p>
       </div>
 
       <div className="enquiry__done" hidden={!done} tabIndex={-1} ref={doneRef}>
         <GrowthMark className="enquiry__done-mark" />
         {status === "sent" ? (
           <>
-            <h3>Thank you</h3>
-            <p>
-              Your application and CV have reached the school office. We watch the lesson or portfolio first, then talk online. For anything urgent, call{" "}
-              <a className="text-link" href={contact.phones[0].href}>
-                {contact.phones[0].label}
-              </a>
-              .
-            </p>
+            <h3>{t.sent_title}</h3>
+            <Message text={t.sent_text} tokens={tokens} />
           </>
         ) : (
           <>
-            <h3>One more step</h3>
-            <p>
-              Your email app should now be open with your application ready. <strong>Please attach your CV{fileName ? ` (${fileName})` : ""} to that email</strong>, then press <strong>Send</strong> — a file cannot be added from this page.
-            </p>
-            <p>
-              If nothing opened, write to{" "}
-              <a className="text-link" href={`mailto:${contact.careersEmail}?subject=Application`}>
-                {contact.careersEmail}
-              </a>{" "}
-              with the role in the subject line, and attach your CV, your note and your lesson or portfolio link.
-            </p>
+            <h3>{t.emailed_title}</h3>
+            <Message text={t.emailed_text} tokens={tokens} />
           </>
         )}
         <button
@@ -323,7 +315,7 @@ export default function ApplicationForm({ vacancies }: { vacancies: Vacancy[] })
             setStatus("idle");
           }}
         >
-          {status === "sent" ? "Send another application" : "Edit the application"} <Icon name="arrow" />
+          {status === "sent" ? t.again : t.edit} <Icon name="arrow" />
         </button>
       </div>
     </form>

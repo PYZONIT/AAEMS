@@ -1,4 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
+import Photo from "@/components/Photo";
+import { Inline } from "@/components/Text";
+import type { HomeContent } from "@/content/types";
 
 /* Topic labels: each activity is grouped by the area of learning it belongs to */
 type Topic = "sport" | "stem" | "life" | "literacy" | "wellbeing" | "tech";
@@ -11,49 +14,30 @@ const topics: Record<Topic, { label: string; icon: ReactNode }> = {
   tech: { label: "Technology", icon: <><rect x="3" y="4.5" width="18" height="12" rx="1.5" /><path d="M9 20h6M12 16.5V20" /></> },
 };
 
-type Activity = {
-  title: string;
-  tag: string;
-  topic: Topic;
-  text: string;
-  img: { src: string; alt: string; w: number; h: number; position?: string };
-  wide?: boolean;
-};
-
-const activities: Activity[] = [
-  { title: "Archery", tag: "Focus & Discipline", topic: "sport", text: "Precision, patience, and focus — archery classes are a new addition on our open grounds this year.", img: { src: "/images/opt/archery-600.webp", alt: "Students seated on the field watching an archer draw a bow towards a target", w: 600, h: 400 } },
-  { title: "Swimming", tag: "In the Pool", topic: "sport", text: "Lessons in the school's own swimming pool, on campus.", img: { src: "/images/opt/swimming-crop-600.webp", alt: "Students learning to swim in the school pool", w: 600, h: 308, position: "30% 50%" }, wide: true },
-  { title: "Boxing", tag: "Strength & Discipline", topic: "sport", text: "The boxing club — strength through discipline, and a new addition this year.", img: { src: "/images/opt/boxing-600.webp", alt: "A coach holding pads for a young boxer in headgear", w: 600, h: 400 } },
-  { title: "Robotics", tag: "STEM & Innovation", topic: "stem", text: "In our robotics lab, students design, build, and test — learning to think like engineers by making things that work.", img: { src: "/images/opt/activity-robotics-800.webp", alt: "Students assembling a wheeled robot from a kit", w: 800, h: 600 } },
-  { title: "Organic Farming", tag: "Hands-On Learning", topic: "life", text: "On our small organic farm, students sow, tend, and harvest — and come to understand where food comes from.", img: { src: "/images/opt/farming-600.webp", alt: "Students preparing soil beds on the school farm", w: 600, h: 400 }, wide: true },
-  { title: "Reading & Literacy", tag: "Love of Books", topic: "literacy", text: "A library and reading room for quiet reading and independent study — and for building the habit of reading for its own sake.", img: { src: "/images/opt/library-reading-room-800.webp", alt: "Students choosing books from the shelves of the library and reading room", w: 1600, h: 1189 } },
-  { title: "Physical Training", tag: "Fitness & Movement", topic: "wellbeing", text: "Regular physical training on open grounds — part of how we look after the wellbeing of every student.", img: { src: "/images/opt/pt-formation-800.webp", alt: "Students exercising in formation on the school field", w: 800, h: 450 }, wide: true },
-  { title: "Smart Classrooms", tag: "Technology in Teaching", topic: "tech", text: "Our primary classrooms are equipped with a projector and computer, so that teachers and students can explore ideas together.", img: { src: "/images/opt/learning-station-800.webp", alt: "Students at a learning station beside the interactive screen showing a Grade 4 unit of inquiry", w: 800, h: 601 } },
-];
-
-const total = String(activities.length).padStart(2, "0");
-
-export default function CampusLife() {
+/** The activities row. The words and photographs are edited under Website pages → Home page → Campus life. */
+export default function CampusLife({ c }: { c: HomeContent["campus"] }) {
+  const activities = c.activities;
+  const total = String(activities.length).padStart(2, "0");
   return (
     <section className="section campus surface-forest-deep" id="campus-life" aria-labelledby="campus-title">
       <div className="campus__pin" data-hscroll>
         <div className="container">
           <header className="sec-head sec-head--split">
-            <p className="eyebrow" data-reveal>Campus Life</p>
-            <h2 id="campus-title" data-split>Learning Beyond <em>the Classroom.</em></h2>
-            <p className="lead" data-reveal style={{ "--d": "150ms" } as CSSProperties}>From archery to robotics, swimming to farming — student life at AAEMS stretches beyond the walls of the classroom.</p>
+            <p className="eyebrow" data-reveal>{c.eyebrow}</p>
+            <h2 id="campus-title" data-split><Inline text={c.title} /></h2>
+            {c.lead ? <p className="lead" data-reveal style={{ "--d": "150ms" } as CSSProperties}><Inline text={c.lead} /></p> : null}
           </header>
         </div>
 
         <div className="hscroll">
-          <span className="hscroll__ghost" aria-hidden="true" data-hscroll-ghost>Beyond the classroom</span>
+          <span className="hscroll__ghost" aria-hidden="true" data-hscroll-ghost>{c.ghost}</span>
           <div className="hscroll__track" data-hscroll-track tabIndex={0} role="group" aria-label="Activities at AAEMS">
             {activities.map((a, i) => {
               const t = topics[a.topic];
               return (
-                <article key={a.title} className={`hcard hcard--${a.topic}${a.wide ? " hcard--wide" : ""}`}>
+                <article key={a.title + i} className={`hcard hcard--${a.topic}${a.wide ? " hcard--wide" : ""}`}>
                   <div className="hcard__media">
-                    <img src={a.img.src} alt={a.img.alt} width={a.img.w} height={a.img.h} loading="lazy" decoding="async" style={a.img.position ? { objectPosition: a.img.position } : undefined} />
+                    <Photo name={a.image} sizes="(min-width: 960px) 34vw, 82vw" />
                     <span className="hcard__num" aria-hidden="true">{String(i + 1).padStart(2, "0")} / {total}</span>
                   </div>
                   <div className="hcard__body">
@@ -61,26 +45,30 @@ export default function CampusLife() {
                       <span className="hcard__topic-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{t.icon}</svg>
                       </span>
-                      {t.label}
+                      {c[`topic_${a.topic}`] || t.label}
                       <span className="hcard__tag">{a.tag}</span>
                     </p>
                     <h3>{a.title}</h3>
-                    <p className="hcard__text">{a.text}</p>
+                    <p className="hcard__text"><Inline text={a.text} /></p>
                   </div>
                 </article>
               );
             })}
             <div className="hcard hcard--end">
-              <p>We choose our activities deliberately — not as entertainment, but as education. Each one builds something essential in the student.</p>
-              <a className="btn btn--gold" href="/campus" data-magnetic>Explore the campus <svg className="i" aria-hidden="true"><use href="#i-arrow" /></svg></a>
-              <a className="link-arrow" href="/campus-life#activities">All activities <svg className="i" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              {c.end_text ? <p><Inline text={c.end_text} /></p> : null}
+              {c.end_button.label && c.end_button.href ? (
+                <a className="btn btn--gold" href={c.end_button.href} data-magnetic>{c.end_button.label} <svg className="i" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              ) : null}
+              {c.end_link.label && c.end_link.href ? (
+                <a className="link-arrow" href={c.end_link.href}>{c.end_link.label} <svg className="i" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              ) : null}
             </div>
           </div>
-          <p className="hscroll__hint" aria-hidden="true">Swipe to explore <svg className="i"><use href="#i-arrow" /></svg></p>
+          <p className="hscroll__hint" aria-hidden="true">{c.swipe_hint} <svg className="i"><use href="#i-arrow" /></svg></p>
           <div className="hscroll__foot" aria-hidden="true">
             <span className="hscroll__count"><strong data-hscroll-count>01</strong> / {total}</span>
             <div className="hscroll__bar"><span data-hscroll-bar></span></div>
-            <span className="hscroll__label">Keep scrolling to explore</span>
+            <span className="hscroll__label">{c.scroll_hint}</span>
           </div>
         </div>
       </div>

@@ -1,0 +1,197 @@
+"""About AAEMS (/about). Defaults are the wording published on the page."""
+
+from .common import ACCENT_HELP, buttons, cta, heading
+from .fields import Elsewhere, Choice, Image, Lines, Link, List, Page, Paragraphs, Section, Text
+
+ICONS = [
+    ("integrity", "Compass"),
+    ("wisdom", "Open book"),
+    ("global", "Globe"),
+    ("compassion", "Heart"),
+    ("student", "Person"),
+    ("excellence", "Star"),
+    ("community", "Two people"),
+]
+
+PAGE = Page(
+    "about",
+    "About AAEMS",
+    "/about",
+    help="Our story, vision and mission, the Director's message, philosophy, beliefs and how we lead.",
+    seo=(
+        "About Us",
+        "About Ali Allana English Medium School, Akkalkuwa: a school of Jamia Islamia Ishaatul Uloom for Grades 1 to 10, rooted in faith and built on character.",
+    ),
+    sections=[
+        Section(
+            "hero",
+            "Opening banner",
+            elsewhere=[
+                Elsewhere("The candidacy line beside the small IB logo (also on the Home and Why the IB pages)", page="site", field="candidacy.title"),
+                Elsewhere("The four facts in the band under the opening (also on the Home page)", page="site", field="facts.items"),
+            ],
+            help="The top of the page: headline, introduction, buttons and a photograph on the right.",
+            crumb=Text("Name in the breadcrumb trail", "About Us", max_length=40, markup=False, required=True, help="The last part of the small “Home / …” line above the headline."),
+            eyebrow=Text("Small label", "About AAEMS", max_length=60, markup=False),
+            title=Text("Headline", "Our Story *& Purpose.*", max_length=70, required=True, help=ACCENT_HELP),
+            lead=Text("Introduction", "A school built on faith, driven by a vision of excellence — and committed to raising the next generation of principled, globally aware leaders.", max_length=300, multiline=True),
+            actions=buttons([("Vision & Mission", "#vision"), ("Book a Campus Visit", "/book-a-visit")]),
+            image=Image("Photograph", {"asset": "main-building", "position": "45% 50%"}, shape="portrait"),
+            caption=Text("Photograph caption", "The main building, Akkalkuwa", max_length=80, markup=False),
+        ),
+        Section(
+            "story",
+            "Who we are",
+            anchor="story",
+            help="Two photographs beside the school's story.",
+            **heading("Who We Are", "A Legacy of Learning, *A Vision for Tomorrow.*", "Ali Allana English Medium School (AAEMS) was founded on the conviction that the highest ideals of faith and the highest standards of education are not in conflict — they are, in fact, inseparable.", lead_max=500),
+            body=Paragraphs("Text before the quotation", "The school is part of Jamia Islamia Ishaatul Uloom, Akkalkuwa, a trust that has served education for close to half a century and is now extending that service to quality school education.", max_length=1200),
+            quote=Text("Quotation", "“My Lord, increase me in knowledge.”", max_length=200, markup=False),
+            quote_source=Text("Quotation source", "The Qur’an, 20:114", max_length=100, markup=False),
+            body_after=Paragraphs("Text after the quotation", "AAEMS is an English-medium, co-educational school for Grades 1 to 10 in Akkalkuwa, Nandurbar district. Our primary grades (1–5) are in candidacy for the IB Primary Years Programme — AAEMS is a Candidate School[*] for the Primary Years Programme — and Grades 6–10 follow the Maharashtra State Board.", max_length=1500),
+            chips=Lines("Highlights", ["IB PYP Candidate School[*]", "Grades 1–10", "Co-Ed School", "Akkalkuwa, Nandurbar"], max_items=6, max_length=40,
+                        help="Short facts shown as rounded tags."),
+            link=Link("Link under the text", {"label": "Why we chose the IB", "href": "/why-ib"}, required=False),
+            image=Image("Main photograph", {"asset": "facade-sunlit"}, decorative=True, shape="portrait"),
+            inset=Image("Small photograph", {"asset": "boy-reading-book", "alt": "A student reading", "position": "62% 40%"}, shape="landscape"),
+            badge_small=Text("Badge, small line", "A school of", max_length=40, markup=False),
+            badge=Text("Badge", "Jamia Islamia Ishaatul Uloom, Akkalkuwa", max_length=80, markup=False),
+        ),
+        Section(
+            "vision",
+            "Vision & Mission",
+            anchor="vision",
+            help="A two-part scene on a deep green background: the vision, then the mission.",
+            eyebrow=Text("Small label", "Vision & Mission", max_length=60, markup=False),
+            vision_label=Text("Vision: label", "Our Vision", max_length=40, markup=False),
+            vision_title=Text("Vision: headline", "Responsible, Ethical & *Globally Aware* Individuals.", max_length=90, required=True, help=ACCENT_HELP),
+            vision_text=Text("Vision: statement", "To develop responsible, ethical, and globally aware individuals who inquire deeply, think critically, and act purposefully — equipped with knowledge, guided by values, and committed to making a positive impact in the world.", max_length=500, multiline=True),
+            vision_tags=Lines("Vision: tags", ["Deep Inquiry", "Critical Thinking", "Purposeful Action", "Global Awareness", "Values-Guided"], max_items=6, max_length=30),
+            vision_image=Image("Vision: photograph", {"asset": "primary-years", "position": "50% 30%"}, decorative=True, shape="portrait"),
+            mission_label=Text("Mission: label", "Our Mission", max_length=40, markup=False),
+            mission_title=Text("Mission: headline", "Our Promise to *Every Student.*", max_length=90, required=True, help=ACCENT_HELP),
+            mission_text=Text("Mission: statement", "Ali Allana English Medium School nurtures the intellectual, ethical, social, and spiritual growth of every student through rigorous, values-integrated education and intentional character building rooted in faith. We cultivate active inquirers who pursue meaningful questions, creative thinkers who imagine new possibilities, resilient learners who grow through challenges, and compassionate agents who contribute responsibly to their communities and the world.", max_length=900, multiline=True),
+            mission_promise=Text("Mission: promise", "Above all, we prepare students to leave us not only capable, but principled — ready to act with conscience and purpose wherever they go.", max_length=300, multiline=True),
+            mission_tags=Lines("Mission: tags", ["Active Inquirers", "Creative Thinkers", "Resilient Learners", "Compassionate Agents"], max_items=6, max_length=30),
+            mission_image=Image("Mission: photograph", {"asset": "flag-walk", "position": "54% 50%"}, decorative=True, shape="wide"),
+        ),
+        Section(
+            "director",
+            "Message from the Director",
+            anchor="director",
+            optional=True,
+            **heading("From the Director", "A message from *the Director*", "Assalamu alaikum (peace be with you), and welcome to Ali Allana English Medium School.", lead_label="Greeting"),
+            body=Paragraphs(
+                "Message",
+                "For close to half a century, Jamia Islamia Ishaatul Uloom has served the people of Akkalkuwa through education. This school carries that service into the school years, when a child’s habits of mind and character are formed.\n\n"
+                "We hold a simple conviction: a child in a small town deserves the same quality of schooling as a child anywhere in the world. Our students learn by asking questions, thinking for themselves and putting what they learn to use. In the primary grades we are working with the inquiry-based framework of the IB Primary Years Programme, as a Candidate School[*]. In the senior grades we prepare students thoroughly for the Maharashtra State Board examinations.\n\n"
+                "Knowledge alone is not our aim. Our school is rooted in faith, and we want every student to leave us truthful, responsible and ready to serve: not only capable, but principled.\n\n"
+                "We also believe that quality should not depend on what a family can pay. With the support of the Trust and those who share its purpose, what a family pays here is not what the education costs.\n\n"
+                "A strong nation is built one community at a time, and a community is built in its schools. We are grateful to the parents and teachers who are building this one with us. Come and see the school for yourself. You will be welcome.",
+                max_length=4000,
+                help="Leave an empty line between paragraphs.",
+            ),
+            name=Text("Name", "Javed Khan", max_length=80, markup=False, required=True),
+            roles=Lines("Titles", ["Director, International Schools Division, Jamia Islamia Ishaatul Uloom", "Head of School, Ali Allana English Medium School"], max_items=3, max_length=120,
+                        help="One title per line, under the name."),
+        ),
+        Section(
+            "philosophy",
+            "Our philosophy",
+            anchor="philosophy",
+            help="Three panels — Character, Knowledge, Service — each with a photograph. Visitors open one at a time.",
+            **heading("Our Philosophy", "Education Beyond *the Classroom.*", "An education that builds intellect and conscience together — developing the whole person, not just the academic."),
+            panels=List(
+                "Panels",
+                {
+                    "name": Text("Name", max_length=30, markup=False, required=True),
+                    "text": Text("Text", max_length=220, multiline=True),
+                    "link": Link("Link", required=False),
+                    "image": Image("Photograph", shape="landscape"),
+                },
+                default=[
+                    {"name": "Character", "text": "Building moral integrity, ethical grounding and intellectual rigour.", "link": {"label": "Our values", "href": "#beliefs"},
+                     "image": {"asset": "values-caring", "alt": "A teacher leading primary students in a session on caring", "position": "55% 35%"}},
+                    {"name": "Knowledge", "text": "Encouraging inquiry, critical thinking and deep understanding.", "link": {"label": "Academics", "href": "/academics"},
+                     "image": {"asset": "primary-years", "alt": "A primary student reading at a table in the library", "position": "50% 24%"}},
+                    {"name": "Service", "text": "Inspiring students to contribute to their communities with compassion and purpose.", "link": {"label": "Campus life", "href": "/campus-life"},
+                     "image": {"asset": "seeding", "alt": "A student sowing on the school's organic farm", "position": "58% 50%"}},
+                ],
+                min_items=2,
+                max_items=4,
+                item_label="name",
+                item_name="panel",
+            ),
+        ),
+        Section(
+            "beliefs",
+            "What we believe in",
+            anchor="beliefs",
+            **heading("Character Development", "What We *Believe In.*", "Our approach to education is built on four interconnected pillars — each reinforcing the others, each essential to the whole person we aim to develop."),
+            cards=List(
+                "Cards",
+                {
+                    "title": Text("Title", max_length=40, markup=False, required=True),
+                    "text": Text("Text", max_length=320, multiline=True),
+                    "icon": Choice("Icon", ICONS),
+                },
+                default=[
+                    {"title": "Moral Integrity", "icon": "integrity", "text": "We believe education without ethics is incomplete. Every programme, every interaction is designed to strengthen a student's moral compass and sense of responsibility to others."},
+                    {"title": "Wisdom & Reflection", "icon": "wisdom", "text": "Knowledge is only the beginning. We teach students to sit with difficult questions, to think across disciplines, and to develop the wisdom that comes from deep reflection."},
+                    {"title": "Global Responsibility", "icon": "global", "text": "Our students are citizens of both their community and the world. A globally minded curriculum gives them the perspective to understand and engage with complex global issues."},
+                    {"title": "Compassionate Action", "icon": "compassion", "text": "Service is not an add-on — it is a core outcome. We cultivate in students the habit of looking outward, contributing to their communities with both skill and heart."},
+                ],
+                min_items=1,
+                max_items=8,
+                item_name="card",
+            ),
+        ),
+        Section(
+            "convictions",
+            "Our convictions",
+            help="Three short statements on a sage-green band.",
+            optional=True,
+            items=List(
+                "Convictions",
+                {"title": Text("Title", max_length=40, markup=False, required=True), "text": Text("Text", max_length=260, multiline=True)},
+                default=[
+                    {"title": "Faith & Knowledge", "text": "We hold that rigorous academics and deep spiritual grounding are not opposing forces — they are complementary paths to wisdom."},
+                    {"title": "Inquiry-Led Learning", "text": "Through inquiry-led teaching, we cultivate students who ask meaningful questions — not just students who produce correct answers."},
+                    {"title": "Principled Action", "text": "Above all, we measure our success by the quality of character our students carry into the world — not only by grades or accolades."},
+                ],
+                min_items=1,
+                max_items=3,
+                item_name="conviction",
+            ),
+        ),
+        Section(
+            "leadership",
+            "How we lead",
+            anchor="leadership",
+            **heading("Leadership Approach", "How We Lead *the Learning.*", "Every decision at AAEMS — from how we structure classrooms to how we schedule the day — flows from our three-part commitment to our students."),
+            items=List(
+                "Commitments",
+                {
+                    "title": Text("Title", max_length=40, markup=False, required=True),
+                    "text": Text("Text", max_length=360, multiline=True),
+                    "icon": Choice("Icon", ICONS, default="student"),
+                },
+                default=[
+                    {"title": "Student at the Centre", "icon": "student", "text": "Every policy, every programme, every hire is evaluated against one question: does this serve our students' holistic development? The student is not the recipient of education — they are its agent."},
+                    {"title": "Excellence Without Exception", "icon": "excellence", "text": "We do not accept the idea that values-based education means lower academic standards. We hold ourselves to demanding standards, in the classroom and beyond it — because our students deserve that."},
+                    {"title": "Community as Classroom", "icon": "community", "text": "AAEMS does not exist in isolation. We want learning to reach beyond the school gate, into the life of the community — because we believe the most powerful learning happens at the intersection of knowledge and real life."},
+                ],
+                min_items=1,
+                max_items=6,
+                item_name="commitment",
+            ),
+        ),
+        cta(
+            "Join Our Community",
+            "Come and See It *for Yourself.*",
+            "The best way to understand AAEMS is to walk through its gates, meet its people, and feel the energy of its campus. We welcome you.",
+            [("Admissions", "/admissions"), ("Schedule a Visit", "/book-a-visit")],
+            image="flag-avenue",
+        ),
+    ],
+)

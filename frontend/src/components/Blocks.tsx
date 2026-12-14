@@ -1,7 +1,12 @@
+import Crumbs from "@/components/Crumbs";
 import type { CSSProperties, ReactNode } from "react";
-import type { ImageKey } from "@/data/images";
+import type { ImageKey, ImageValue } from "@/data/images";
 import Icon, { GrowthMark } from "./Icon";
 import Photo from "./Photo";
+import { Ast, Inline, Paragraphs, rich } from "./Text";
+
+export { Ast };
+type Img = ImageKey | ImageValue;
 
 /** Stagger delay for [data-reveal] elements, in milliseconds. */
 export const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -25,7 +30,7 @@ type PageHeroProps = {
   /** Headline; wrap the accent phrase in <em>. */
   title: ReactNode;
   lead: ReactNode;
-  image: ImageKey;
+  image: Img;
   imagePosition?: string;
   imageAlt?: string;
   caption?: string;
@@ -37,23 +42,19 @@ type PageHeroProps = {
 export function PageHero({ crumb, eyebrow, title, lead, image, imagePosition, imageAlt, caption, actions, variant = "split" }: PageHeroProps) {
   const copy = (
     <>
-      <nav className="crumbs" aria-label="Breadcrumb" data-intro>
-        <a href="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{crumb}</span>
-      </nav>
+      <Crumbs current={crumb} />
       <p className="eyebrow" data-intro>
         {eyebrow}
       </p>
       <h1 className="page-hero__title" data-split>
-        {title}
+        {rich(title)}
       </h1>
     </>
   );
   const side = (
     <>
       <p className="page-hero__lead" data-intro>
-        {lead}
+        {rich(lead)}
       </p>
       {actions?.length ? (
         <div className="page-hero__actions" data-intro>
@@ -107,11 +108,11 @@ export function SectionHead({ eyebrow, title, lead, id, split = true }: { eyebro
         {eyebrow}
       </p>
       <h2 id={id} data-split>
-        {title}
+        {rich(title)}
       </h2>
       {lead ? (
         <p className="lead" data-reveal style={delay(150)}>
-          {lead}
+          {rich(lead)}
         </p>
       ) : null}
     </header>
@@ -127,7 +128,7 @@ export function Editorial({ eyebrow, title, id, aside, children }: { eyebrow: st
           {eyebrow}
         </p>
         <h2 id={id} data-split>
-          {title}
+          {rich(title)}
         </h2>
         {aside}
       </div>
@@ -148,7 +149,7 @@ export function Rows({ items, compact, as: Tag = "ol" }: { items: RowItem[]; com
             {item.num ?? String(i + 1).padStart(2, "0")}
           </span>
           <h3 className="row__title">{item.title}</h3>
-          <div className="row__text">{typeof item.text === "string" ? <p>{item.text}</p> : item.text}</div>
+          <div className="row__text">{typeof item.text === "string" ? <Paragraphs text={item.text} /> : item.text}</div>
         </li>
       ))}
     </Tag>
@@ -157,7 +158,7 @@ export function Rows({ items, compact, as: Tag = "ol" }: { items: RowItem[]; com
 
 /* ---- Feature: photograph + text ------------------------------------------- */
 type FeatureProps = {
-  image: ImageKey;
+  image: Img;
   imageAlt?: string;
   imagePosition?: string;
   arch?: boolean;
@@ -188,7 +189,7 @@ export function Feature({ image, imageAlt, imagePosition, arch, flip, num, eyebr
             {eyebrow}
           </p>
         ) : null}
-        <h3 data-split>{title}</h3>
+        <h3 data-split>{rich(title)}</h3>
         {children}
       </div>
     </article>
@@ -202,7 +203,9 @@ export function QuoteBand({ quote, source, surface = "surface-sage", children }:
       <GrowthMark className="quote-band__mark" ring />
       <div className="container">
         <figure>
-          <blockquote data-split>{quote}</blockquote>
+          <blockquote data-split>
+            <Inline text={quote} />
+          </blockquote>
           <figcaption data-reveal>{source}</figcaption>
         </figure>
         {children}
@@ -213,6 +216,7 @@ export function QuoteBand({ quote, source, surface = "surface-sage", children }:
 
 /* ---- Questions and answers ------------------------------------------------- */
 export function Faq({ items }: { items: { question: string; answer: ReactNode }[] }) {
+  // A string answer comes from the CMS: draw its paragraphs and links
   return (
     <div className="faq" data-reveal>
       {items.map((item) => (
@@ -221,7 +225,7 @@ export function Faq({ items }: { items: { question: string; answer: ReactNode }[
             {item.question}
             <Icon name="plus" />
           </summary>
-          <div className="faq__answer">{typeof item.answer === "string" ? <p>{item.answer}</p> : item.answer}</div>
+          <div className="faq__answer">{typeof item.answer === "string" ? <Paragraphs text={item.answer} /> : item.answer}</div>
         </details>
       ))}
     </div>
@@ -229,7 +233,7 @@ export function Faq({ items }: { items: { question: string; answer: ReactNode }[
 }
 
 /* ---- Closing call to action ------------------------------------------------- */
-export function Cta({ eyebrow, title, text, actions, image, imagePosition, wideArch }: { eyebrow: string; title: ReactNode; text: ReactNode; actions: Action[]; image?: ImageKey; imagePosition?: string; wideArch?: boolean }) {
+export function Cta({ eyebrow, title, text, actions, image, imagePosition, wideArch }: { eyebrow: string; title: ReactNode; text: ReactNode; actions: Action[]; image?: Img; imagePosition?: string; wideArch?: boolean }) {
   return (
     <section className="section cta surface-forest">
       <GrowthMark className="cta__ornament" ring />
@@ -238,9 +242,9 @@ export function Cta({ eyebrow, title, text, actions, image, imagePosition, wideA
           <p className="eyebrow" data-reveal>
             {eyebrow}
           </p>
-          <h2 data-split>{title}</h2>
+          <h2 data-split>{rich(title)}</h2>
           <p data-reveal style={delay(120)}>
-            {text}
+            {rich(text)}
           </p>
           <div className="cta__actions" data-reveal style={delay(200)}>
             {actions.map((a, i) => (
@@ -258,42 +262,20 @@ export function Cta({ eyebrow, title, text, actions, image, imagePosition, wideA
   );
 }
 
-/* ---- Facts band (the four headline facts) ---------------------------------- */
-export function FactsBand() {
+/* ---- Facts band (the headline facts, edited under Site-wide details) -------- */
+export function FactsBand({ items }: { items: { title: string; detail: string }[] }) {
   return (
     <div className="facts-band">
       <ul className="facts container" aria-label="AAEMS at a glance" data-stagger>
-        <li>
-          <strong>
-            IB PYP Candidate School
-            <a className="ast-link" href="#ib-status" aria-label="See IB candidacy statement">
-              *
-            </a>
-          </strong>
-          <span>Primary Years · Grades 1–5</span>
-        </li>
-        <li>
-          <strong>Grades 1–10</strong>
-          <span>English medium of instruction</span>
-        </li>
-        <li>
-          <strong>Co-educational</strong>
-          <span>In all grades</span>
-        </li>
-        <li>
-          <strong>Boarding</strong>
-          <span>Std 6–10 · Boys &amp; girls</span>
-        </li>
+        {items.map((fact) => (
+          <li key={fact.title}>
+            <strong>
+              <Inline text={fact.title} />
+            </strong>
+            <span>{fact.detail}</span>
+          </li>
+        ))}
       </ul>
     </div>
-  );
-}
-
-/** The asterisk that links "Candidate School*" to the IB statement in the footer. */
-export function Ast() {
-  return (
-    <a className="ast-link" href="#ib-status" aria-label="See IB candidacy statement">
-      *
-    </a>
   );
 }
